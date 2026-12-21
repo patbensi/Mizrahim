@@ -43,7 +43,7 @@
  position:relative;color:#fcf6e8;background:transparent url(arch.svg) center/100% 100% no-repeat;
  font-weight:600;box-shadow:none;padding:26px 8px 11px;min-height:64px;font-size:clamp(.88rem,1.1vw,1.05rem)}
 .tabs a[aria-current],.tabs a:hover,.tabs a:focus-visible{background-image:url(arch-active.svg)}
-.tabs a[aria-current]:before{display:block;position:absolute;top:10px;left:50%;margin:0;transform:translateX(-50%);width:15px;height:15px;background:url(star.svg) center/contain no-repeat}
+.tabs a[aria-current]:before{display:none}
 .tabs a:focus-visible{outline:2px solid #207578;outline-offset:1px}
 @media(max-width:1180px){
 .topbar .nav{gap:0}
