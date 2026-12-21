@@ -136,3 +136,22 @@ highlight();
 window.addEventListener('scroll',highlight,{passive:true});
 window.addEventListener('resize',highlight);
 window.addEventListener('load',highlight);
+
+// Preserve the original home link and its bilingual accessible name.
+const masthead = document.querySelector('.topbar .brand');
+if (masthead && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const nameNode = [...masthead.childNodes].find(n => n.nodeType === 3 && n.textContent.trim() === 'MIZRAHIM');
+  if (nameNode) {
+    const word = document.createElement('span');
+    word.className = 'brand-word';
+    word.setAttribute('aria-hidden', 'true');
+    [...nameNode.textContent.trim()].forEach((letter, i) => {
+      const glyph = document.createElement('span');
+      glyph.textContent = letter;
+      glyph.style.setProperty('--delay', (220 + i * 85) + 'ms');
+      word.append(glyph);
+    });
+    nameNode.replaceWith(word);
+    masthead.classList.add('brand-intro');
+  }
+}
