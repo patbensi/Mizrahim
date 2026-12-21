@@ -41,7 +41,7 @@ em{font:600 .94rem Arial;letter-spacing:.1em;color:#ffd299}
 button:disabled{opacity:.55;cursor:default}small{max-width:92%;position:absolute;bottom:12px;right:4%;font-size:.79rem;text-align:right}
 .track{height:5px;background:#ffffff30;max-width:310px;margin-top:22px}
 .track i{display:block;height:100%;background:#efba78;transition:width 1.2s ease}
-.end article{width:92%;margin:auto;text-align:center}
+.today img.on{opacity:.42}.end article{width:92%;margin:auto;text-align:center}
 .end h2{font:italic clamp(2rem,4vw,3rem)/1.25 Georgia;white-space:pre-line}
 nav{display:flex;position:relative;justify-content:space-between;gap:2px;padding:0 3%}
 nav button{flex:1;background:none;border:0;padding:24px 0 8px;position:relative;font-size:.86rem}
@@ -53,42 +53,51 @@ footer{padding:12px 4% 18px;justify-content:center}
 footer button{min-width:100px}
 details{font-size:.9rem;padding:13px 4%;background:#f5ecda}
 summary{cursor:pointer;font-weight:bold}details div{margin:10px 0}a{color:#145960}
-@media(max-width:670px){header b{font-size:1.05rem}select{max-width:51%;font-size:.85rem}.film{min-height:432px;padding:195px 6% 40px;align-items:center}img{width:100%;height:235px;object-position:center 37%}.film:after{background:linear-gradient(transparent 23%,#102d48 54%)}article,.end article{width:100%}h2{font-size:2.8rem}p{font-size:1.09rem}small{font-size:.75rem}nav{padding:0 1%}nav button{font-size:.75rem}.end{padding-top:45px}.end h2{font-size:1.75rem}footer{padding:8px}footer button{min-width:0;flex:1;font-size:.85rem}}
+@media(max-width:670px){header b{font-size:1.05rem}select{max-width:51%;font-size:.85rem}.film{min-height:432px;padding:195px 6% 40px;align-items:center}img{width:100%;height:235px;object-position:center 37%}.film:after{background:linear-gradient(transparent 23%,#102d48 54%)}article,.end article{width:100%}h2{font-size:2.8rem}p{font-size:1.09rem}small{font-size:.75rem}nav{padding:0 1%;display:grid;grid-template-columns:repeat(4,1fr)}nav button{font-size:.75rem}.end{padding-top:45px}.end h2{font-size:1.75rem}footer{padding:8px}footer button{min-width:0;flex:1;font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <section><header><b></b><select></select></header>
 <div class="film"><article><em></em><h2></h2><p></p><div class="track"><i></i></div></article><small></small></div>
 <nav></nav><footer><button></button><button></button><button></button></footer></section>
-<details><summary></summary><div></div><a target="_blank" rel="noopener" href="https://jewishvirtuallibrary.org/jewish-refugees-from-arab-countries">Jewish Virtual Library</a> · <a target="_blank" rel="noopener" href="https://www.imarabe.org/sites/default/files/2024-08/dossier-enseignants-juifs-dorient.pdf">Institut du monde arabe</a></details>`;
+<details><summary></summary><div></div><a target="_blank" rel="noopener" href="https://jewishvirtuallibrary.org/jewish-refugees-from-arab-countries">Jewish Virtual Library</a> · <a target="_blank" rel="noopener" href="https://www.imarabe.org/sites/default/files/2024-08/dossier-enseignants-juifs-dorient.pdf">Institut du monde arabe</a> · <a target="_blank" rel="noopener" href="https://www.cbs.gov.il/he/Events/Documents/World%20DellaPergola%202024%20complete.pdf#page=73">World Jewish Population, 2024 (PDF)</a></details>`;
 const q=s=>root.querySelector(s),film=q('.film'),sel=q('select'),[prev,play,next]=root.querySelectorAll('footer button');
 const imgs=photos.map(src=>{let i=new Image();i.alt='';i.src=src;film.prepend(i);return i});
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let step=0,playing=!motion.matches,visible=false,timer,lang=0;
 const tr=(a,b)=>lang?b:a;
-const markers=Array.from({length:7},(_,i)=>{let b=document.createElement('button');b.onclick=()=>{playing=false;show(i)};q('nav').append(b);return b});
+const markers=Array.from({length:8},(_,i)=>{let b=document.createElement('button');b.onclick=()=>{playing=false;show(i)};q('nav').append(b);return b});
 function schedule(){
  clearTimeout(timer);
- if(visible&&playing&&!document.hidden)timer=setTimeout(()=>show(step+1),step===1?6500:4500);
+ if(visible&&playing&&!document.hidden)timer=setTimeout(()=>show(step+1),step===1||step===6?6500:4500);
 }
 function show(i){
- step=Math.max(0,Math.min(6,i));
- if(step===6)playing=false;
+ step=Math.max(0,Math.min(7,i));
+ if(step===7)playing=false;
  let country=sel.selectedIndex-1;
  const vals=country<0?[2,3,4,5].map(k=>Math.round(data.reduce((s,r)=>s+r[k],0)/1000)*1000):data[country].slice(2);
- let years=[tr('Origines','Origins'),'1492','1948','1958','1968','1978',tr('Mémoire','Memory')];
+ let years=[tr('Origines','Origins'),'1492','1948','1958','1968','1978','2024',tr('Mémoire','Memory')];
  markers.forEach((b,n)=>{b.textContent=years[n];b.setAttribute('aria-pressed',n===step)});
- imgs.forEach((img,n)=>img.classList.toggle('on',n===step));
- film.classList.toggle('end',step===6);
+ imgs.forEach((img,n)=>img.classList.toggle('on',n===step||step===6&&n===0));
+ film.classList.toggle('today',step===6);
+ film.classList.toggle('end',step===7);
  const count=step>=2&&step<=5;
- q('em').textContent=step===0?tr('DEPUIS L’ANTIQUITÉ','SINCE ANTIQUITY'):step===1?tr('MÉDITERRANÉE','MEDITERRANEAN'):step===6?'MIZRAHIM':years[step];
- q('h2').textContent=step===0?tr('2 000 ans','2,000 years'):step===1?'1492':step===6?tr('Ils ont quitté leurs maisons.\nIls ont emporté leur mémoire.','They left their homes.\nThey took their memories with them.'):'≈ '+vals[step-2].toLocaleString(lang?'en-US':'fr-FR');
+ q('em').textContent=step===0?tr('DEPUIS L’ANTIQUITÉ','SINCE ANTIQUITY'):step===1?tr('MÉDITERRANÉE','MEDITERRANEAN'):step===7?'MIZRAHIM':years[step];
+ q('h2').textContent=step===0?tr('2 000 ans','2,000 years'):step===1?'1492':step===7?tr('Ils ont quitté leurs maisons.\nIls ont emporté leur mémoire.','They left their homes.\nThey took their memories with them.'):step===6?'':'≈ '+vals[step-2].toLocaleString(lang?'en-US':'fr-FR');
  q('p').textContent=step===0?tr('Depuis plus de deux millénaires, des communautés juives vivent en Afrique du Nord et au Moyen-Orient.','Jewish communities have lived in North Africa and the Middle East for over two millennia.'):step===1?tr('Après leur expulsion d’Espagne, des familles juives rejoignent les communautés du Maghreb et de la Méditerranée orientale.','After their expulsion from Spain, Jewish families join communities in North Africa and the eastern Mediterranean.'):count?tr('Population juive estimée · ','Estimated Jewish population · ')+sel.selectedOptions[0].textContent:'';
  q('.track').hidden=!count;
  q('i').style.width=count?(100*vals[step-2]/Math.max(...vals))+'%':'100%';
  q('small').textContent=step<6?credits[step][lang]:'';
+ if(step===6){
+  const pair=country===3||country===6;
+  const estimate=[null,'≈ 100',null,'≈ 100',null,tr('≈ 2 100','≈ 2,100'),'≈ 100',tr('≈ 1 000','≈ 1,000'),null];
+  q('em').textContent=tr('AUJOURD’HUI · ESTIMATION 2024','TODAY · 2024 ESTIMATE');
+  q('h2').textContent=country<0?tr('< 4 000','< 4,000'):estimate[country]||'< 100';
+  q('p').textContent=country<0?tr('Juifs dans les neuf pays, dont environ 2 100 au Maroc et 1 000 en Tunisie.','Jews in the nine countries, including about 2,100 in Morocco and 1,000 in Tunisia.'):pair?tr('Syrie et Liban réunis. La source ne distingue pas les deux pays.','Syria and Lebanon combined. No separate figures are available.'):tr('Population juive estimée · ','Estimated Jewish population · ')+sel.selectedOptions[0].textContent;
+  q('small').textContent=tr('Bagdad · Famille Dangoor, photo d’archives','Baghdad · Dangoor family, archival photograph');
+ }
  if(!motion.matches)q('article').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:750});
- prev.disabled=step===0;next.disabled=step===6;
- play.textContent=playing?'Pause':step===6?tr('Rejouer','Replay'):tr('Lecture','Play');
+ prev.disabled=step===0;next.disabled=step===7;
+ play.textContent=playing?'Pause':step===7?tr('Rejouer','Replay'):tr('Lecture','Play');
  schedule();
 }
 function translate(){
@@ -101,13 +110,14 @@ function translate(){
  q('nav').setAttribute('aria-label',tr('Étapes de la frise','Timeline chapters'));
  prev.textContent=tr('Précédent','Previous');next.textContent=tr('Suivant','Next');
  q('summary').textContent=tr('Sources et méthode','Sources and method');
- q('details div').textContent=tr('Les chiffres indiquent les populations résidentes estimées, et non le nombre de départs. Pour les neuf pays, nous avons additionné les lignes du tableau de la Jewish Virtual Library (Yémen et Aden réunis) et arrondi au millier. Les totaux imprimés dans ce tableau diffèrent de ces sommes. La barre compare les quatre estimations du territoire choisi à leur maximum. Les étapes ne sont pas espacées à l’échelle du temps. Les photos illustrent le récit et portent leurs propres dates.','Figures estimate resident populations, not departures. We summed the nine country rows of the Jewish Virtual Library table (Yemen and Aden combined) and rounded to the nearest thousand. The printed totals differ from these sums. Bars are relative to the highest of the four estimates for the selected area. Intervals are not to scale. Archival photographs are illustrative and dated separately.');
+ q('details div').textContent=tr('Les chiffres indiquent les populations résidentes estimées, et non le nombre de départs. De 1948 à 1978, pour les neuf pays, nous avons additionné les lignes du tableau de la Jewish Virtual Library (Yémen et Aden réunis) et arrondi au millier. Les totaux imprimés dans ce tableau diffèrent de ces sommes. La barre compare les quatre estimations du territoire choisi à leur maximum. Les étapes ne sont pas espacées à l’échelle du temps. Les photos illustrent le récit et portent leurs propres dates.','Figures estimate resident populations, not departures. For 1948–1978, we summed the nine country rows of the Jewish Virtual Library table (Yemen and Aden combined) and rounded to the nearest thousand. The printed totals differ from these sums. Bars are relative to the highest of the four estimates for the selected area. Intervals are not to scale. Archival photographs are illustrative and dated separately.');
+ q('details div').textContent+=tr(' Au 1ᵉʳ janvier 2024, le tableau 8.17 de Sergio DellaPergola indique environ 3 300 personnes pour le Maroc, la Tunisie, l’Égypte et le groupe Syrie–Liban. Les quatre autres pays ne sont pas détaillés, chacun étant sous le seuil de 100. Le total de moins de 4 000 est un ordre de grandeur déduit de ces estimations arrondies. Les méthodes diffèrent selon les sources.',' As of 1 January 2024, Sergio DellaPergola’s Table 8.17 reports about 3,300 people in Morocco, Tunisia, Egypt and Syria–Lebanon combined. The remaining four countries are each below the reporting threshold of 100. The figure of fewer than 4,000 is inferred from rounded estimates. The sources use different methods.');
  show(step);
 }
 prev.onclick=()=>{playing=false;show(step-1)};
 next.onclick=()=>{playing=false;show(step+1)};
-play.onclick=()=>{playing=!playing;if(step===6)show(0);else{play.textContent=playing?'Pause':tr('Lecture','Play');schedule()}};
-sel.onchange=()=>{playing=false;show(step<2||step===6?2:step)};
+play.onclick=()=>{playing=!playing;if(step===7)show(0);else{play.textContent=playing?'Pause':tr('Lecture','Play');schedule()}};
+sel.onchange=()=>{playing=false;show(step<2||step===7?2:step)};
 motion.onchange=()=>{playing=!motion.matches;show(step)};
 document.addEventListener('visibilitychange',schedule);
 new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
