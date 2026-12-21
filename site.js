@@ -80,7 +80,7 @@ if(gallery){
   function schedule(){
     clearTimeout(timer);
     if(playing && visible && !document.hidden)
-      timer=setTimeout(()=>show(index+1),6500);
+      timer=setTimeout(()=>show(index+1),3000);
   }
   function show(n){
     index=(n+slides.length)%slides.length;

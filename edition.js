@@ -12,7 +12,7 @@ const frames=pictures.map((picture,i)=>{
 function schedule(){
  clearTimeout(timer);
  if(playing && visible && !document.hidden && !document.querySelector('#film').open)
-  timer=setTimeout(()=>change(1),6500);
+  timer=setTimeout(()=>change(1),3000);
 }
 function change(step){
  position=(position+step+frames.length)%frames.length;
