@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 68" preserveAspectRatio="none">
+<defs><path id="arch" d="M1 67V28Q1 19 14 19Q18 12 31 12C55 12 67 9 80 0C93 9 105 12 129 12Q142 12 146 19Q159 19 159 28V67Z"/></defs>
+<use href="#arch" fill="#207578"/>
+<use href="#arch" transform="translate(4 5) scale(.95 .87)" fill="none" stroke="#fcf6e8" stroke-opacity=".62" stroke-width="1"/>
+</svg>
