@@ -1,0 +1,80 @@
+{
+  "rewrites": [
+    {
+      "source": "/images/authors/georges-benayoun.jpg",
+      "destination": "/georges-benayoun.jpg"
+    },
+    {
+      "source": "/images/authors/georges-bensoussan.jpg",
+      "destination": "/georges-bensoussan.jpg"
+    },
+    {
+      "source": "/images/books/juifs-pays-arabes.jpg",
+      "destination": "/juifs-pays-arabes.jpg"
+    },
+    {
+      "source": "/images/books/juifs-monde-arabe.jpg",
+      "destination": "/juifs-monde-arabe.jpg"
+    },
+    {
+      "source": "/images/books/alliance.jpg",
+      "destination": "/alliance.jpg"
+    },
+    {
+      "source": "/images/mediatheque/yemen-1949.jpg",
+      "destination": "/yemen-1949.jpg"
+    },
+    {
+      "source": "/images/mediatheque/libye-1956.jpg",
+      "destination": "/libye-1956.jpg"
+    },
+    {
+      "source": "/images/mediatheque/carte-grande-migration.png",
+      "destination": "/carte-grande-migration.png"
+    },
+    {
+      "source": "/images/mediatheque/maroc-1954.jpg",
+      "destination": "/maroc-1954.jpg"
+    },
+    {
+      "source": "/images/mediatheque/irak-1950.jpg",
+      "destination": "/irak-1950.jpg"
+    },
+    {
+      "source": "/images/home-carousel/libya-tripoli-1911-1912.jpg",
+      "destination": "/libya-tripoli-1911-1912.jpg"
+    },
+    {
+      "source": "/images/home-carousel/operation-magic-carpet.jpg",
+      "destination": "/operation-magic-carpet.jpg"
+    },
+    {
+      "source": "/images/home-carousel/dangoor-family.jpg",
+      "destination": "/dangoor-family.jpg"
+    },
+    {
+      "source": "/images/temoins/sylvain-ayoun-detail.jpg",
+      "destination": "/sylvain-ayoun-detail.jpg"
+    },
+    {
+      "source": "/images/temoins/arlette-setton-detail.jpg",
+      "destination": "/arlette-setton-detail.jpg"
+    },
+    {
+      "source": "/images/temoins/sylvain-ayoun.jpg",
+      "destination": "/sylvain-ayoun.jpg"
+    },
+    {
+      "source": "/images/temoins/david-meghnagi.jpg",
+      "destination": "/david-meghnagi.jpg"
+    },
+    {
+      "source": "/images/temoins/arlette-setton-interview.jpg",
+      "destination": "/arlette-setton-interview.jpg"
+    },
+    {
+      "source": "/fonts/IMFellEnglishSC-Regular.ttf",
+      "destination": "/IMFellEnglishSC-Regular.ttf"
+    }
+  ]
+}
