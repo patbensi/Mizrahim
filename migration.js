@@ -7,9 +7,9 @@ style.textContent=`
 .archive-map-figure .atlas{position:relative;isolation:isolate}
 .archive-map-figure .atlas img{width:100%;height:auto;display:block;border:0}
 .atlas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.mapbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#8d1b36;color:#fff;padding:12px 14px;font:15px/1.35 Arial,sans-serif}
+.mapbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#8d1b36;color:#fff;padding:12px 14px;font:15px/1.35 Georgia,serif}
 .mapbar span{flex:1 1 190px}
-.mapbar button{font:500 14px Arial,sans-serif;cursor:pointer;background:transparent;color:#fff;border:1px solid #fbf6f099;padding:9px 12px;border-radius:4px}
+.mapbar button{font:500 14px Georgia,serif;cursor:pointer;background:transparent;color:#fff;border:1px solid #fbf6f099;padding:9px 12px;border-radius:4px}
 .mapbar button:hover,.mapbar button:focus-visible{background:#68152c}
 .mapbar button:focus-visible{outline:2px solid #f6eee5}
 .archive-map-figure.enlarged{position:fixed;inset:0;margin:0;max-width:none;background:#68152cef;z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column}

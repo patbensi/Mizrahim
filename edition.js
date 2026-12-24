@@ -1,6 +1,8 @@
 const pictures=[...document.querySelectorAll('.history-carousel-slide img')], captions=[['Près d’Aden, novembre 1949','Near Aden, November 1949'],['Tripoli, 1911–1912','Tripoli, 1911–1912'],['Opération Tapis volant','Operation Magic Carpet'],['Famille Dangoor, Bagdad','Dangoor family, Baghdad']];
 const stage=document.querySelector('#archive'), legend=document.querySelector('#legend');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const lines=document.querySelectorAll(".exile-lines span");
+let lineIndex=0;
 let position=0, timer, visible=true, playing=!motion.matches;
 const frames=pictures.map((picture,i)=>{
  if(!i)return stage.firstElementChild;
@@ -16,6 +18,10 @@ function schedule(){
 }
 function change(step){
  position=(position+step+frames.length)%frames.length;
+ if(lines.length){
+  lineIndex=(lineIndex+step+lines.length)%lines.length;
+  lines.forEach((line,i)=>line.classList.toggle('current',i===lineIndex));
+ }
  const en=document.documentElement.lang==='en';
  frames.forEach((frame,i)=>{
   frame.alt=i===position?pictures[i].alt:'';

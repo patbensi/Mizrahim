@@ -21,12 +21,12 @@ const credits=[
 ['Haïfa, 1954 · Fritz Cohen / GPO','Haifa, 1954 · Fritz Cohen / GPO'],
 ['Beer-Sheva, 1956 · Fritz Cohen / GPO · CC BY-SA 4.0','Beersheba, 1956 · Fritz Cohen / GPO · CC BY-SA 4.0']];
 root.innerHTML=`<style>
-:host{display:block;margin:46px auto;max-width:980px;color:#8d1b36;font:16px/1.45 Arial,sans-serif;scroll-margin-top:16px}
+:host{display:block;margin:46px auto;max-width:980px;color:#8d1b36;font:16px/1.45 var(--serif);scroll-margin-top:16px}
 *{box-sizing:border-box}
 section{background:#68152c;color:#fbf6f0;position:relative;overflow:hidden}
 header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
 header{padding:16px 4%;border-bottom:1px solid #fbf6f036}
-header b{font:normal 1.38rem Georgia}
+header b{font:normal 1.38rem var(--heading)}
 button,select{cursor:pointer;color:inherit;background:#68152c;border:1px solid #fbf6f088;border-radius:4px;padding:10px;font:inherit;font-size:.92rem;min-height:42px}
 button:hover,select:hover{background:#8d1b36}
 :focus-visible{outline:3px solid #f6eee5;outline-offset:2px}
@@ -35,14 +35,14 @@ img,.film:after{position:absolute;inset:0 0 0 auto;height:100%;width:65%;object-
 img.on{opacity:1}
 .film:after{content:'';opacity:1;width:100%;z-index:-1;background:linear-gradient(90deg,#68152c 35%,transparent 77%),linear-gradient(transparent 65%,#68152cdb);filter:none}
 article{width:53%;text-shadow:0 2px 6px #280c1555}
-h2{font:normal clamp(3rem,6.6vw,5.1rem)/1.04 Georgia;letter-spacing:-.04em;margin:12px 0}
+h2{font:normal clamp(3rem,6.6vw,5.1rem)/1.04 var(--heading);letter-spacing:normal;margin:12px 0}
 p{margin:0;font:1.28rem/1.4 Georgia;max-width:21em}
-em{font:600 .94rem Arial;letter-spacing:.1em;color:#f6eee5}
+em{font:600 .94rem Georgia,serif;letter-spacing:.1em;color:#f6eee5}
 button:disabled{opacity:.55;cursor:default}small{max-width:92%;position:absolute;bottom:12px;right:4%;font-size:.79rem;text-align:right}
 .track{height:5px;background:#fbf6f030;max-width:310px;margin-top:22px}
 .track i{display:block;height:100%;background:#f6eee5;transition:width 1.2s ease}
 .today img.on{opacity:.42}.end article{width:92%;margin:auto;text-align:center}
-.end h2{font:italic clamp(2rem,4vw,3rem)/1.25 Georgia;white-space:pre-line}
+.end h2{font:normal clamp(2rem,4vw,3rem)/1.25 var(--heading);white-space:pre-line}
 nav{display:flex;position:relative;justify-content:space-between;gap:2px;padding:0 3%}
 nav button{flex:1;background:none;border:0;padding:24px 0 8px;position:relative;font-size:.86rem}
 nav button:before{content:'';position:absolute;top:10px;left:0;right:0;border-top:1px solid #d6b8bf}
