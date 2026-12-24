@@ -7,12 +7,12 @@ style.textContent=`
 .archive-map-figure .atlas{position:relative;isolation:isolate}
 .archive-map-figure .atlas img{width:100%;height:auto;display:block;border:0}
 .atlas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.mapbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#153859;color:#fff;padding:12px 14px;font:15px/1.35 Arial,sans-serif}
+.mapbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#8d1b36;color:#fff;padding:12px 14px;font:15px/1.35 Arial,sans-serif}
 .mapbar span{flex:1 1 190px}
-.mapbar button{font:500 14px Arial,sans-serif;cursor:pointer;background:transparent;color:#fff;border:1px solid #ffffff99;padding:9px 12px;border-radius:4px}
-.mapbar button:hover,.mapbar button:focus-visible{background:#207578}
-.mapbar button:focus-visible{outline:2px solid #ffcf83}
-.archive-map-figure.enlarged{position:fixed;inset:0;margin:0;max-width:none;background:#102d48ef;z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.mapbar button{font:500 14px Arial,sans-serif;cursor:pointer;background:transparent;color:#fff;border:1px solid #fbf6f099;padding:9px 12px;border-radius:4px}
+.mapbar button:hover,.mapbar button:focus-visible{background:#68152c}
+.mapbar button:focus-visible{outline:2px solid #f6eee5}
+.archive-map-figure.enlarged{position:fixed;inset:0;margin:0;max-width:none;background:#68152cef;z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column}
 .enlarged .atlas,.enlarged .mapbar{width:min(100%,calc((100dvh - 115px)*1.1685))}
 @media(max-width:600px){.mapbar span{flex-basis:100%}.mapbar button{padding:9px 10px}.mapbar{justify-content:center;text-align:center}}
 `;
