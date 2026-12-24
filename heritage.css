@@ -15,7 +15,7 @@
 @media(max-width:720px){
 .cover:after{background:linear-gradient(transparent 26vw,#68152c 68vw)}
 }
-.tabs{gap:5px;max-width:1070px;display:grid;grid-template-columns:1fr 1.05fr 1.1fr 1.52fr 1.25fr 1.55fr}
+.tabs{gap:5px;max-width:1070px;display:grid;grid-template-columns:1.05fr 1.1fr 1.52fr 1.25fr 1.55fr}
 .tabs a:focus-visible{outline:2px solid #68152c;outline-offset:1px}
 :root{--mast:clamp(112px,10vw,148px)}
 .topbar{top:calc(-1 * var(--mast))}
@@ -64,8 +64,9 @@ html{scroll-padding-top:138px}}
 .topbar .tabs a:hover,.topbar .tabs a:focus-visible,.topbar .tabs a[aria-current]{background:var(--teal);color:white;box-shadow:none}
 .topbar .tabs a[aria-current]:before{content:none}
 @media(max-width:740px){
- .topbar .tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:3px 6px 7px}
- .topbar .tabs a{min-height:45px;padding:6px 3px;line-height:1.15}
+ .topbar .tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:3px 6px 7px}
+ .topbar .tabs a:nth-child(n+4){grid-column:span 3}
+ .topbar .tabs a{grid-column:span 2;min-height:45px;padding:6px 3px;line-height:1.15}
 }
 .story{position:relative}
 .period:before{width:50px;height:2px;background:#f6eee5}
