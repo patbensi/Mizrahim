@@ -124,3 +124,7 @@ html{scroll-padding-top:138px}}
  #legend{background:none;padding:0}
  .strip i{width:12px}
 }
+.story p:has(+ .exile-lines){margin-bottom:1em}
+.story .exile-lines{border-left:3px solid var(--navy);padding-left:.8em;margin:0 0 1.1em;color:var(--navy);font:italic clamp(1.25rem,1.8vw,1.75rem)/1.32 Georgia,serif}
+.exile-lines span{display:block}
+.exile-lines span:last-child{font-weight:bold}
