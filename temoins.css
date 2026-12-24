@@ -1,0 +1,26 @@
+#temoins{background:var(--paper);padding:clamp(34px,5vw,68px) 0}
+#temoins .wrap{width:90%;max-width:880px}
+#temoins .section-head{margin:0 0 18px}
+#temoins h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:0}
+#temoins .witness-form-wrap{padding:0;margin:0;background:none;box-shadow:none;border:0}
+#temoins .witness-form-intro{max-width:76ch;margin-bottom:28px}
+#temoins .witness-form-intro p{font-size:1.13rem;line-height:1.55}
+.who{border:none;padding:0;margin:0 0 26px;min-width:0}
+#temoins h2,.who legend{font:bold 1.45rem/1.2 Georgia,serif;color:var(--navy);margin:0 0 12px;padding:0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choices label{display:flex;align-items:center;gap:10px;padding:15px;border:1px solid var(--navy);border-radius:4px;cursor:pointer;font-size:1.05rem}
+.choices label:has(:checked){background:var(--navy);color:var(--paper)}
+.choices label:focus-within{outline:2px solid var(--navy2);outline-offset:3px}
+#temoins .choices input[type=radio]{margin:0;padding:0;min-height:0;width:18px;height:18px;accent-color:var(--navy2);flex:none}
+#temoins .form-person-block{background:var(--sand);border:1px solid var(--line);padding:clamp(16px,3vw,32px)}
+#temoins .form-section-note,#temoins .form-privacy{margin:8px 0 20px;font-size:1rem;color:var(--muted)}
+#temoins .form-grid{gap:16px 22px}
+#temoins .form-grid label{display:flex;flex-direction:column;gap:6px;min-width:0;font:bold 1rem/1.4 Georgia,serif}
+#temoins .form-grid :is(input,textarea,select){background:var(--paper);border-color:#625a5570;font-size:1rem}
+#temoins .form-grid :focus{outline:2px solid var(--navy)}
+#temoins .consent{font-size:1rem}
+#temoins .form-submit{background:var(--navy);color:var(--paper);border:0;font:bold 1.08rem Georgia,serif;text-transform:none;letter-spacing:normal}
+#temoins .form-submit:hover{background:var(--navy2)}
+#temoins .form-privacy{margin-top:16px}
+@media(max-width:680px){.choices,#temoins .form-grid{grid-template-columns:minmax(0,1fr)}.choices{gap:8px}#temoins .form-submit{width:100%}}
+#witnessIdentityFields:not([hidden]){padding-bottom:26px;margin-bottom:26px;border-bottom:1px solid var(--line)}

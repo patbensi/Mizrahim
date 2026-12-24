@@ -1,5 +1,6 @@
 const pictures=[...document.querySelectorAll('.history-carousel-slide img')], captions=[['Près d’Aden, novembre 1949','Near Aden, November 1949'],['Tripoli, 1911–1912','Tripoli, 1911–1912'],['Opération Tapis volant','Operation Magic Carpet'],['Famille Dangoor, Bagdad','Dangoor family, Baghdad']];
 const stage=document.querySelector('#archive'), legend=document.querySelector('#legend');
+captions.splice(1,0,['Le voyage de Tripoli à Haifa','The journey from Tripoli to Haifa']);
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const lines=document.querySelectorAll(".exile-lines span");
 let lineIndex=0;
@@ -28,7 +29,7 @@ function change(step){
   frame.classList.toggle('shown',i===position);
  });
  legend.setAttribute('aria-live',playing?'off':'polite');
- legend.textContent=captions[position][en?1:0];
+ legend.textContent=document.documentElement.lang==="he"?["ליד עדן, נובמבר 1949","המסע מטריפולי לחיפה","טריפולי, 1911–1912","מבצע מרבד הקסמים","משפחת דנגור, בגדאד"][position]:captions[position][en?1:0];
  schedule();
 }
 motion.addEventListener('change',()=>{playing=!motion.matches;change(0)});
@@ -39,7 +40,7 @@ change(0);
 document.querySelector('#langToggle').addEventListener('click',()=>change(0));
 const modal=document.querySelector('#film');
 document.querySelector('#watch').onclick=()=>{
- modal.innerHTML='<button aria-label="Fermer / Close">×</button><iframe title="Mizrahim" allow="autoplay; fullscreen" src="https://www.youtube-nocookie.com/embed/qRQ7utdMOIg?autoplay=1"></iframe><a href="https://www.youtube.com/watch?v=qRQ7utdMOIg" target="_blank">YouTube</a>';
+ modal.innerHTML='<button aria-label="Fermer / Close / סגירה">×</button><iframe title="Mizrahim" allow="autoplay; fullscreen" src="https://www.youtube-nocookie.com/embed/qRQ7utdMOIg?autoplay=1"></iframe><a href="https://www.youtube.com/watch?v=qRQ7utdMOIg" target="_blank">YouTube</a>';
  modal.showModal();
 };
 modal.onclick=e=>{if(e.target===modal||e.target.tagName==='BUTTON')modal.close()};

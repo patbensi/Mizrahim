@@ -55,6 +55,9 @@ details{color:#211e1b;font-size:.9rem;padding:13px 4%;background:#f6eee5}
 summary{cursor:pointer;font-weight:bold}details div{margin:10px 0}a{color:#8d1b36}
 @media(max-width:670px){header b{font-size:1.05rem}select{max-width:51%;font-size:.85rem}.film{min-height:432px;padding:195px 6% 40px;align-items:center}img{width:100%;height:235px;object-position:center 37%}.film:after{background:linear-gradient(transparent 23%,#68152c 54%)}article,.end article{width:100%}h2{font-size:2.8rem}p{font-size:1.09rem}small{font-size:.75rem}nav{padding:0 1%;display:grid;grid-template-columns:repeat(4,1fr)}nav button{font-size:.75rem}.end{padding-top:45px}.end h2{font-size:1.75rem}footer{padding:8px}footer button{min-width:0;flex:1;font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+:host([dir=rtl]) .film{direction:ltr}
+:host([dir=rtl]) article,:host([dir=rtl]) small{direction:rtl}
+:host([dir=rtl]) em{letter-spacing:normal}
 </style>
 <section><header><b></b><select></select></header>
 <div class="film"><article><em></em><h2></h2><p></p><div class="track"><i></i></div></article><small></small></div>
@@ -64,7 +67,9 @@ const q=s=>root.querySelector(s),film=q('.film'),sel=q('select'),[prev,play,next
 const imgs=photos.map(src=>{let i=new Image();i.alt='';i.src=src;film.prepend(i);return i});
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let step=0,playing=!motion.matches,visible=false,timer,lang=0;
-const tr=(a,b)=>lang?b:a;
+const tr=(a,b,c)=>[a,b,c][lang];
+const heCountries=['אלג׳יריה','מצרים','עיראק','לבנון','לוב','מרוקו','סוריה','תוניסיה','תימן ועדן'];
+const heCredits=['משפחת דנגור, בגדאד · צלם לא ידוע','טריפולי, 1911–1912 · Agence Rol, K258197','ליד עדן, 1949 · זולטן קלוגר / לע״מ','לוד, 1950 · הנס פין / לע״מ','חיפה, 1954 · פריץ כהן / לע״מ','באר שבע, 1956 · פריץ כהן / לע״מ · CC BY-SA 4.0'];
 const markers=Array.from({length:8},(_,i)=>{let b=document.createElement('button');b.onclick=()=>{playing=false;show(i)};q('nav').append(b);return b});
 function schedule(){
  clearTimeout(timer);
@@ -75,48 +80,49 @@ function show(i){
  if(step===7)playing=false;
  let country=sel.selectedIndex-1;
  const vals=country<0?[2,3,4,5].map(k=>Math.round(data.reduce((s,r)=>s+r[k],0)/1000)*1000):data[country].slice(2);
- let years=[tr('Origines','Origins'),'1492','1948','1958','1968','1978','2024',tr('Mémoire','Memory')];
+ let years=[tr('Origines','Origins','ראשית'),'1492','1948','1958','1968','1978','2024',tr('Mémoire','Memory','זיכרון')];
  markers.forEach((b,n)=>{b.textContent=years[n];b.setAttribute('aria-pressed',n===step)});
  imgs.forEach((img,n)=>img.classList.toggle('on',n===step||step===6&&n===0));
  film.classList.toggle('today',step===6);
  film.classList.toggle('end',step===7);
  const count=step>=2&&step<=5;
- q('em').textContent=step===0?tr('DEPUIS L’ANTIQUITÉ','SINCE ANTIQUITY'):step===1?tr('MÉDITERRANÉE','MEDITERRANEAN'):step===7?'MIZRAHIM':years[step];
- q('h2').textContent=step===0?tr('2 000 ans','2,000 years'):step===1?'1492':step===7?tr('Ils ont quitté leurs maisons.\nIls ont emporté leur mémoire.','They left their homes.\nThey took their memories with them.'):step===6?'':'≈ '+vals[step-2].toLocaleString(lang?'en-US':'fr-FR');
- q('p').textContent=step===0?tr('Depuis plus de deux millénaires, des communautés juives vivent en Afrique du Nord et au Moyen-Orient.','Jewish communities have lived in North Africa and the Middle East for over two millennia.'):step===1?tr('Après leur expulsion d’Espagne, des familles juives rejoignent les communautés du Maghreb et de la Méditerranée orientale.','After their expulsion from Spain, Jewish families join communities in North Africa and the eastern Mediterranean.'):count?tr('Population juive estimée · ','Estimated Jewish population · ')+sel.selectedOptions[0].textContent:'';
+ q('em').textContent=step===0?tr('DEPUIS L’ANTIQUITÉ','SINCE ANTIQUITY','מימי קדם'):step===1?tr('MÉDITERRANÉE','MEDITERRANEAN','אגן הים התיכון'):step===7?'MIZRAHIM':years[step];
+ q('h2').textContent=step===0?tr('2 000 ans','2,000 years','אלפיים שנה'):step===1?'1492':step===7?tr('Ils ont quitté leurs maisons.\nIls ont emporté leur mémoire.','They left their homes.\nThey took their memories with them.','הם עזבו את בתיהם.\nאת זיכרונותיהם לקחו איתם.'):step===6?'':'≈ '+vals[step-2].toLocaleString(lang?'en-US':'fr-FR');
+ q('p').textContent=step===0?tr('Depuis plus de deux millénaires, des communautés juives vivent en Afrique du Nord et au Moyen-Orient.','Jewish communities have lived in North Africa and the Middle East for over two millennia.','קהילות יהודיות חיו בצפון אפריקה ובמזרח התיכון במשך יותר מאלפיים שנה.'):step===1?tr('Après leur expulsion d’Espagne, des familles juives rejoignent les communautés du Maghreb et de la Méditerranée orientale.','After their expulsion from Spain, Jewish families join communities in North Africa and the eastern Mediterranean.','לאחר גירוש ספרד הצטרפו משפחות יהודיות לקהילות במגרב ובמזרח הים התיכון.'):count?tr('Population juive estimée · ','Estimated Jewish population · ','אומדן האוכלוסייה היהודית · ')+sel.selectedOptions[0].textContent:'';
  q('.track').hidden=!count;
  q('i').style.width=count?(100*vals[step-2]/Math.max(...vals))+'%':'100%';
- q('small').textContent=step<6?credits[step][lang]:'';
+ q('small').textContent=step<6?(lang===2?heCredits[step]:credits[step][lang]):'';
  if(step===6){
   const pair=country===3||country===6;
-  const estimate=[null,'≈ 100',null,'≈ 100',null,tr('≈ 2 100','≈ 2,100'),'≈ 100',tr('≈ 1 000','≈ 1,000'),null];
-  q('em').textContent=tr('AUJOURD’HUI · ESTIMATION 2024','TODAY · 2024 ESTIMATE');
-  q('h2').textContent=country<0?tr('< 4 000','< 4,000'):estimate[country]||'< 100';
-  q('p').textContent=country<0?tr('Juifs dans les neuf pays, dont environ 2 100 au Maroc et 1 000 en Tunisie.','Jews in the nine countries, including about 2,100 in Morocco and 1,000 in Tunisia.'):pair?tr('Syrie et Liban réunis. La source ne distingue pas les deux pays.','Syria and Lebanon combined. No separate figures are available.'):tr('Population juive estimée · ','Estimated Jewish population · ')+sel.selectedOptions[0].textContent;
-  q('small').textContent=tr('Bagdad · Famille Dangoor, photo d’archives','Baghdad · Dangoor family, archival photograph');
+  const estimate=[null,'≈ 100',null,'≈ 100',null,tr('≈ 2 100','≈ 2,100','≈ 2,100'),'≈ 100',tr('≈ 1 000','≈ 1,000','≈ 1,000'),null];
+  q('em').textContent=tr('AUJOURD’HUI · ESTIMATION 2024','TODAY · 2024 ESTIMATE','כיום · אומדן לשנת 2024');
+  q('h2').textContent=country<0?tr('< 4 000','< 4,000','פחות מ־4,000'):estimate[country]||tr('< 100','< 100','פחות מ־100');
+  q('p').textContent=country<0?tr('Juifs dans les neuf pays, dont environ 2 100 au Maroc et 1 000 en Tunisie.','Jews in the nine countries, including about 2,100 in Morocco and 1,000 in Tunisia.','יהודים בתשע המדינות, מהם כ־2,100 במרוקו וכ־1,000 בתוניסיה.'):pair?tr('Syrie et Liban réunis. La source ne distingue pas les deux pays.','Syria and Lebanon combined. No separate figures are available.','סוריה ולבנון יחד. המקור אינו מפריד בין שתי המדינות.'):tr('Population juive estimée · ','Estimated Jewish population · ','אומדן האוכלוסייה היהודית · ')+sel.selectedOptions[0].textContent;
+  q('small').textContent=tr('Bagdad · Famille Dangoor, photo d’archives','Baghdad · Dangoor family, archival photograph','בגדאד · משפחת דנגור, תצלום ארכיון');
  }
  if(!motion.matches)q('article').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:750});
  prev.disabled=step===0;next.disabled=step===7;
- play.textContent=playing?'Pause':step===7?tr('Rejouer','Replay'):tr('Lecture','Play');
+ play.textContent=playing?tr('Pause','Pause','השהיה'):step===7?tr('Rejouer','Replay','הפעלה מחדש'):tr('Lecture','Play','הפעלה');
  schedule();
 }
 function translate(){
- lang=document.documentElement.lang==='en'?1:0;
+ lang=document.documentElement.lang==='he'?2:document.documentElement.lang==='en'?1:0;
+ host.dir=lang===2?'rtl':'ltr';
  const old=sel.selectedIndex;
- sel.replaceChildren(...[tr('Les neuf pays','All nine countries'),...data.map(r=>r[lang])].map(t=>new Option(t)));
+ sel.replaceChildren(...[tr('Les neuf pays','All nine countries','כל תשע המדינות'),...data.map((r,i)=>lang===2?heCountries[i]:r[lang])].map(t=>new Option(t)));
  sel.selectedIndex=Math.max(0,old);
- sel.setAttribute('aria-label',tr('Choix du pays','Select country'));
- q('b').textContent=tr('Repères historiques','Historical timeline');
- q('nav').setAttribute('aria-label',tr('Étapes de la frise','Timeline chapters'));
- prev.textContent=tr('Précédent','Previous');next.textContent=tr('Suivant','Next');
- q('summary').textContent=tr('Sources et méthode','Sources and method');
- q('details div').textContent=tr('Les chiffres indiquent les populations résidentes estimées, et non le nombre de départs. De 1948 à 1978, pour les neuf pays, nous avons additionné les lignes du tableau de la Jewish Virtual Library (Yémen et Aden réunis) et arrondi au millier. Les totaux imprimés dans ce tableau diffèrent de ces sommes. La barre compare les quatre estimations du territoire choisi à leur maximum. Les étapes ne sont pas espacées à l’échelle du temps. Les photos illustrent le récit et portent leurs propres dates.','Figures estimate resident populations, not departures. For 1948–1978, we summed the nine country rows of the Jewish Virtual Library table (Yemen and Aden combined) and rounded to the nearest thousand. The printed totals differ from these sums. Bars are relative to the highest of the four estimates for the selected area. Intervals are not to scale. Archival photographs are illustrative and dated separately.');
- q('details div').textContent+=tr(' Au 1ᵉʳ janvier 2024, le tableau 8.17 de Sergio DellaPergola indique environ 3 300 personnes pour le Maroc, la Tunisie, l’Égypte et le groupe Syrie–Liban. Les quatre autres pays ne sont pas détaillés, chacun étant sous le seuil de 100. Le total de moins de 4 000 est un ordre de grandeur déduit de ces estimations arrondies. Les méthodes diffèrent selon les sources.',' As of 1 January 2024, Sergio DellaPergola’s Table 8.17 reports about 3,300 people in Morocco, Tunisia, Egypt and Syria–Lebanon combined. The remaining four countries are each below the reporting threshold of 100. The figure of fewer than 4,000 is inferred from rounded estimates. The sources use different methods.');
+ sel.setAttribute('aria-label',tr('Choix du pays','Select country','בחירת מדינה'));
+ q('b').textContent=tr('Repères historiques','Historical timeline','ציוני דרך בהיסטוריה');
+ q('nav').setAttribute('aria-label',tr('Étapes de la frise','Timeline chapters','תחנות בציר הזמן'));
+ prev.textContent=tr('Précédent','Previous','הקודם');next.textContent=tr('Suivant','Next','הבא');
+ q('summary').textContent=tr('Sources et méthode','Sources and method','מקורות ושיטת החישוב');
+ q('details div').textContent=tr('Les chiffres indiquent les populations résidentes estimées, et non le nombre de départs. De 1948 à 1978, pour les neuf pays, nous avons additionné les lignes du tableau de la Jewish Virtual Library (Yémen et Aden réunis) et arrondi au millier. Les totaux imprimés dans ce tableau diffèrent de ces sommes. La barre compare les quatre estimations du territoire choisi à leur maximum. Les étapes ne sont pas espacées à l’échelle du temps. Les photos illustrent le récit et portent leurs propres dates.','Figures estimate resident populations, not departures. For 1948–1978, we summed the nine country rows of the Jewish Virtual Library table (Yemen and Aden combined) and rounded to the nearest thousand. The printed totals differ from these sums. Bars are relative to the highest of the four estimates for the selected area. Intervals are not to scale. Archival photographs are illustrative and dated separately.','המספרים הם אומדנים של מספר התושבים ולא של מספר העוזבים. לשנים 1948–1978 סיכמנו את שורות תשע המדינות בטבלת הספרייה היהודית הווירטואלית (תימן ועדן יחד) ועיגלנו לאלף הקרוב. הסכומים המודפסים בטבלה שונים מתוצאות החישוב. הפס משווה כל אחד מארבעת האומדנים באזור הנבחר לגבוה שבהם. המרווחים בין התחנות אינם משקפים את משך הזמן שחלף. התצלומים נועדו להמחשה ותאריכיהם מצוינים בנפרד.');
+ q('details div').textContent+=tr(' Au 1ᵉʳ janvier 2024, le tableau 8.17 de Sergio DellaPergola indique environ 3 300 personnes pour le Maroc, la Tunisie, l’Égypte et le groupe Syrie–Liban. Les quatre autres pays ne sont pas détaillés, chacun étant sous le seuil de 100. Le total de moins de 4 000 est un ordre de grandeur déduit de ces estimations arrondies. Les méthodes diffèrent selon les sources.',' As of 1 January 2024, Sergio DellaPergola’s Table 8.17 reports about 3,300 people in Morocco, Tunisia, Egypt and Syria–Lebanon combined. The remaining four countries are each below the reporting threshold of 100. The figure of fewer than 4,000 is inferred from rounded estimates. The sources use different methods.',' נכון ל־1 בינואר 2024, לפי טבלה 8.17 של סרג׳ו דלה־פרגולה, חיו כ־3,300 יהודים במרוקו, בתוניסיה, במצרים ובסוריה ולבנון יחד. ארבע המדינות האחרות אינן מפורטות משום שבכל אחת מהן חיו פחות ממאה יהודים. הסך של פחות מ־4,000 הוא הערכה המבוססת על האומדנים המעוגלים. שיטות החישוב שונות בין המקורות.');
  show(step);
 }
 prev.onclick=()=>{playing=false;show(step-1)};
 next.onclick=()=>{playing=false;show(step+1)};
-play.onclick=()=>{playing=!playing;if(step===7)show(0);else{play.textContent=playing?'Pause':tr('Lecture','Play');schedule()}};
+play.onclick=()=>{playing=!playing;if(step===7)show(0);else{play.textContent=playing?tr('Pause','Pause','השהיה'):tr('Lecture','Play','הפעלה');schedule()}};
 sel.onchange=()=>{playing=false;show(step<2||step===7?2:step)};
 motion.onchange=()=>{playing=!motion.matches;show(step)};
 document.addEventListener('visibilitychange',schedule);

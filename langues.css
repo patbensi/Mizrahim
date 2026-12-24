@@ -1,0 +1,29 @@
+#langToggle{display:flex;align-items:center;gap:2px;white-space:nowrap;padding:3px;border:1px solid #8d1b3633;background:var(--sand);border-radius:24px}
+#langToggle button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:60px;min-height:34px;padding:4px 10px;border:0;border-radius:20px;background:transparent;color:var(--navy2);font:bold 14px/1.2 Georgia,serif;cursor:pointer}
+#langToggle button span{font:17px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#langToggle button:hover{background:var(--paper)}
+#langToggle button[aria-pressed=true]{background:var(--navy);color:var(--paper)}
+#langToggle button:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
+.topbar .navtools{right:2%}
+@media(min-width:981px){.topbar .brand{max-width:calc(100vw - 510px)}}
+@media(max-width:980px){
+ :root{--mast:clamp(128px,20vw,156px)}
+ .topbar .brand{width:min(80vw,calc((var(--mast) - 60px)*5.5));align-self:start;margin-top:8px}
+ .topbar .navtools{inset:calc(var(--mast) - 56px) auto auto 50%;transform:translateX(-50%)}
+ #langToggle button{min-width:68px;min-height:36px}
+}
+html[dir=rtl] :is(main,footer,.story,.exile-lines,.witness-form-intro,.section-head,.author,.witness-caption,.footer .brand){text-align:right;letter-spacing:normal}
+html[dir=rtl] :is(h1,h2,h3,.role,.kicker,button,.tabs a){letter-spacing:normal}
+html[dir=rtl] .section-head :is(h1,h2,h3){border-left:0;padding-left:0;border-right:5px solid var(--navy);padding-right:.38em}
+html[dir=rtl] .story .exile-lines{padding:0 .55em 0 0;background-position:right center}
+html[dir=rtl] #legend{margin-left:0;margin-right:auto}
+html[dir=rtl] .project-urgency-list li{padding:0 25px 0 0}
+html[dir=rtl] .project-urgency-list li:before{left:auto;right:0}
+html[dir=rtl] :is(input[type=email],input[type=tel],a[href^="tel:"],.history-carousel-controls,.thumbnails,.period,.archive-key-stats strong:not([data-he]),#photo-position){direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .period{justify-content:flex-end}
+html[dir=rtl] .period:before{order:1}
+html[dir=rtl] .footer-social{flex-wrap:wrap}
+@media(min-width:721px){
+ html[dir=rtl] #archive{left:0;right:auto}
+ html[dir=rtl] .cover:after{background:linear-gradient(270deg,var(--sand) 29%,#f6eee5f2 37%,transparent 65%)}
+}

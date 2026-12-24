@@ -48,6 +48,13 @@ const [label,pause,replay,zoom]=bar.children;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 let time=0,last=0,frame=0,active=false,playing=!motion.matches,phase=-1;
 function labels(){
+ if(document.documentElement.lang==='he'){
+  label.textContent=['לישראל','לאירופה וליבשת אמריקה','ההגירה הגדולה · 1945–1975'][phase];
+  pause.textContent=playing?'השהיה':'הפעלה';
+  replay.textContent='הפעלה מחדש';
+  zoom.textContent=fig.classList.contains('enlarged')?'סגירה':'הגדלה';
+  return;
+ }
  const en=document.documentElement.lang==='en';
  label.textContent=(en?['Routes to Israel','Routes to Europe and the Americas','The great migration · 1945–1975']:['Vers Israël','Vers l’Europe et les Amériques','La grande migration · 1945–1975'])[phase];
  pause.textContent=playing?'Pause':en?'Play':'Lecture';

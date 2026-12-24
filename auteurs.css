@@ -1,0 +1,30 @@
+#auteurs{padding:clamp(36px,5vw,70px) 0}
+#auteurs .wrap{width:90%;max-width:1100px}
+#auteurs>.wrap>.section-head{max-width:780px;margin-bottom:32px}
+#auteurs h1{font-size:clamp(2rem,4vw,3rem);line-height:1.1;color:var(--navy);margin:0 0 16px}
+.about-lead{font:italic clamp(1.12rem,1.8vw,1.35rem)/1.5 Georgia,serif;color:var(--muted);margin:0}
+#auteurs .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,44px);align-items:start}
+#auteurs .author{display:block;min-width:0;border:0;padding:0;background:none}
+#auteurs .author-photo{display:block;width:100%;height:auto;max-height:none;aspect-ratio:1.1;object-position:50% 37%;padding:0;border:0}
+#auteurs .identity{padding:22px 0 18px}
+#auteurs .identity h2{color:var(--navy);font-size:clamp(1.55rem,2.65vw,2.1rem);line-height:1.16;margin:0 0 6px}
+#auteurs .role{font:italic 1.1rem/1.45 Georgia,serif;color:var(--muted);margin:0}
+.author summary{cursor:pointer;list-style:none;border-block:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px 0;color:var(--navy2);font-weight:bold;font-size:1.04rem}
+.author summary::-webkit-details-marker{display:none}
+.author summary:after{content:"+";font:1.6rem/1 Georgia;color:var(--navy)}
+.author details[open] summary:after{content:"−"}
+.author summary:hover{text-decoration:underline;text-underline-offset:4px}
+#auteurs .author p{font-size:1.06rem;line-height:1.68;margin:18px 0 0}
+.credits{margin-top:clamp(36px,5vw,68px);padding:clamp(20px,3vw,38px);background:var(--sand);display:grid;grid-template-columns:1fr 2fr;gap:32px}
+.credits .section-head{margin:0 0 20px}
+.credits .section-subtitle{font-size:1.55rem;margin:0}
+.production p{line-height:1.85;margin:0;font-size:1.03rem}
+.production strong{font-size:1.25rem}
+.production a{color:var(--navy)}
+.credits .partners-grid{gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.credits .partner-logo-card{padding:14px;gap:12px;justify-content:start;text-align:center;font-size:.96rem;line-height:1.4;color:var(--ink)}
+.credits .partner-logo-card img{height:80px;width:100%}
+.credits .partner-logo-card:hover{border-color:var(--navy)}
+@media(max-width:850px){.credits{grid-template-columns:1fr}}
+@media(max-width:680px){#auteurs .grid-2{grid-template-columns:1fr;gap:36px}.credits .partners-grid{grid-template-columns:1fr}#auteurs .identity{padding:16px 0}}
+#auteurs .author-photo--benayoun{object-position:50% 12%}

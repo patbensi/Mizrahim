@@ -160,3 +160,29 @@ html{scroll-padding-top:138px}}
 /* Typographie */
 :root{--serif:Georgia,serif;--sans:var(--serif);--heading:var(--serif)}
 body,button,input,textarea,select,option{font-family:var(--serif)}
+
+#actualites .section-title{font-size:clamp(1.875rem,3.2vw,3rem)}
+#actualites .presentation-video .section-title{font-size:clamp(1.4rem,2.4vw,1.8rem)}
+#actualites .section-subtitle{font-size:clamp(1.25rem,2vw,1.5rem)}
+#actualites .witness-caption h3{font-size:1.25rem}
+
+/* Cadrage du tirage original, sans sa marge ni son étiquette. */
+#archive{overflow:hidden}
+#archive img[src$="tripoli-haifa.jpg"]{
+ object-position:32% 50%;transform:scale(1.13);transform-origin:20% 50%;
+ filter:grayscale(1) contrast(1.12) brightness(1.03);
+}
+#archives .thumbnails{grid-template-columns:repeat(5,minmax(0,1fr))}
+#archives .voyage-print{width:min(100%,675px);aspect-ratio:1.298;margin:0 auto 15px;overflow:hidden;border:8px solid var(--sand);box-shadow:0 0 0 1px var(--line)}
+#archives .voyage-print img{display:block;width:109%;max-width:none;height:auto;transform:translateY(-6%);filter:grayscale(1) contrast(1.12) brightness(1.03)}
+#archives .thumbnails button{overflow:hidden}
+#archives .thumbnails img[src$="tripoli-haifa.jpg"]{filter:grayscale(1) contrast(1.12);transform:scale(1.2)}
+
+/* Filet entre le logo et la navigation */
+.topbar .tabs{position:relative;padding-top:clamp(14px,1.5vw,20px)}
+.topbar .tabs::before{
+ content:"";position:absolute;inset:0 10px auto;height:3px;
+ background:linear-gradient(var(--navy),var(--navy)) center / clamp(42px,6vw,78px) 3px no-repeat,
+ linear-gradient(90deg,transparent,#8d1b3659 20% 80%,transparent) center / 100% 1px no-repeat;
+ pointer-events:none
+}

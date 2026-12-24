@@ -2,7 +2,8 @@ function toggleCountry(button,id){const panel=document.getElementById(id);const 
   const translations = [...document.querySelectorAll("[data-fr][data-en]")];
   const richTranslations = [...document.querySelectorAll("[data-fr-html][data-en-html]")];
   const langToggle = document.getElementById("langToggle");
-  let currentLang = localStorage.getItem("mizrahim-language") || "fr";
+  const requestedLanguage = new URLSearchParams(location.search).get("lang");
+  let currentLang = requestedLanguage || localStorage.getItem("mizrahim-language") || "fr";
   function setLanguage(lang){
     currentLang = lang;
     localStorage.setItem("mizrahim-language", lang);
@@ -39,23 +40,40 @@ function toggleCountry(button,id){const panel=document.getElementById(id);const 
     document.querySelectorAll("meta[data-fr-content][data-en-content]").forEach(el => {
       el.setAttribute("content", el.getAttribute("data-" + lang + "-content"));
     });
-    langToggle.textContent = lang === "fr" ? "EN" : "FR";
-    langToggle.setAttribute("aria-label", lang === "fr" ? "Passer en anglais" : "Switch to French");
+    document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+    langToggle.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed",button.lang===lang));
   }
-  setLanguage(currentLang);
-  langToggle.addEventListener("click", () => setLanguage(currentLang === "fr" ? "en" : "fr"));
+  setLanguage(["fr","en","he"].includes(currentLang) ? currentLang : "fr");
+  langToggle.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (button) {
+      setLanguage(button.lang);
+      const url = new URL(location.href);
+      if (url.searchParams.has("lang")) {
+        url.searchParams.set("lang", button.lang);
+        history.replaceState(null, "", url);
+      }
+    }
+  });
   const samePerson = document.getElementById("samePerson");
   if (samePerson) {
     const identityFields = document.getElementById("witnessIdentityFields");
-    const links = [["nom_contact", "nom_temoin"], ["prenom_contact", "prenom_temoin"], ["age_contact", "age_temoin"], ["residence_contact", "residence_actuelle"]];
+    const links = [["nom_contact", "nom_temoin"], ["prenom_contact", "prenom_temoin"], ["age_contact", "age_temoin"], ["residence_contact", "residence_actuelle"], ["email_contact", "email_temoin"], ["telephone_contact", "telephone_temoin"], ["pays_contact", "pays_temoin"]];
+    const form = samePerson.form;
     const syncIdentity = () => {
       identityFields.hidden = samePerson.checked;
-      if (samePerson.checked) links.forEach(([source, target]) => {
-        document.querySelector(`[name="${target}"]`).value = document.querySelector(`[name="${source}"]`).value;
-      });
+      identityFields.querySelectorAll("input").forEach(field => field.disabled = samePerson.checked);
     };
-    samePerson.addEventListener("change", syncIdentity);
-    links.forEach(([source]) => document.querySelector(`[name="${source}"]`).addEventListener("input", syncIdentity));
+    form.addEventListener("change", syncIdentity);
+    window.addEventListener("pageshow", syncIdentity);
+    syncIdentity();
+    form.addEventListener("formdata", ({formData}) => {
+      if (samePerson.checked) {
+        links.forEach(([source, target]) => formData.set(target, formData.get(source)));
+      } else {
+        formData.delete("temoin_est_contact");
+      }
+    });
   }
 const gallery=document.querySelector('.history-carousel');
 if(gallery){
@@ -93,7 +111,7 @@ if(gallery){
     count.setAttribute('aria-live',playing?'off':'polite');
     count.textContent=(index+1)+' / '+slides.length;
     pause.textContent=playing?'Ⅱ':'▶';
-    pause.title=playing?(en?'Pause slideshow':'Mettre en pause'):(en?'Play slideshow':'Lancer le diaporama');
+    pause.title=currentLang==='he'?(playing?'השהיית המצגת':'הפעלת המצגת'):playing?(en?'Pause slideshow':'Mettre en pause'):(en?'Play slideshow':'Lancer le diaporama');
     pause.setAttribute('aria-label',pause.title);
     schedule();
   }
