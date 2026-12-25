@@ -20,7 +20,7 @@
 <meta content="#8d1b36" name="theme-color"/>
 <title data-en="MIZRAHIM — Support us" data-fr="MIZRAHIM — Nous soutenir" data-he="מזרחים — תמיכה במיזם">MIZRAHIM — Nous soutenir</title>
 <link rel="stylesheet" href="styles.css?v=georgia"/>
-<link rel="stylesheet" href="edition.css?v=georgia"/><link rel="stylesheet" href="heritage.css?v=donateurs"><link rel="stylesheet" href="langues.css?v=drapeaux"/></head>
+<link rel="stylesheet" href="edition.css?v=georgia"/><link rel="stylesheet" href="heritage.css?v=helloasso"><link rel="stylesheet" href="langues.css?v=drapeaux"/></head>
 <body>
 <header class="topbar">
 <div class="wrap nav">
@@ -46,12 +46,12 @@
 <section class="section support">
 <div class="wrap">
 <h1 class="section-title" data-fr="Nous soutenir" data-en="Support us" data-he="תמיכה במיזם">Nous soutenir</h1>
-<p data-fr="Pour connaître les modalités de don, choisissez votre pays et écrivez à notre équipe." data-en="Choose your country to email our team about how to donate." data-he="בחרו את המדינה שלכם וכתבו לצוות שלנו כדי לברר כיצד לתרום.">Pour connaître les modalités de don, choisissez votre pays et écrivez à notre équipe.</p>
+<p data-fr="Depuis la France, faites un don sur HelloAsso directement sur cette page. Depuis les États-Unis ou Israël, contactez notre équipe." data-en="In France, donate through HelloAsso on this page. In the United States or Israel, contact our team." data-he="מצרפת ניתן לתרום דרך HelloAsso ישירות בעמוד זה. מארצות הברית או מישראל ניתן לפנות לצוות שלנו.">Depuis la France, faites un don sur HelloAsso directement sur cette page. Depuis les États-Unis ou Israël, contactez notre équipe.</p>
 <div class="donors">
 <section class="donor">
 <span aria-hidden="true">🇫🇷</span>
 <h2 data-fr="Donateurs français" data-en="Donors in France" data-he="תורמים מצרפת">Donateurs français</h2>
-<a class="support-contact" href="mailto:mizrahim.info@gmail.com?subject=MIZRAHIM%20%E2%80%94%20Don%20%E2%80%94%20France" data-fr="Demander les modalités" data-en="Ask how to donate" data-he="בירור פרטים לתרומה">Demander les modalités</a>
+<a class="support-contact" href="#don-france" data-fr="Faire un don" data-en="Donate" data-he="לתרומה">Faire un don</a>
 </section>
 <section class="donor">
 <span aria-hidden="true">🇺🇸</span>
@@ -64,6 +64,22 @@
 <a class="support-contact" href="mailto:mizrahim.info@gmail.com?subject=MIZRAHIM%20%E2%80%94%20Don%20%E2%80%94%20Isra%C3%ABl" data-fr="Demander les modalités" data-en="Ask how to donate" data-he="בירור פרטים לתרומה">Demander les modalités</a>
 </section>
 </div>
+<section id="don-france" aria-labelledby="titre-don" tabindex="-1">
+<h2 id="titre-don" data-fr="Soutenir MIZRAHIM depuis la France" data-en="Support MIZRAHIM from France" data-he="תמיכה במיזם מזרחים מצרפת">Soutenir MIZRAHIM depuis la France</h2>
+<a href="https://www.helloasso.com/associations/qui-vive-association/collectes/mizrahim" target="_blank" rel="noopener noreferrer" data-fr="Ouvrir la collecte sur HelloAsso ↗" data-en="Open the campaign on HelloAsso ↗" data-he="פתיחת עמוד הקמפיין ב־HelloAsso ↗">Ouvrir la collecte sur HelloAsso ↗</a>
+<iframe id="haWidget" title="Collecte MIZRAHIM sur HelloAsso" data-fr-title="Collecte MIZRAHIM sur HelloAsso" data-en-title="MIZRAHIM fundraiser on HelloAsso" data-he-title="קמפיין מזרחים ב־HelloAsso" allow="payment 'self' https://paymenthub.helloassopay.com https://helloasso.com" allowtransparency="true" scrolling="auto" src="https://www.helloasso.com/associations/qui-vive-association/collectes/mizrahim/widget"></iframe>
+<script>
+{
+ const widget = document.getElementById('haWidget');
+ const origin = new URL(widget.src).origin;
+ window.addEventListener('message', event => {
+   if (event.source !== widget.contentWindow || event.origin !== origin) return;
+   const height = Number(event.data?.height);
+   if (Number.isFinite(height) && height > 0) widget.style.height = Math.ceil(height) + 'px';
+ });
+}
+</script>
+</section>
 <aside><p><span data-fr="Pour proposer un partenariat, écrivez-nous à" data-en="For partnerships, email us at" data-he="להצעת שיתוף פעולה כתבו לנו לכתובת">Pour proposer un partenariat, écrivez-nous à</span> <a dir="ltr" href="mailto:mizrahim.info@gmail.com">mizrahim.info@gmail.com</a></p>
 <a href="temoins.html" data-fr="Découvrir l’appel à témoins" data-en="Read our call for witnesses" data-he="לקריאת הקול הקורא">Découvrir l’appel à témoins</a></aside>
 </div>
