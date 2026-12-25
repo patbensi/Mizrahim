@@ -7,8 +7,8 @@
 .topbar .navtools{right:2%}
 @media(min-width:981px){.topbar .brand{max-width:calc(100vw - 510px)}}
 @media(max-width:980px){
- :root{--mast:clamp(128px,20vw,156px)}
- .topbar .brand{width:min(80vw,calc((var(--mast) - 60px)*5.5));align-self:start;margin-top:8px}
+ :root{--mast:clamp(112px,17vw,136px)}
+ .topbar .brand{width:min(62vw,calc((var(--mast) - 60px)*4.65));align-self:start;margin-top:12px}
  .topbar .navtools{inset:calc(var(--mast) - 56px) auto auto 50%;transform:translateX(-50%)}
  #langToggle button{min-width:68px;min-height:36px}
 }
@@ -26,4 +26,16 @@ html[dir=rtl] .footer-social{flex-wrap:wrap}
 @media(min-width:721px){
  html[dir=rtl] #archive{left:0;right:auto}
  html[dir=rtl] .cover:after{background:linear-gradient(270deg,var(--sand) 29%,#f6eee5f2 37%,transparent 65%)}
+}
+.topbar .header-support{position:absolute;left:2%;top:calc(var(--mast)/2);transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;background:var(--navy);color:var(--paper);border-radius:26px;font:bold 17px/1.2 Georgia,serif;text-decoration:none;box-shadow:0 3px 7px #68152c24}
+.topbar .header-support:is(:hover,:focus-visible){background:var(--navy2)}
+.header-support:hover svg{fill:currentColor}
+@media(max-width:980px){
+ .topbar .header-support{top:calc(var(--mast) - 33px);padding:11px 16px;font-size:15px}
+ .topbar .navtools{left:auto;right:2%;transform:none}
+}
+@media(max-width:480px){
+ :root{--mast:158px}
+ .topbar .header-support{top:79px;left:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:9px 18px}
+ .topbar .navtools{left:50%;right:auto;transform:translateX(-50%);top:105px}
 }
