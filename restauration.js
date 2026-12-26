@@ -31,6 +31,10 @@ window.offrirRestauration=function({ticket,expires},photo,ratio,consent,colorize
   try{
    const format=ratio>1.22?'1536x1024':ratio<.82?'1024x1536':'1024x1024'
    const r=await fetch('/api/photos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'restore',photo,ticket,format,consent:colorize?'colorization-v1':'restoration-v1'})})
+   if(r.status===429){
+    const detail=await r.json().catch(()=>null)
+    if(['daily','monthly'].includes(detail?.limit))throw detail.limit
+   }
    if(!r.ok||!r.headers.get('content-type')?.startsWith('image/jpeg'))throw r.status
    const jpeg=await r.blob()
    url=URL.createObjectURL(jpeg)
@@ -72,7 +76,9 @@ window.offrirRestauration=function({ticket,expires},photo,ratio,consent,colorize
    setTimeout(()=>{URL.revokeObjectURL(url);after.remove();mobile.remove();link.remove();hint.remove();expire()},1800000)
   }catch(code){
    loader.remove();if(url)URL.revokeObjectURL(url)
-   status.textContent=code===429?t('Quota atteint. Votre dépôt reste enregistré.','Limit reached. Your submission is saved.','המכסה מוצתה. התמונה נשמרה.'):t('Restauration indisponible. Votre dépôt reste enregistré.','Restoration unavailable. Your submission is saved.','השחזור אינו זמין. התמונה נשמרה.')
+   status.textContent=code==='daily'?t('Votre photo est enregistrée. Les 10 essais du jour pour cette adresse IP ont été utilisés. Les restaurations reprendront à minuit UTC.','Your photo is saved. All 10 attempts for this IP address have been used today. Restorations resume at midnight UTC.','התמונה נשמרה. נוצלו כל 10 הניסיונות היומיים לכתובת IP זו. השירות יתחדש בחצות לפי שעון UTC.'):
+    code==='monthly'?t('Votre photo est enregistrée. Le site a atteint son plafond mensuel de restauration. Le service reprendra le 1ᵉʳ du mois prochain à minuit UTC.','Your photo is saved. The site has reached its monthly restoration limit. Service resumes on the first of next month at midnight UTC.','התמונה נשמרה. האתר הגיע למכסת השחזורים החודשית. השירות יתחדש בראשון לחודש הבא בחצות לפי שעון UTC.'):
+    code===429?t('Quota atteint. Votre dépôt reste enregistré.','Limit reached. Your submission is saved.','המכסה מוצתה. התמונה נשמרה.'):t('Restauration indisponible. Votre dépôt reste enregistré.','Restoration unavailable. Your submission is saved.','השחזור אינו זמין. התמונה נשמרה.')
   }finally{photo=null}
  }
  return start()

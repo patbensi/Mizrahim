@@ -1,4 +1,4 @@
-const {offer,restore,available}=require('../lib/restoration.js')
+const {offer,restore,available,dailyLimit,monthlyLimit}=require('../lib/restoration.js')
 const {randomUUID}=require('node:crypto')
 const limits=new Map()
 async function notifyModerator(folder,country,countryName,review){
@@ -21,7 +21,7 @@ async function notifyModerator(folder,country,countryName,review){
 }
 module.exports=async function(req,res){
  res.setHeader('Cache-Control','no-store')
- if(req.method==='GET')return res.status(200).json({restoration:available()})
+ if(req.method==='GET')return res.status(200).json({restoration:available(),dailyLimit,monthlyLimit:monthlyLimit()})
  const fail=n=>res.status(n).json({saved:false})
  if(req.method!=='POST'||!['https://www.mizrahim.org','https://mizrahim.org'].includes(req.headers.origin)||req.headers['content-type']!=='application/json')return fail(403)
  try{
