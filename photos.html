@@ -4,7 +4,7 @@
 <title data-fr="Photos de famille · MIZRAHIM" data-en="Family photos · MIZRAHIM" data-he="תמונות משפחתיות · מזרחים">Photos de famille · MIZRAHIM</title>
 <link rel="stylesheet" href="styles.css?v=georgia"><link rel="stylesheet" href="edition.css?v=georgia">
 <link rel="stylesheet" href="heritage.css?v=mastphotos2"><link rel="stylesheet" href="langues.css?v=soutien-header">
-<link rel="stylesheet" href="photos.css?v=mobileIA2"></head><body>
+<link rel="stylesheet" href="photos.css?v=demoColor1"></head><body>
 <header class="topbar">
 <div class="wrap nav">
 <a aria-label="MIZRAHIM, accueil" data-fr-aria-label="MIZRAHIM, accueil" data-he-aria-label="מזרחים, דף הבית" data-en-aria-label="MIZRAHIM, home" class="brand" href="index.html"><img src="mizrahim-bordeaux.png" width="5856" height="864" alt="MIZRAHIM"><small data-en="MEMORY · TRANSMISSION" data-fr="MÉMOIRE · TRANSMISSION" data-he="זיכרון · הנחלה לדורות">MÉMOIRE · TRANSMISSION</small></a>
@@ -41,7 +41,11 @@
 <p data-fr="Choisissez la restauration gratuite au moment du dépôt. Après l’envoi, téléchargez la copie restaurée en haute résolution." data-en="Choose free restoration when uploading. After submission, download the restored copy in high resolution." data-he="בחרו בשחזור חינם בעת ההעלאה. לאחר השליחה תוכלו להוריד את העותק המשוחזר ברזולוציה גבוהה.">Choisissez la restauration gratuite au moment du dépôt. Après l’envoi, téléchargez la copie restaurée en haute résolution.</p>
 </aside>
 <section id="exemple-ia">
-<h2 data-fr="Une photo, deux versions" data-en="One photo, two versions" data-he="תמונה אחת, שתי גרסאות">Une photo, deux versions</h2>
+<h2 data-fr="Une photo, trois versions" data-en="One photo, three versions" data-he="תמונה אחת, שלוש גרסאות">Une photo, trois versions</h2>
+<div class="demo-modes">
+<button type="button" aria-pressed="true" data-fr="Noir et blanc" data-en="Black and white" data-he="שחור לבן">Noir et blanc</button>
+<button type="button" aria-pressed="false" data-fr="En couleur" data-en="In color" data-he="בצבע">En couleur</button>
+</div>
 <div class="duo" dir="ltr">
 <img src="exemple-restaure.png" width="1516" height="1037" alt="Portrait du couple après restauration par IA" data-en-alt="Couple after AI restoration" data-he-alt="בני הזוג לאחר שחזור בבינה מלאכותית" data-fr-alt="Portrait du couple après restauration par IA">
 <img src="exemple-original.jpg" width="1844" height="1262" alt="Portrait original du couple avec plis et taches" data-en-alt="Original portrait with creases and stains" data-he-alt="התמונה המקורית עם קמטים וכתמים" data-fr-alt="Portrait original du couple avec plis et taches">
@@ -49,7 +53,7 @@
 <i aria-hidden="true"></i>
 <input type="range" min="0" max="100" value="50" aria-label="Comparer les deux versions" data-fr-aria-label="Comparer les deux versions" data-en-aria-label="Compare both versions" data-he-aria-label="השוואה בין הגרסאות">
 </div>
-<p data-fr="Faites glisser le curseur pour comparer les deux versions. L’IA a atténué les plis et les taches. Certains détails des visages ont pu être modifiés." data-en="Drag the slider to compare. AI reduced creases and stains. Some facial details may have changed." data-he="הזיזו את המחוון להשוואה. הבינה המלאכותית הפחיתה קמטים וכתמים. ייתכנו שינויים בפרטי הפנים.">Faites glisser le curseur pour comparer les deux versions. L’IA a atténué les plis et les taches. Certains détails des visages ont pu être modifiés.</p>
+<p data-fr="Choisissez un rendu et faites glisser le curseur pour le comparer à l’original. Les couleurs sont une interprétation de l’IA. L’IA a atténué les plis et les taches. Certains détails des visages ont pu être modifiés." data-en="Choose a version and drag to compare. Colors are an AI interpretation. AI reduced creases and stains. Some facial details may have changed." data-he="בחרו גרסה והזיזו את המחוון להשוואה. הצבעים הם פרשנות של הבינה המלאכותית. הבינה המלאכותית הפחיתה קמטים וכתמים. ייתכנו שינויים בפרטי הפנים.">Choisissez un rendu et faites glisser le curseur pour le comparer à l’original. Les couleurs sont une interprétation de l’IA. L’IA a atténué les plis et les taches. Certains détails des visages ont pu être modifiés.</p>
 <a href="demo-restauration.html" data-fr="Agrandir le comparateur" data-en="Enlarge comparison" data-he="הגדלת ההשוואה">Agrandir le comparateur</a></section>
 </section>
 <form id="albumForm" method="post" enctype="multipart/form-data" action="/api/photos">
@@ -63,8 +67,9 @@
 <fieldset id="photoChoice" hidden>
 <legend><span data-fr="Votre choix pour cet envoi" data-en="Your choice for this upload" data-he="בחירה למשלוח זה">Votre choix pour cet envoi</span></legend>
 <div class="photo-options">
-<label><input type="radio" name="version" value="original" checked><span><strong><span data-fr="Je garde l’original" data-en="Keep the original" data-he="שמירת המקור">Je garde l’original</span></strong><small data-fr="Sans retouche ni envoi à OpenAI." data-en="No retouching or transfer to OpenAI." data-he="ללא עריכה או העברה ל־OpenAI.">Sans retouche ni envoi à OpenAI.</small></span></label>
-<label><input type="radio" name="version" value="restore"><span><strong><span data-fr="Je souhaite restaurer ma photo" data-en="Restore my photo" data-he="שחזור התמונה">Je souhaite restaurer ma photo</span></strong><small data-fr="Restauration IA gratuite et téléchargement HD après l’envoi. L’original est conservé." data-en="Free AI restoration and HD download after submission. We keep the original." data-he="שחזור חינם והורדה באיכות גבוהה לאחר השליחה. המקור נשמר.">Restauration IA gratuite et téléchargement HD après l’envoi. L’original est conservé.</small></span></label>
+<label><input type="radio" name="version" value="restore" checked><span><strong><span data-fr="Je souhaite restaurer ma photo" data-en="Restore my photo" data-he="שחזור התמונה">Je souhaite restaurer ma photo</span></strong><small data-fr="Restauration IA gratuite et téléchargement HD après l’envoi. L’original est conservé." data-en="Free AI restoration and HD download after submission. We keep the original." data-he="שחזור חינם והורדה באיכות גבוהה לאחר השליחה. המקור נשמר.">Restauration IA gratuite et téléchargement HD après l’envoi. L’original est conservé.</small></span></label>
+<label><input type="radio" name="version" value="colorize"><span><strong><span data-fr="Je souhaite restaurer et coloriser ma photo" data-en="Restore and colorize my photo" data-he="שחזור וצביעה של התמונה">Je souhaite restaurer et coloriser ma photo</span></strong><small data-fr="Pour les photos en noir et blanc. Les couleurs proposées par l’IA peuvent différer des couleurs d’origine." data-en="For black and white photos. AI-generated colors may differ from the original colors." data-he="לתמונות בשחור לבן. הצבעים שהבינה המלאכותית מציעה עשויים להיות שונים מהצבעים המקוריים.">Pour les photos en noir et blanc. Les couleurs proposées par l’IA peuvent différer des couleurs d’origine.</small></span></label>
+<label><input type="radio" name="version" value="original"><span><strong><span data-fr="Je garde l’original" data-en="Keep the original" data-he="שמירת המקור">Je garde l’original</span></strong><small data-fr="Sans retouche ni envoi à OpenAI." data-en="No retouching or transfer to OpenAI." data-he="ללא עריכה או העברה ל־OpenAI.">Sans retouche ni envoi à OpenAI.</small></span></label>
 </div>
 <div id="aiTerms" hidden>
 <p><span data-fr="La restauration démarre après l’envoi pour les 3 premières photos au maximum, dans la limite de 3 essais par jour et par adresse IP. Gardez cette page ouverte. L’IA peut modifier des visages ou des détails historiques." data-en="Restoration starts after submission for up to the first 3 photos, limited to 3 attempts per day per IP. Keep this page open. AI may change faces or historical details." data-he="השחזור יתחיל לאחר השליחה עבור עד שלוש התמונות הראשונות, עד שלושה ניסיונות ביום לכתובת IP. השאירו את הדף פתוח. הבינה המלאכותית עלולה לשנות פנים או פרטים היסטוריים.">La restauration démarre après l’envoi pour les 3 premières photos au maximum, dans la limite de 3 essais par jour et par adresse IP. Gardez cette page ouverte. L’IA peut modifier des visages ou des détails historiques.</span></p>
@@ -133,4 +138,4 @@
 </div>
 </div>
 </footer>
-<script defer src="site.js?v=he1"></script><script defer src="restauration.js?v=mobileIA2"></script><script defer src="photos.js?v=mobileIA2"></script></body></html>
+<script defer src="site.js?v=he1"></script><script defer src="restauration.js?v=demoColor1"></script><script defer src="photos.js?v=color1"></script></body></html>

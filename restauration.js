@@ -1,4 +1,5 @@
-window.offrirRestauration=function({ticket,expires},photo,ratio,consent){
+window.offrirRestauration=function({ticket,expires},photo,ratio,consent,colorize=false){
+ const filename=colorize?'Mizrahim-colorisation-IA.jpg':'Mizrahim-restauration-IA.jpg'
  if(consent!==true)return
  const lang=document.documentElement.lang
  const t=(fr,en,he)=>({en,he}[lang]||fr)
@@ -29,7 +30,7 @@ window.offrirRestauration=function({ticket,expires},photo,ratio,consent){
   status.textContent=t('Restauration en cours… Gardez cette page ouverte.','Restoring… Keep this page open.','השחזור מתבצע… השאירו את הדף פתוח.')
   try{
    const format=ratio>1.22?'1536x1024':ratio<.82?'1024x1536':'1024x1024'
-   const r=await fetch('/api/photos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'restore',photo,ticket,format,consent:'restoration-v1'})})
+   const r=await fetch('/api/photos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'restore',photo,ticket,format,consent:colorize?'colorization-v1':'restoration-v1'})})
    if(!r.ok||!r.headers.get('content-type')?.startsWith('image/jpeg'))throw r.status
    const jpeg=await r.blob()
    url=URL.createObjectURL(jpeg)
@@ -37,7 +38,7 @@ window.offrirRestauration=function({ticket,expires},photo,ratio,consent){
    after.alt=t('Version restaurée par IA','AI restoration','שחזור בבינה מלאכותית')
    after.className='ia-result'
    loader.replaceWith(after)
-   status.textContent=t('Votre photo restaurée est prête.','Your restored photo is ready.','התמונה המשוחזרת מוכנה.')
+   status.textContent=colorize?t('Votre photo restaurée et colorisée est prête.','Your restored and colorized photo is ready.','התמונה המשוחזרת והצבועה מוכנה.'):t('Votre photo restaurée est prête.','Your restored photo is ready.','התמונה המשוחזרת מוכנה.')
    const mobile=el('div','')
    const android=/Android/i.test(navigator.userAgent)
    if(android||navigator.maxTouchPoints>0||window.matchMedia('(pointer: coarse)').matches){
@@ -46,7 +47,7 @@ window.offrirRestauration=function({ticket,expires},photo,ratio,consent){
     const help=el('small',fallback,mobile)
     help.setAttribute('role','status')
     try{
-     const files=[new File([jpeg],'Mizrahim-restauration-IA.jpg',{type:'image/jpeg'})]
+     const files=[new File([jpeg],filename,{type:'image/jpeg'})]
      if(navigator.share&&navigator.canShare?.({files})){
       const save=el('button',ios?t('Enregistrer dans Photos','Save to Photos','שמירה בתמונות'):android?t('Partager vers Google Photos ou une autre appli','Share to Google Photos or another app','שיתוף ב־Google Photos או ביישום אחר'):t('Enregistrer ou partager','Save or share','שמירה או שיתוף'),mobile)
       save.type='button'
@@ -62,7 +63,7 @@ window.offrirRestauration=function({ticket,expires},photo,ratio,consent){
     }catch{help.textContent=fallback}
    }
    const link=el('a',(android?t('↓ Enregistrer sur mon appareil','↓ Save to device','↓ שמירה במכשיר'):t('↓ Télécharger la photo restaurée','↓ Download restored photo','↓ הורדת התמונה המשוחזרת'))+' · '+after.naturalWidth+' × '+after.naturalHeight+' px')
-   link.href=url;link.download='Mizrahim-restauration-IA.jpg'
+   link.href=url;link.download=filename
    if(android){
     const guide=el('small',t('Retrouvez votre photo dans Fichiers → Téléchargements. Dans Google Photos, consultez Collections → Sur cet appareil.','Look in Files → Downloads or Google Photos → Collections → On this device.','חפשו בקבצים ← הורדות או ב־Google Photos ← אוספים ← במכשיר הזה.'))
     mobile.prepend(link,guide)
@@ -88,5 +89,24 @@ window.offrirRestauration=function({ticket,expires},photo,ratio,consent){
    labels[1].hidden=slider.value>70
   }
   slider.oninput()
+ }
+}
+
+{
+ const modes=document.querySelectorAll('#exemple-ia .demo-modes button')
+ const picture=document.querySelector('#exemple-ia .duo img')
+ const badge=document.querySelector('#exemple-ia .duo span+span')
+ if(modes.length && picture && badge){
+  const originalLabel={...badge.dataset},originalAlt={...picture.dataset}
+  const mono=picture.getAttribute('src')
+  modes.forEach((button,index)=>button.addEventListener('click',()=>{
+   const lang=document.documentElement.lang||'fr'
+   modes.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+   picture.src=index?'exemple-colorise.png':mono
+   Object.assign(badge.dataset,index?{fr:'Colorisée par IA',en:'AI colorized',he:'צביעה בבינה מלאכותית'}:originalLabel)
+   Object.assign(picture.dataset,index?{frAlt:'Portrait du couple restauré et colorisé par IA',enAlt:'Couple restored and colorized by AI',heAlt:'תמונת הזוג לאחר שחזור וצביעה בבינה מלאכותית'}:originalAlt)
+   picture.alt=picture.dataset[lang+'Alt']||picture.dataset.frAlt
+   badge.textContent=badge.dataset[lang]||badge.dataset.fr
+  }))
  }
 }

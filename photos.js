@@ -4,7 +4,7 @@
  const msg=(fr,en,he)=>({fr,en,he})[document.documentElement.lang];
  const title=document.querySelector('.restore-intro strong')
  const choice=form.querySelector('#photoChoice'),terms=form.querySelector('#aiTerms'),consent=form.querySelector('#aiConsent')
- const wantsAI=()=>!choice.hidden&&form.elements.version.value==='restore'
+ const wantsAI=()=>!choice.hidden&&['restore','colorize'].includes(form.elements.version.value)
  function syncChoice(){
    terms.hidden=!wantsAI()
    consent.required=!terms.hidden
@@ -105,6 +105,7 @@
     return problem(invalid,invalid===consent?msg('Pour restaurer la photo, acceptez le transfert à OpenAI ou choisissez « Je garde l’original ».','Allow transfer to OpenAI or choose “Keep the original”.','אשרו העברה ל־OpenAI או בחרו בשמירת המקור.'):messages[invalid.name]||invalid.validationMessage)
    }
    if(!/^\S+@\S+\.\S+$/.test(form.elements.email.value.trim()))return problem(form.elements.email,msg('Vérifiez votre adresse e-mail.','Check your email address.','בדקו את כתובת הדואר האלקטרוני.'))
+   const colorize=form.elements.version.value==='colorize'
    const restore=wantsAI()&&consent.checked
    let remaining=restore?3:0,unavailable=false
    const data=new FormData(form);data.delete('version');
@@ -129,7 +130,7 @@
      if(remaining>0){
       remaining--
       try{
-       if(receipt.restoration)window.offrirRestauration(receipt.restoration,photo,img.naturalWidth/img.naturalHeight,restore)
+       if(receipt.restoration)window.offrirRestauration(receipt.restoration,photo,img.naturalWidth/img.naturalHeight,restore,colorize)
        else unavailable=true
       }catch{unavailable=true}
      }
