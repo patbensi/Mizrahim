@@ -24,6 +24,9 @@
  filter.addEventListener('change',applyFilter)
  new MutationObserver(applyFilter).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
  applyFilter()
+ new MutationObserver(()=>{
+ for(const label of grid.querySelectorAll('strong[data-fr]'))label.textContent=label.dataset[document.documentElement.lang]||label.dataset.fr
+ }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
  const additions=document.createDocumentFragment()
  try{
  const r=await fetch('familles.json',{cache:'no-store'})
@@ -45,10 +48,15 @@
  caption.append(title)
  }
  caption.append(text)
- if(x.familyName){
+ const surname=(x.familyName||'').trim().replace(/^(?:(?:famille|family|משפחת)\s+)+/iu,'').replace(/\s+family$/iu,'').trim()
+ if(surname){
  const family=document.createElement('strong')
  family.dir='auto';family.style.cssText='display:block;margin-top:5px;color:#8d1b36'
- family.textContent=x.familyName;caption.append(family)
+ family.dataset.fr='Famille '+surname
+ family.dataset.en=surname+' family'
+ family.dataset.he='משפחת '+surname
+ family.textContent=family.dataset[document.documentElement.lang]||family.dataset.fr
+ caption.append(family)
  }
  button.append(img);figure.append(button,caption);additions.append(figure)
  }
