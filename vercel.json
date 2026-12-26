@@ -76,5 +76,24 @@
       "source": "/fonts/IMFellEnglishSC-Regular.ttf",
       "destination": "/IMFellEnglishSC-Regular.ttf"
     }
+  ],
+  "headers": [
+    {
+      "source": "/validation.html",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "private, no-store"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }
