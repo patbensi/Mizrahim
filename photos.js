@@ -2,10 +2,36 @@
  const form=document.querySelector('#albumForm'), picker=form.querySelector('#files'), button=form.querySelector('[type=submit]');
  const previews=form.querySelector('#previews'), error=form.querySelector('#fileError'), result=form.querySelector('#result');
  const msg=(fr,en,he)=>({fr,en,he})[document.documentElement.lang];
- let photos=[],busy=false;
+ const title=document.querySelector('.restore-intro strong')
+ fetch('/api/photos',{cache:'no-store'}).then(r=>r.json()).then(data=>{
+   if(!data.restoration||!title)return
+   Object.assign(title.dataset,{fr:'Restauration offerte par MIZRAHIM',en:'Free restoration by MIZRAHIM',he:'שחזור במתנה ממזרחים'})
+   title.textContent=title.dataset[document.documentElement.lang]||title.dataset.fr
+ }).catch(()=>{})
+ const story=form.elements.story, count=document.getElementById('storyCount');
+ function updateCount(){count.textContent=story.value.length+' / '+story.maxLength}
+ story.addEventListener('input',updateCount);
+ form.addEventListener('reset',()=>queueMicrotask(updateCount));
+ window.addEventListener('pageshow',updateCount);
+ updateCount();
+ const country=form.elements.country, custom=form.elements.countryName;
+ function syncCountry(){
+   const show=country.value==='ZZ';
+   custom.parentElement.hidden=!show;
+   custom.parentElement.style.display=show?'':'none';
+   custom.required=show;
+   custom.disabled=!show||busy;
+   custom.setCustomValidity(show&&!/^(?=.*\p{L})[\p{L}\p{M} .’'(),ʻʼ‐‑–-]+$/u.test(custom.value.trim())?msg('Indiquez un nom de pays.','Enter a country name.','הזינו שם מדינה.'):'');
+ }
+ country.addEventListener('change',syncCountry);
+ custom.addEventListener('input',syncCountry);
+ form.addEventListener('reset',()=>queueMicrotask(syncCountry));
+ window.addEventListener('pageshow',syncCountry);
+ let photos=[],busy=false; syncCountry();
  function lock(value){
    busy=value;
    for(const field of form.elements) field.disabled=value;
+   syncCountry();
  }
  function render(){
    previews.replaceChildren();
@@ -52,7 +78,12 @@
       photo=canvas.toDataURL('image/jpeg',.93).split(',')[1];scale*=.8;
      }while(photo.length>4200000);
      const response=await fetch('/api/photos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(data),photo})});
-     if(!response.ok||!(await response.json()).saved)throw Error();
+     const receipt=await response.json()
+     if(!response.ok||!receipt.saved)throw Error()
+     if(receipt.restoration){
+      try{window.offrirRestauration(receipt.restoration,photo,img.naturalWidth/img.naturalHeight)}
+      catch{console.warn('Restauration indisponible')}
+     }
      URL.revokeObjectURL(photos.shift().url);render();lock(true);
     }
      photos.forEach(photo=>URL.revokeObjectURL(photo.url)); photos=[];render();form.reset();error.textContent='';

@@ -11,6 +11,9 @@
  dialog.showModal()
  }
  const filter=document.querySelector('#countryFilter')
+ const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase().replace(/\s+/g,' ')
+ const labels=new Map()
+ for(const o of filter.options)if(o.value)for(const label of Object.values(o.dataset))labels.set(normalize(label),o.value)
  function applyFilter(){
  let total=0
  for(const card of grid.children){
@@ -25,7 +28,7 @@
  new MutationObserver(applyFilter).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
  applyFilter()
  new MutationObserver(()=>{
- for(const label of grid.querySelectorAll('strong[data-fr]'))label.textContent=label.dataset[document.documentElement.lang]||label.dataset.fr
+ for(const label of grid.querySelectorAll('strong[data-fr],small[data-fr]'))label.textContent=label.dataset[document.documentElement.lang]||label.dataset.fr
  }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
  const additions=document.createDocumentFragment()
  try{
@@ -34,15 +37,27 @@
  for(const x of await r.json()){
  if(!/^famille-[a-f0-9]{64}\.jpg$/.test(x.src))continue
  const figure=document.createElement('figure'),button=document.createElement('button'),img=new Image(),caption=document.createElement('figcaption')
- figure.dataset.country=x.country||''
+ let code=x.country||'',custom=''
+ if(code==='ZZ'){
+ const label=(x.countryName||'').trim()
+ if(!label)continue
+ const key=normalize(label)
+ code=labels.get(key)||'custom:'+key
+ if(code.startsWith('custom:')){
+ let opt=Array.from(filter.options).find(o=>o.value===code)
+ if(!opt){opt=new Option(label,code);filter.add(opt)}
+ custom=opt.text
+ }
+ }
+ figure.dataset.country=code
  img.loading="lazy";img.src=x.src;img.alt=x.caption||'Mizrahim';const title=document.createElement('strong'),text=document.createElement('span')
- text.textContent=x.caption
+ text.textContent=x.caption; text.style.whiteSpace="pre-line"; text.dir="auto"
  if(/^[A-Z]{2}$/.test(x.country)){
  const period=(x.period||'').trim().replace(/^(Janvier|Février|Mars|Avril|Mai|Juin|Juillet|Août|Septembre|Octobre|Novembre|Décembre)\b/,m=>m.toLowerCase())
  for(const lang of ['fr','en','he']){
- const country=new Intl.DisplayNames([lang],{type:'region'}).of(x.country)
+ const country=custom||new Intl.DisplayNames([lang],{type:'region'}).of(code)
  const date=period||{fr:'date inconnue',en:'date unknown',he:'תאריך לא ידוע'}[lang]
- title.dataset[lang]=country+' · '+date
+ title.dataset[lang]=[country,x.city,date].filter(Boolean).join(' · ')
  }
  title.textContent=title.dataset[document.documentElement.lang]||title.dataset.fr
  caption.append(title)
@@ -57,6 +72,12 @@
  family.dataset.he='משפחת '+surname
  family.textContent=family.dataset[document.documentElement.lang]||family.dataset.fr
  caption.append(family)
+ }
+ if(x.restored){
+ const badge=document.createElement('small')
+ Object.assign(badge.dataset,{fr:'Photo restaurée par IA',en:'AI-restored photo',he:'תמונה ששוחזרה בבינה מלאכותית'})
+ badge.textContent=badge.dataset[document.documentElement.lang]||badge.dataset.fr
+ caption.append(badge)
  }
  button.append(img);figure.append(button,caption);additions.append(figure)
  }

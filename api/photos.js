@@ -1,13 +1,14 @@
+const {offer,restore,available}=require('../lib/restoration.js')
 const {randomUUID}=require('node:crypto')
 const limits=new Map()
-async function notifyModerator(folder,country){
+async function notifyModerator(folder,country,countryName){
  const {RESEND_API_KEY,MIZRAHIM_NOTIFY_TO,MIZRAHIM_NOTIFY_FROM}=process.env
  if(!RESEND_API_KEY||!MIZRAHIM_NOTIFY_TO||!MIZRAHIM_NOTIFY_FROM){
   console.warn('Notification photo non configurée')
   return
  }
  try{
-  const place=new Intl.DisplayNames(['fr'],{type:'region'}).of(country)
+  const place=countryName||new Intl.DisplayNames(['fr'],{type:'region'}).of(country)
   const response=await fetch('https://api.resend.com/emails',{
    method:'POST',signal:AbortSignal.timeout(6000),
    headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'photo-'+folder.split('/')[1]},
@@ -20,15 +21,22 @@ async function notifyModerator(folder,country){
 }
 module.exports=async function(req,res){
  res.setHeader('Cache-Control','no-store')
+ if(req.method==='GET')return res.status(200).json({restoration:available()})
  const fail=n=>res.status(n).json({saved:false})
  if(req.method!=='POST'||!['https://www.mizrahim.org','https://mizrahim.org'].includes(req.headers.origin)||req.headers['content-type']!=='application/json')return fail(403)
  try{
  const f=req.body
- if(f?.publishInMediaLibrary!=='yes'||!['TN','SY','MA','LB','LY','IQ','DZ','YE','EG'].includes(f.country))return fail(400)
- const meta={date:new Date().toISOString(),publishInMediaLibrary:true,publicationConsentVersion:'mizrahim.org/mediatheque-photos-v2'}
- for(const [key,max] of Object.entries({country:2,fullname:120,email:254,city:100,period:60,story:2500})){
+ if(f?.action==='restore')return await restore(req,res)
+ if(f?.publishInMediaLibrary!=='yes'||!['TN','SY','MA','LB','LY','IQ','DZ','YE','EG','IL','ZZ'].includes(f.country))return fail(400)
+ const meta={date:new Date().toISOString(),publishInMediaLibrary:true,publicationConsentVersion:f.captionConsent==='public-v3'?'mizrahim.org/mediatheque-photos-v3':'mizrahim.org/mediatheque-photos-v2'}
+ for(const [key,max] of Object.entries({country:2,fullname:120,email:254,city:100,period:60,story:300})){
  if(typeof f[key]!=='string'||f[key].length>max)return fail(400)
  meta[key]=f[key].trim()
+ }
+ if(meta.country==='ZZ'){
+ const name=f.countryName
+ if(typeof name!=='string'||name.length>80||!/^(?=.*\p{L})[\p{L}\p{M} .’'(),ʻʼ‐‑–-]+$/u.test(name.trim()))return fail(400)
+ meta.countryName=name.trim().replace(/\s+/g,' ')
  }
  const familyName=f.familyName??''
  if(typeof familyName!=='string'||familyName.length>120)return fail(400)
@@ -51,7 +59,7 @@ module.exports=async function(req,res){
  const r=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{Authorization:'Bearer '+access_token,'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path:folder+name,mode:'add',autorename:false,strict_conflict:true})},body})
  if(!r.ok||(await r.json()).size!==body.length)return fail(502)
  }
- await notifyModerator(folder,meta.country)
- return res.status(201).json({saved:true})
+ await notifyModerator(folder,meta.country,meta.countryName)
+ return res.status(201).json({saved:true,restoration:offer(folder,img)})
  }catch{return fail(502)}
 }
