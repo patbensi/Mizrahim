@@ -1,7 +1,7 @@
 const {offer,restore,available}=require('../lib/restoration.js')
 const {randomUUID}=require('node:crypto')
 const limits=new Map()
-async function notifyModerator(folder,country,countryName){
+async function notifyModerator(folder,country,countryName,review){
  const {RESEND_API_KEY,MIZRAHIM_NOTIFY_TO,MIZRAHIM_NOTIFY_FROM}=process.env
  if(!RESEND_API_KEY||!MIZRAHIM_NOTIFY_TO||!MIZRAHIM_NOTIFY_FROM){
   console.warn('Notification photo non configurée')
@@ -14,7 +14,7 @@ async function notifyModerator(folder,country,countryName){
    headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'photo-'+folder.split('/')[1]},
    body:JSON.stringify({from:MIZRAHIM_NOTIFY_FROM,to:[MIZRAHIM_NOTIFY_TO],
     subject:'MIZRAHIM — Nouvelle photo à valider · '+place,
-    text:'Une photo vient d’être déposée dans Dropbox ('+place+').\n\nSur ton Mac, ouvre le module de validation après synchronisation de Dropbox.\nhttp://127.0.0.1:8758/\n\nLe serveur local doit être actif.'})
+    text:review?'Une photo vient d’être déposée ('+place+').\n\nOuvrir la fiche de validation sur ton téléphone ou ton ordinateur :\nhttps://www.mizrahim.org/validation.html#'+review:'Une photo vient d’être déposée dans Dropbox ('+place+').\n\nSur ton Mac, ouvre le module de validation après synchronisation de Dropbox.\nhttp://127.0.0.1:8758/\n\nLe serveur local doit être actif.'})
   })
   if(!response.ok)console.error('Notification photo refusée',response.status)
  }catch{console.error('Notification photo non confirmée')}
@@ -59,7 +59,15 @@ module.exports=async function(req,res){
  const r=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{Authorization:'Bearer '+access_token,'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path:folder+name,mode:'add',autorename:false,strict_conflict:true})},body})
  if(!r.ok||(await r.json()).size!==body.length)return fail(502)
  }
- await notifyModerator(folder,meta.country,meta.countryName)
+ let review
+ if(process.env.BLOB_READ_WRITE_TOKEN||process.env.BLOB_STORE_ID){
+  try{
+   const {deposit,idFor}=require('../lib/moderation')
+   await deposit(folder,meta,img)
+   review=idFor(folder)
+  }catch{console.error('Validation distante indisponible')}
+ }
+ await notifyModerator(folder,meta.country,meta.countryName,review)
  return res.status(201).json({saved:true,restoration:offer(folder,img)})
  }catch{return fail(502)}
 }

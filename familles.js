@@ -34,8 +34,17 @@
  try{
  const r=await fetch('familles.json',{cache:'no-store'})
  if(!r.ok)throw Error()
- for(const x of await r.json()){
- if(!/^famille-[a-f0-9]{64}\.jpg$/.test(x.src))continue
+ const archive=await r.json()
+ let rows=archive
+ try{
+  const fresh=await fetch('/api/validation?op=gallery',{cache:'no-store'})
+  if(fresh.ok){
+   const {items,hidden}=await fresh.json()
+   rows=[...items,...archive.filter(x=>!hidden.includes(x.src))]
+  }
+ }catch{}
+ for(const x of rows){
+ if(!/^famille-[a-f0-9]{64}\.jpg$/.test(x.src)&&!/^\/api\/validation\?op=public&id=[a-f0-9]{64}&v=[a-f0-9-]{36}$/.test(x.src))continue
  const figure=document.createElement('figure'),button=document.createElement('button'),img=new Image(),caption=document.createElement('figcaption')
  let code=x.country||'',custom=''
  if(code==='ZZ'){
