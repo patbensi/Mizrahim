@@ -3,7 +3,12 @@
 #familles header{text-align:center;margin:auto auto 38px;max-width:680px}
 #familles h1{font:700 clamp(38px,6vw,76px)/1.1 Georgia,serif;color:#8d1b36;letter-spacing:-.03em;margin:0}
 #familles header p{font:1.2rem/1.5 Georgia,serif;margin:16px auto}
-#familles header a{color:#8d1b36;text-underline-offset:5px;font-weight:bold;text-decoration:underline}
+#familles header .photo-send{display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;max-width:100%;margin-top:7px;padding:12px 24px;color:#fffaf0;background:#8d1b36;border-radius:12px;font:700 clamp(16px,1.5vw,19px)/1.25 Georgia,serif;text-decoration:none;box-shadow:0 4px 10px #68152c26}
+.photo-send svg{flex:none}
+#familles header .photo-send:hover{background:#68152c}
+.photo-send:focus-visible{outline:3px solid #8d1b36;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){.photo-send,.photo-send svg{transition:transform .2s,background-color .2s}.photo-send:hover{transform:translateY(-2px)}.photo-send:hover svg{transform:rotate(-5deg)}}
+@media(max-width:420px){#familles header .photo-send{padding:10px 14px;gap:9px}}
 #familles>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:28px;align-items:start}
 #familles figure{margin:auto;align-self:start;margin-block:0;max-width:740px;background:#fffcf6;padding:14px;box-shadow:0 6px 22px #4927191a;border:1px solid #e6d9c9}
 #familles figure button{display:block;width:100%;border:0;padding:0;cursor:zoom-in;background:transparent}
