@@ -3,8 +3,19 @@
  const previews=form.querySelector('#previews'), error=form.querySelector('#fileError'), result=form.querySelector('#result');
  const msg=(fr,en,he)=>({fr,en,he})[document.documentElement.lang];
  const title=document.querySelector('.restore-intro strong')
+ const choice=form.querySelector('#photoChoice'),terms=form.querySelector('#aiTerms'),consent=form.querySelector('#aiConsent')
+ const wantsAI=()=>!choice.hidden&&form.elements.version.value==='restore'
+ function syncChoice(){
+   terms.hidden=!wantsAI()
+   consent.required=!terms.hidden
+   if(terms.hidden)consent.checked=false
+ }
+ choice.addEventListener('change',syncChoice)
+ form.addEventListener('reset',()=>queueMicrotask(syncChoice))
+ window.addEventListener('pageshow',syncChoice)
  fetch('/api/photos',{cache:'no-store'}).then(r=>r.json()).then(data=>{
    if(!data.restoration||!title)return
+   choice.hidden=false;syncChoice()
    Object.assign(title.dataset,{fr:'Restauration offerte par MIZRAHIM',en:'Free restoration by MIZRAHIM',he:'שחזור במתנה ממזרחים'})
    title.textContent=title.dataset[document.documentElement.lang]||title.dataset.fr
  }).catch(()=>{})
@@ -65,7 +76,9 @@
  form.onsubmit=async e=>{
    e.preventDefault();if(busy)return;
    if(!photos.length){error.textContent=msg('Choisissez une photo.','Choose a photo.','בחרו תמונה.');picker.focus();return}
-   const data=new FormData(form);
+   const restore=wantsAI()&&consent.checked
+   let remaining=restore?3:0,unavailable=false
+   const data=new FormData(form);data.delete('version');
    lock(true);result.textContent=msg('Envoi…','Sending…','שולח…');
    try{
     while(photos.length){
@@ -80,14 +93,19 @@
      const response=await fetch('/api/photos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(data),photo})});
      const receipt=await response.json()
      if(!response.ok||!receipt.saved)throw Error()
-     if(receipt.restoration){
-      try{window.offrirRestauration(receipt.restoration,photo,img.naturalWidth/img.naturalHeight)}
-      catch{console.warn('Restauration indisponible')}
+     if(remaining>0){
+      remaining--
+      try{
+       if(receipt.restoration)window.offrirRestauration(receipt.restoration,photo,img.naturalWidth/img.naturalHeight,restore)
+       else unavailable=true
+      }catch{unavailable=true}
      }
      URL.revokeObjectURL(photos.shift().url);render();lock(true);
     }
      photos.forEach(photo=>URL.revokeObjectURL(photo.url)); photos=[];render();form.reset();error.textContent='';
      result.textContent=msg('Merci ! Photos reçues. Notre équipe les examinera avant publication.','Thank you! Photos received for review.','תודה! התמונות התקבלו לבדיקה.');
+     if(unavailable)result.textContent+=msg(' Restauration indisponible pour certaines photos.',' Restoration unavailable for some photos.',' השחזור אינו זמין לחלק מהתמונות.')
+     if(restore)result.scrollIntoView({block:'start'})
    }catch{
      result.textContent=msg('Envoi incomplet. Vérifiez le serveur et réessayez.','Upload incomplete. Check the server and retry.','השמירה נכשלה. בדקו את השרת ונסו שוב.');
    }finally{lock(false)}

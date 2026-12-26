@@ -1,4 +1,5 @@
-window.offrirRestauration=function({ticket,expires},photo,ratio){
+window.offrirRestauration=function({ticket,expires},photo,ratio,consent){
+ if(consent!==true)return
  const lang=document.documentElement.lang
  const t=(fr,en,he)=>({en,he}[lang]||fr)
  const section=document.createElement('section')
@@ -16,24 +17,13 @@ window.offrirRestauration=function({ticket,expires},photo,ratio){
  const preview=el('img','')
  preview.alt=t('Photo déposée','Submitted photo','התמונה שנשלחה')
  preview.src='data:image/jpeg;base64,'+photo
- const options=el('div','')
- el('p',t('Votre photo est reçue. Si vous le souhaitez, une copie pourra être restaurée gratuitement. L’IA peut modifier des visages ou des détails historiques. L’original reste conservé.','Your photo was received. You can restore a copy for free. AI may change faces or historical details. We keep the original.','התמונה התקבלה. אפשר לשחזר עותק ללא תשלום. בינה מלאכותית עלולה לשנות פנים או פרטים היסטוריים. המקור נשמר.'),options)
- const label=el('label','',options)
- const check=el('input','',label);check.type='checkbox'
- label.append(t('J’accepte que cette photo soit transmise à OpenAI pour restauration et que MIZRAHIM conserve la copie restaurée et puisse la publier après validation.','I agree to send this photo to OpenAI for restoration and allow MIZRAHIM to keep and publish the restored copy after review.','אני מסכים/ה להעברת התמונה ל־OpenAI לשחזור ולשמירת העותק המשוחזר ופרסומו על ידי מזרחים לאחר בדיקה.'))
- const start=el('button',t('✧ Restaurer gratuitement ma photo','✧ Restore my photo for free','✧ שחזור התמונה בחינם'),options)
- start.type='button';start.disabled=true
- check.onchange=()=>start.disabled=!check.checked
- el('small',t('Demande possible pendant 30 minutes. Une tentative par photo, trois par jour et par adresse IP, selon les disponibilités.','Available for 30 minutes. One attempt per photo, three per day per IP, subject to availability.','זמין למשך 30 דקות. ניסיון אחד לתמונה, שלושה ביום לכתובת IP, בכפוף לזמינות.'),options)
  const status=el('p','');status.setAttribute('role','status')
  function expire(){
-  options.remove();preview.remove();photo=null
-  status.textContent=t('Le délai de restauration est écoulé.','The restoration window has ended.','זמן השחזור הסתיים.')
+  preview.remove();photo=null
+  status.textContent=t('Le délai de téléchargement est écoulé.','Download expired.','זמן ההורדה הסתיים.')
  }
- const timer=setTimeout(expire,Math.max(0,expires-Date.now()))
- start.onclick=async()=>{
-  if(!check.checked||start.disabled)return
-  clearTimeout(timer);options.remove()
+ async function start(){
+  if(Date.now()>expires)return expire()
   status.textContent=t('Restauration en cours… Gardez cette page ouverte.','Restoring… Keep this page open.','השחזור מתבצע… השאירו את הדף פתוח.')
   try{
    const format=ratio>1.22?'1536x1024':ratio<.82?'1024x1536':'1024x1024'
@@ -58,6 +48,7 @@ window.offrirRestauration=function({ticket,expires},photo,ratio){
    status.textContent=code===429?t('Quota atteint. Votre dépôt reste enregistré.','Limit reached. Your submission is saved.','המכסה מוצתה. התמונה נשמרה.'):t('Restauration indisponible. Votre dépôt reste enregistré.','Restoration unavailable. Your submission is saved.','השחזור אינו זמין. התמונה נשמרה.')
   }finally{photo=null}
  }
+ return start()
 }
 
 {
