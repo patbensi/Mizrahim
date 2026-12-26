@@ -240,3 +240,8 @@ body,button,input,textarea,select,option{font-family:var(--serif)}
  .footer-site-map-links a{min-height:44px;font-size:15px}
  .footer-base{gap:14px;font-size:13px}
 }
+
+/* phototheque1 */
+@media(min-width:961px){.topbar .tabs{grid-template-columns:1fr 1fr 1.26fr 1.65fr 1.2fr 1.25fr 1.15fr}}
+.topbar .tabs a{white-space:normal;overflow-wrap:anywhere;min-width:0;text-align:center}
+@media(max-width:960px){.topbar .tabs a:nth-child(n+4){grid-column:span 3}}

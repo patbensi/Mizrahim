@@ -1,0 +1,26 @@
+
+#familles{padding-block:clamp(28px,5vw,72px);min-height:60vh}
+#familles header{text-align:center;margin:auto auto 38px;max-width:680px}
+#familles h1{font:700 clamp(38px,6vw,76px)/1.1 Georgia,serif;color:#8d1b36;letter-spacing:-.03em;margin:0}
+#familles header p{font:1.2rem/1.5 Georgia,serif;margin:16px auto}
+#familles header a{color:#8d1b36;text-underline-offset:5px;font-weight:bold;text-decoration:underline}
+#familles>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:28px;align-items:start}
+#familles figure{margin:auto;align-self:start;margin-block:0;max-width:740px;background:#fffcf6;padding:14px;box-shadow:0 6px 22px #4927191a;border:1px solid #e6d9c9}
+#familles figure button{display:block;width:100%;border:0;padding:0;cursor:zoom-in;background:transparent}
+#familles figure img{display:block;width:100%;max-height:58vh;object-fit:contain}
+#familles figcaption,#familles dialog p{font:1.13rem/1.45 Georgia,serif;text-align:center;padding:15px 6px 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+#familles figcaption:empty{display:none}
+#familles dialog{margin:auto;background:#fffaf0;color:#391f19;max-width:95vw;border:none;padding:15px}
+#familles dialog::backdrop{background:#180e0be8}
+#familles dialog img{display:block;max-height:74vh;max-width:85vw;margin:auto}
+#familles dialog button{position:absolute;top:7px;right:7px;color:white;background:#871832;border:none;border-radius:50%;width:40px;height:40px;font-size:26px;cursor:pointer}
+
+#familles h2{color:#861831;font:700 clamp(26px,3vw,40px)/1.2 Georgia,serif;border-inline-start:5px solid;padding-inline-start:16px;margin:32px 0 24px}
+#routes{margin-top:60px;border-top:1px solid #d6c6b7}
+#routes>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+#routes figure{width:100%;align-self:stretch}
+#routes figure img{height:clamp(245px,31vw,440px);background:#f3ecdf}
+#routes figcaption,#familles dialog p:has(small){text-align:start;white-space:normal}
+#familles strong:has(+span){display:block;color:#861831;margin-bottom:6px}
+#familles small{display:block;color:#63554b;font:14px/1.45 Georgia,serif;margin-top:10px}
+@media(max-width:720px){#routes>div{grid-template-columns:1fr}#routes figure img{height:auto}}
