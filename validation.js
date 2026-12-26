@@ -1,3 +1,9 @@
+function visitorChoice(x){
+ const choice=new Map([['original','Original sans restauration'],['restore','Restauration seule'],['colorize','Restauration et colorisation']]).get(x.requestedVersion)
+ if(!choice)return x.hasRestoration?'Choix non enregistré · Copie restaurée disponible':'Choix non enregistré'
+ if(x.requestedVersion!=='original'&&!x.hasRestoration)return choice+' · Copie IA indisponible pour le moment'
+ return choice
+}
 const $=s=>document.querySelector(s),filter=$('select'),msg=$('nav [role=status]'),zoom=$('dialog')
 zoom.querySelector('button').onclick=()=>zoom.close()
 const auth=$('#auth'),panel=$('#panel'),notice=$('#notice'),logout=$('#logout')
@@ -52,6 +58,7 @@ async function load(first=false){
  img.loading='lazy'
  img.src=api+'original&id='+x.id;img.onclick=()=>{zoom.querySelector('img').src=img.src;zoom.showModal()}
  img.onkeydown=e=>{if(e.key==='Enter')img.click()}
+ find('.visitor-choice span').textContent=visitorChoice(x)
  let restored=false
  if(x.hasRestoration){
   const pair=document.createElement('div')

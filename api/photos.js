@@ -28,7 +28,8 @@ module.exports=async function(req,res){
  const f=req.body
  if(f?.action==='restore')return await restore(req,res)
  if(f?.publishInMediaLibrary!=='yes'||!['TN','SY','MA','LB','LY','IQ','DZ','YE','EG','IL','ZZ'].includes(f.country))return fail(400)
- const meta={date:new Date().toISOString(),publishInMediaLibrary:true,publicationConsentVersion:f.captionConsent==='public-v3'?'mizrahim.org/mediatheque-photos-v3':'mizrahim.org/mediatheque-photos-v2'}
+ if(f.requestedVersion!==undefined&&!['original','restore','colorize'].includes(f.requestedVersion))return fail(400)
+ const meta={requestedVersion:f.requestedVersion,date:new Date().toISOString(),publishInMediaLibrary:true,publicationConsentVersion:f.captionConsent==='public-v3'?'mizrahim.org/mediatheque-photos-v3':'mizrahim.org/mediatheque-photos-v2'}
  for(const [key,max] of Object.entries({country:2,fullname:120,email:254,city:100,period:60,story:300})){
  if(typeof f[key]!=='string'||f[key].length>max)return fail(400)
  meta[key]=f[key].trim()

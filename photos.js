@@ -108,7 +108,8 @@
    const colorize=form.elements.version.value==='colorize'
    const restore=wantsAI()&&consent.checked
    let remaining=restore?3:0,unavailable=false
-   const data=new FormData(form);data.delete('version');
+   const data=new FormData(form);data.delete('version')
+   if(!choice.hidden)data.set('requestedVersion',form.elements.version.value)
    lock(true);result.textContent=msg('Envoi…','Sending…','שולח…');
    button.dataset.progress=result.textContent
    try{
