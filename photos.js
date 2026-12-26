@@ -39,6 +39,23 @@
  form.addEventListener('reset',()=>queueMicrotask(syncCountry));
  window.addEventListener('pageshow',syncCountry);
  let photos=[],busy=false; syncCountry();
+ function problem(field,text){
+   result.textContent=text
+   const target=field.closest('label')||field
+   target.classList.add('needs-fix')
+   const note=document.createElement('div')
+   note.className='form-error';note.textContent=text
+   target.after(note)
+   field.focus({preventScroll:true})
+   target.scrollIntoView({block:'center'})
+ }
+ function clearProblem(){
+   if(form.querySelector('.form-error'))result.textContent=''
+   form.querySelector('.form-error')?.remove()
+   form.querySelector('.needs-fix')?.classList.remove('needs-fix')
+ }
+ form.addEventListener('input',clearProblem)
+ form.addEventListener('change',clearProblem)
  function lock(value){
    busy=value;
    for(const field of form.elements) field.disabled=value;
@@ -75,12 +92,26 @@
  document.getElementById('langToggle').addEventListener('click',()=>{if(!busy)render()});
  form.onsubmit=async e=>{
    e.preventDefault();if(busy)return;
-   if(!photos.length){error.textContent=msg('Choisissez une photo.','Choose a photo.','בחרו תמונה.');picker.focus();return}
+   clearProblem();syncChoice();syncCountry()
+   if(!photos.length)return problem(picker,msg('Aucune photo chargée. Sélectionnez une image JPG, PNG ou WebP de 8 Mo maximum et vérifiez que sa miniature apparaît.','Select a JPG, PNG or WebP up to 8 MB and check that its thumbnail appears.','בחרו תמונת JPG, PNG או WebP עד 8 מ״ב וודאו שהיא מוצגת.'))
+   const invalid=[...form.elements].find(f=>f.willValidate&&!f.validity.valid)
+   if(invalid){
+    const messages={
+     country:msg('Sélectionnez le pays de la photo.','Choose a country.','בחרו מדינה.'),
+     fullname:msg('Indiquez votre nom et votre prénom.','Enter your full name.','הזינו שם מלא.'),
+     email:msg('Vérifiez votre adresse e-mail.','Check your email address.','בדקו את כתובת הדואר האלקטרוני.'),
+     publishInMediaLibrary:msg('Votre autorisation de publication est nécessaire pour déposer la photo.','Publication consent is required.','נדרש אישור לפרסום.')
+    }
+    return problem(invalid,invalid===consent?msg('Pour restaurer la photo, acceptez le transfert à OpenAI ou choisissez « Je garde l’original ».','Allow transfer to OpenAI or choose “Keep the original”.','אשרו העברה ל־OpenAI או בחרו בשמירת המקור.'):messages[invalid.name]||invalid.validationMessage)
+   }
+   if(!/^\S+@\S+\.\S+$/.test(form.elements.email.value.trim()))return problem(form.elements.email,msg('Vérifiez votre adresse e-mail.','Check your email address.','בדקו את כתובת הדואר האלקטרוני.'))
    const restore=wantsAI()&&consent.checked
    let remaining=restore?3:0,unavailable=false
    const data=new FormData(form);data.delete('version');
    lock(true);result.textContent=msg('Envoi…','Sending…','שולח…');
+   button.dataset.progress=result.textContent
    try{
+    await new Promise(resolve=>setTimeout(resolve,30))
     while(photos.length){
      const img=new Image();img.src=photos[0].url;await img.decode();
      const canvas=document.createElement('canvas');
@@ -89,7 +120,9 @@
       canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
       const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
       photo=canvas.toDataURL('image/jpeg',.93).split(',')[1];scale*=.8;
+      if(!photo)throw Error('canvas')
      }while(photo.length>4200000);
+     canvas.width=canvas.height=1;
      const response=await fetch('/api/photos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(data),photo})});
      const receipt=await response.json()
      if(!response.ok||!receipt.saved)throw Error()
@@ -105,10 +138,12 @@
      photos.forEach(photo=>URL.revokeObjectURL(photo.url)); photos=[];render();form.reset();error.textContent='';
      result.textContent=msg('Merci ! Photos reçues. Notre équipe les examinera avant publication.','Thank you! Photos received for review.','תודה! התמונות התקבלו לבדיקה.');
      if(unavailable)result.textContent+=msg(' Restauration indisponible pour certaines photos.',' Restoration unavailable for some photos.',' השחזור אינו זמין לחלק מהתמונות.')
-     if(restore)result.scrollIntoView({block:'start'})
+     result.scrollIntoView({block:'start'})
    }catch{
      result.textContent=msg('Envoi incomplet. Vérifiez le serveur et réessayez.','Upload incomplete. Check the server and retry.','השמירה נכשלה. בדקו את השרת ונסו שוב.');
-   }finally{lock(false)}
+     result.scrollIntoView({block:"center"})
+   }finally{delete button.dataset.progress;lock(false)}
  };
+ form.noValidate=true;
  button.disabled=false;
 })();

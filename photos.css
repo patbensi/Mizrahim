@@ -72,3 +72,7 @@
 .photo-options small{display:block;font:15px/1.45 Georgia,serif;margin-top:5px;color:#56443c}
 #aiTerms{font-size:15px;line-height:1.5}
 #result{scroll-margin-top:155px}
+#albumForm .needs-fix{outline:2px solid #981d34;outline-offset:3px}
+#albumForm .form-error,#result:not(:empty){grid-column:1/-1;background:#fffaf4;color:#811930;border-inline-start:4px solid #811930;padding:10px 12px;margin:10px 0;font-weight:bold}
+#albumForm button[data-progress] span{display:none}
+#albumForm button[data-progress]::after{content:attr(data-progress)}
