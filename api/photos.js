@@ -1,0 +1,35 @@
+const {randomUUID}=require('node:crypto')
+const limits=new Map()
+module.exports=async function(req,res){
+ res.setHeader('Cache-Control','no-store')
+ const fail=n=>res.status(n).json({saved:false})
+ if(req.method!=='POST'||!['https://www.mizrahim.org','https://mizrahim.org'].includes(req.headers.origin)||req.headers['content-type']!=='application/json')return fail(403)
+ try{
+ const f=req.body
+ if(f?.publishInMediaLibrary!=='yes'||!['TN','SY','MA','LB','LY','IQ','DZ','YE','EG'].includes(f.country))return fail(400)
+ const meta={date:new Date().toISOString(),publishInMediaLibrary:true,publicationConsentVersion:'mizrahim.org/mediatheque-photos-v2'}
+ for(const [key,max] of Object.entries({country:2,fullname:120,email:254,city:100,period:60,story:2500})){
+ if(typeof f[key]!=='string'||f[key].length>max)return fail(400)
+ meta[key]=f[key].trim()
+ }
+ if(!meta.fullname||!/^\S+@\S+\.\S+$/.test(meta.email)||typeof f.photo!=='string'||f.photo.length>4200000)return fail(400)
+ const img=Buffer.from(f.photo,'base64')
+ if(img.length<100||img.readUInt16BE()!==65496||img.readUInt16BE(img.length-2)!==65497)return fail(400)
+ if(!process.env.MIZRAHIM_DROPBOX)return fail(503)
+ const ip=req.headers['x-vercel-forwarded-for']||req.headers['x-real-ip']||'unknown'
+ for(const [k,v] of limits)if(v.until<Date.now())limits.delete(k)
+ const rate=limits.get(ip)||{until:Date.now()+600000,count:0}
+ limits.set(ip,rate)
+ if(++rate.count>25)return fail(429)
+ const {client_id,refresh_token}=JSON.parse(Buffer.from(process.env.MIZRAHIM_DROPBOX,'base64').toString())
+ const auth=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',body:new URLSearchParams({client_id,refresh_token,grant_type:'refresh_token'})})
+ const {access_token}=await auth.json()
+ if(!auth.ok||!access_token)return fail(502)
+ const folder='/'+meta.date.slice(0,10)+'-'+meta.country+'-'+randomUUID()+'/'
+ for(const [name,body] of [['1.jpeg',img],['recit.json',Buffer.from(JSON.stringify(meta,null,2))]]){
+ const r=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{Authorization:'Bearer '+access_token,'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path:folder+name,mode:'add',autorename:false,strict_conflict:true})},body})
+ if(!r.ok||(await r.json()).size!==body.length)return fail(502)
+ }
+ return res.status(201).json({saved:true})
+ }catch{return fail(502)}
+}
