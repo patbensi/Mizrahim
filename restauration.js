@@ -14,12 +14,14 @@ window.offrirRestauration=function({ticket,expires},photo,ratio,consent){
  form.after(section)
  el('small',t('CADEAU DE MIZRAHIM','A GIFT FROM MIZRAHIM','מתנה ממזרחים'))
  el('h2',t('Redonnez vie à vos souvenirs','Bring your memories to life','החזירו את הזיכרונות לחיים'))
- const preview=el('img','')
- preview.alt=t('Photo déposée','Submitted photo','התמונה שנשלחה')
- preview.src='data:image/jpeg;base64,'+photo
+ const loader=el('div','')
+ loader.className='ia-loader'
+ loader.setAttribute('aria-hidden','true')
+ el('span','✦',loader)
+ let url
  const status=el('p','');status.setAttribute('role','status')
  function expire(){
-  preview.remove();photo=null
+  loader.remove();photo=null
   status.textContent=t('Le délai de téléchargement est écoulé.','Download expired.','זמן ההורדה הסתיים.')
  }
  async function start(){
@@ -29,22 +31,46 @@ window.offrirRestauration=function({ticket,expires},photo,ratio,consent){
    const format=ratio>1.22?'1536x1024':ratio<.82?'1024x1536':'1024x1024'
    const r=await fetch('/api/photos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'restore',photo,ticket,format,consent:'restoration-v1'})})
    if(!r.ok||!r.headers.get('content-type')?.startsWith('image/jpeg'))throw r.status
-   const url=URL.createObjectURL(await r.blob())
+   const jpeg=await r.blob()
+   url=URL.createObjectURL(jpeg)
    const after=new Image();after.src=url;await after.decode()
    after.alt=t('Version restaurée par IA','AI restoration','שחזור בבינה מלאכותית')
-   const compare=el('div','');compare.className='compare';compare.dir='ltr'
-   compare.append(after,preview)
-   const slider=el('input','');slider.type='range';slider.value=50;slider.dir='ltr'
-   const caption=t('Original à gauche · Restauration IA à droite','Original left · AI restoration right','מקור משמאל · שחזור מימין')
-   slider.setAttribute('aria-label',caption)
-   slider.oninput=()=>preview.style.clipPath='inset(0 '+(100-slider.value)+'% 0 0)'
-   slider.oninput()
-   status.textContent=caption
-   const link=el('a',t('↓ Télécharger la photo restaurée','↓ Download restored photo','↓ הורדת התמונה המשוחזרת')+' · '+after.naturalWidth+' × '+after.naturalHeight+' px')
+   after.className='ia-result'
+   loader.replaceWith(after)
+   status.textContent=t('Votre photo restaurée est prête.','Your restored photo is ready.','התמונה המשוחזרת מוכנה.')
+   const mobile=el('div','')
+   const android=/Android/i.test(navigator.userAgent)
+   if(android||navigator.maxTouchPoints>0||window.matchMedia('(pointer: coarse)').matches){
+    const ios=!android&&(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel')
+    const fallback=t('Appuyez longuement sur la photo pour afficher les options d’enregistrement, ou utilisez le téléchargement ci-dessous.','Touch and hold the photo for saving options, or download it below.','לחצו לחיצה ארוכה על התמונה לאפשרויות שמירה או הורידו אותה למטה.')
+    const help=el('small',fallback,mobile)
+    help.setAttribute('role','status')
+    try{
+     const files=[new File([jpeg],'Mizrahim-restauration-IA.jpg',{type:'image/jpeg'})]
+     if(navigator.share&&navigator.canShare?.({files})){
+      const save=el('button',ios?t('Enregistrer dans Photos','Save to Photos','שמירה בתמונות'):android?t('Partager vers Google Photos ou une autre appli','Share to Google Photos or another app','שיתוף ב־Google Photos או ביישום אחר'):t('Enregistrer ou partager','Save or share','שמירה או שיתוף'),mobile)
+      save.type='button'
+      mobile.prepend(save)
+      help.textContent=ios?t('Dans le menu de partage, choisissez « Enregistrer l’image ».','Choose “Save Image” in the share menu.','בחרו בשמירת התמונה בתפריט השיתוף.'):android?t('Sélectionnez Google Photos si elle est proposée, puis confirmez l’ajout.','Select Google Photos if available, then confirm.','בחרו ב־Google Photos אם האפשרות זמינה ואשרו.'):t('Choisissez une application dans le menu de partage.','Choose an app in the share menu.','בחרו יישום בתפריט השיתוף.')
+      save.onclick=async()=>{
+       save.disabled=true
+       try{await navigator.share({files})}
+       catch(err){if(err.name!=='AbortError')help.textContent=fallback}
+       finally{save.disabled=false}
+      }
+     }
+    }catch{help.textContent=fallback}
+   }
+   const link=el('a',(android?t('↓ Enregistrer sur mon appareil','↓ Save to device','↓ שמירה במכשיר'):t('↓ Télécharger la photo restaurée','↓ Download restored photo','↓ הורדת התמונה המשוחזרת'))+' · '+after.naturalWidth+' × '+after.naturalHeight+' px')
    link.href=url;link.download='Mizrahim-restauration-IA.jpg'
+   if(android){
+    const guide=el('small',t('Retrouvez votre photo dans Fichiers → Téléchargements. Dans Google Photos, consultez Collections → Sur cet appareil.','Look in Files → Downloads or Google Photos → Collections → On this device.','חפשו בקבצים ← הורדות או ב־Google Photos ← אוספים ← במכשיר הזה.'))
+    mobile.prepend(link,guide)
+   }
    const hint=el('small',t('Téléchargement privé pendant 30 minutes. Enregistrez la photo avant de quitter cette page.','Private download for 30 minutes. Save before leaving this page.','הורדה פרטית למשך 30 דקות. שמרו לפני היציאה.'))
-   setTimeout(()=>{URL.revokeObjectURL(url);compare.remove();slider.remove();link.remove();hint.remove();expire()},1800000)
+   setTimeout(()=>{URL.revokeObjectURL(url);after.remove();mobile.remove();link.remove();hint.remove();expire()},1800000)
   }catch(code){
+   loader.remove();if(url)URL.revokeObjectURL(url)
    status.textContent=code===429?t('Quota atteint. Votre dépôt reste enregistré.','Limit reached. Your submission is saved.','המכסה מוצתה. התמונה נשמרה.'):t('Restauration indisponible. Votre dépôt reste enregistré.','Restoration unavailable. Your submission is saved.','השחזור אינו זמין. התמונה נשמרה.')
   }finally{photo=null}
  }

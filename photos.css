@@ -33,16 +33,11 @@
 .album{row-gap:24px}
 .album .restauration{grid-column:1/-1;width:min(100%,760px);box-sizing:border-box;margin:auto;padding:clamp(16px,4vw,36px);background:#fffaf4;border:1px solid #d6bdab;border-top:4px solid #8d1b36;border-radius:12px;text-align:center;box-shadow:0 12px 30px #4816200d}
 .restauration h2{justify-content:center;margin:10px auto 18px}
-.restauration>img{max-width:100%;max-height:230px;border:6px solid white;box-sizing:border-box;box-shadow:0 3px 12px #37182020}
 .restauration label{display:flex;align-items:flex-start;text-align:start;padding:14px;gap:12px;background:#f6eee5;border-radius:8px;font-size:16px}
 .restauration input[type=checkbox]{flex:none;width:21px;height:21px;accent-color:#8d1b36}
 .album .restauration :is(button,a){display:inline-block;background:#8d1b36;color:white;border:0;border-radius:30px;text-decoration:none;font:bold 17px/1.35 Georgia;padding:13px 22px;margin:18px auto;cursor:pointer}
 .album .restauration button:disabled{cursor:not-allowed;opacity:.5}
 .restauration small{display:block}
-.restauration .compare{position:relative;background:#211e1b}
-.restauration .compare img{display:block;width:100%;max-height:65vh;object-fit:contain}
-.restauration .compare img+img{position:absolute;inset:0;height:100%;background:#211e1b}
-.restauration input[type=range]{width:100%;accent-color:#8d1b36;cursor:ew-resize;height:32px}
 
 #exemple-ia{margin:38px auto 20px;scroll-margin-top:110px;text-align:center}
 #exemple-ia h2{justify-content:center}
@@ -76,3 +71,11 @@
 #albumForm .form-error,#result:not(:empty){grid-column:1/-1;background:#fffaf4;color:#811930;border-inline-start:4px solid #811930;padding:10px 12px;margin:10px 0;font-weight:bold}
 #albumForm button[data-progress] span{display:none}
 #albumForm button[data-progress]::after{content:attr(data-progress)}
+
+.ia-loader{position:relative;display:grid;place-items:center;width:60px;height:60px;margin:22px auto;color:#8d1b36;font:30px/1 Georgia,serif}
+.ia-loader::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #eadbd0;border-top-color:#8d1b36;border-right-color:#c39153;animation:ia-turn 1.6s linear infinite}
+.ia-loader span{animation:ia-glow 1.6s ease-in-out infinite alternate}
+@keyframes ia-turn{to{transform:rotate(360deg)}}
+@keyframes ia-glow{from{opacity:.55;transform:scale(.75)}to{opacity:1;transform:scale(1.05)}}
+.restauration>.ia-result{display:block;width:auto;height:auto;max-width:100%;max-height:65vh;margin:auto;border:6px solid white;box-sizing:border-box;box-shadow:0 3px 12px #37182020}
+@media(prefers-reduced-motion:reduce){.ia-loader::before,.ia-loader span{animation:none}}
