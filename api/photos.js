@@ -12,6 +12,9 @@ module.exports=async function(req,res){
  if(typeof f[key]!=='string'||f[key].length>max)return fail(400)
  meta[key]=f[key].trim()
  }
+ const familyName=f.familyName??''
+ if(typeof familyName!=='string'||familyName.length>120)return fail(400)
+ if(familyName.trim())meta.familyName=familyName.trim()
  if(!meta.fullname||!/^\S+@\S+\.\S+$/.test(meta.email)||typeof f.photo!=='string'||f.photo.length>4200000)return fail(400)
  const img=Buffer.from(f.photo,'base64')
  if(img.length<100||img.readUInt16BE()!==65496||img.readUInt16BE(img.length-2)!==65497)return fail(400)
