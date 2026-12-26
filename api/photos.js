@@ -1,5 +1,23 @@
 const {randomUUID}=require('node:crypto')
 const limits=new Map()
+async function notifyModerator(folder,country){
+ const {RESEND_API_KEY,MIZRAHIM_NOTIFY_TO,MIZRAHIM_NOTIFY_FROM}=process.env
+ if(!RESEND_API_KEY||!MIZRAHIM_NOTIFY_TO||!MIZRAHIM_NOTIFY_FROM){
+  console.warn('Notification photo non configurée')
+  return
+ }
+ try{
+  const place=new Intl.DisplayNames(['fr'],{type:'region'}).of(country)
+  const response=await fetch('https://api.resend.com/emails',{
+   method:'POST',signal:AbortSignal.timeout(6000),
+   headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'photo-'+folder.split('/')[1]},
+   body:JSON.stringify({from:MIZRAHIM_NOTIFY_FROM,to:[MIZRAHIM_NOTIFY_TO],
+    subject:'MIZRAHIM — Nouvelle photo à valider · '+place,
+    text:'Une photo vient d’être déposée dans Dropbox ('+place+').\n\nSur ton Mac, ouvre le module de validation après synchronisation de Dropbox.\nhttp://127.0.0.1:8758/\n\nLe serveur local doit être actif.'})
+  })
+  if(!response.ok)console.error('Notification photo refusée',response.status)
+ }catch{console.error('Notification photo non confirmée')}
+}
 module.exports=async function(req,res){
  res.setHeader('Cache-Control','no-store')
  const fail=n=>res.status(n).json({saved:false})
@@ -33,6 +51,7 @@ module.exports=async function(req,res){
  const r=await fetch('https://content.dropboxapi.com/2/files/upload',{method:'POST',headers:{Authorization:'Bearer '+access_token,'Content-Type':'application/octet-stream','Dropbox-API-Arg':JSON.stringify({path:folder+name,mode:'add',autorename:false,strict_conflict:true})},body})
  if(!r.ok||(await r.json()).size!==body.length)return fail(502)
  }
+ await notifyModerator(folder,meta.country)
  return res.status(201).json({saved:true})
  }catch{return fail(502)}
 }
