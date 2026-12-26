@@ -1,8 +1,8 @@
 
 #familles{padding-block:clamp(28px,5vw,72px);min-height:60vh}
-#familles header{text-align:center;margin:auto auto 38px;max-width:680px}
-#familles h1{font:700 clamp(38px,6vw,76px)/1.1 Georgia,serif;color:#8d1b36;letter-spacing:-.03em;margin:0}
-#familles header p{font:1.2rem/1.5 Georgia,serif;margin:16px auto}
+#familles header{text-align:center;margin:auto auto 30px;max-width:680px;text-wrap:balance}
+#familles h1{font:700 clamp(26px,3vw,38px)/1.1 Georgia,serif;color:#8d1b36;letter-spacing:-.03em;margin:0}
+#familles header p{font:1.2rem/1.5 Georgia,serif;margin:12px auto}
 #familles header .photo-send{display:inline-flex;align-items:center;justify-content:center;gap:12px;box-sizing:border-box;max-width:100%;margin-top:7px;padding:12px 24px;color:#fffaf0;background:#8d1b36;border-radius:12px;font:700 clamp(16px,1.5vw,19px)/1.25 Georgia,serif;text-decoration:none;box-shadow:0 4px 10px #68152c26}
 .photo-send svg{flex:none}
 #familles header .photo-send:hover{background:#68152c}
