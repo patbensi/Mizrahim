@@ -95,7 +95,7 @@ async function load(first=false){
  buttons.forEach((b,i)=>b.onclick=async()=>{
  const status=['validée','écartée','en attente'][i]
  try{
- if(x.status==='validée'&&i&&!confirm('Retirer cette photo de la photothèque ?'))return
+ if(x.status==='validée'&&i&&!confirm('Retirer cette photo de la photothèque et des deux diaporamas de l’accueil ?'))return
  const fields=el.querySelectorAll('input,textarea,footer button')
  fields.forEach(field=>field.disabled=true)
  feedback.textContent=i?'Enregistrement…':'Enregistrement et publication en cours…'
@@ -116,6 +116,7 @@ async function load(first=false){
  if(r.status===409){feedback.textContent='Cette fiche a changé. Actualise la liste avant de réessayer.';return}
  if(!r.ok)throw Error()
  x.rev=(await r.json()).rev;x.status=status
+ try{localStorage.setItem('mizrahim-gallery-change',String(Date.now()))}catch{}
  const info=i===0?'✓ Photo publiée dans la photothèque.':i===1?'Photo écartée.':'Photo remise en attente.'
  msg.textContent=feedback.textContent=info
  if(filter.value&&filter.value!==status){el.remove();msg.textContent+=' · '+$('main').children.length+' restante(s)'}

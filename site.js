@@ -142,16 +142,21 @@ if(gallery){
   document.getElementById('langToggle').addEventListener('click',()=>show(index));
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()},{threshold:.2}).observe(stage);
   show(0);
-  window.albumSlides=loadAlbumSlides().then(extra=>{
+  const baseCount=slides.length
+  loadAlbumSlides(extra=>{
+    const current=slides[index].querySelector('img').src
+    slides.splice(baseCount).forEach(node=>node.remove())
+    buttons.splice(baseCount).forEach(node=>node.remove())
     for(const slide of extra){
       slide.setAttribute('aria-hidden','true')
       buttons.push(thumbnail(slide,slides.length))
       slides.push(slide)
       stage.append(slide)
     }
-    show(index)
-    return extra
-  }).catch(()=>[])
+    show(Math.max(0,slides.findIndex(slide=>slide.querySelector('img').src===current)))
+    window.albumSlides=extra
+    window.dispatchEvent(new Event('album-updated'))
+  }).catch(()=>{})
 }
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
@@ -170,23 +175,27 @@ window.addEventListener('scroll',highlight,{passive:true});
 window.addEventListener('resize',highlight);
 window.addEventListener('load',highlight);
 
-async function loadAlbumSlides(){
+async function loadAlbumSlides(update){
   const response=await fetch('phototheque.html')
   if(!response.ok)return []
   const template=document.createElement('template')
   template.innerHTML=await response.text()
   const source=template.content
   const grid=source.querySelector('#routes')
-  try{grid.prepend(await familyPhotos(source.querySelector('#countryFilter')))}catch{}
+  const filter=source.querySelector('#countryFilter')
+  let observer
+  watchFamilyPhotos(rows=>{
+  const entries=grid.cloneNode(true)
+  entries.prepend(familyPhotos(filter,rows))
   const extra=[]
-  const seen=new Set([...document.querySelectorAll('#historyCarousel img')].map(img=>img.getAttribute('src')))
-  for(const entry of grid.querySelectorAll('figure')){
+  const seen=new Set([...document.querySelectorAll('#historyCarousel figure:not(.album-slide) img')].map(img=>img.getAttribute('src')))
+  for(const entry of entries.querySelectorAll('figure')){
     const img=entry.querySelector('img'),caption=entry.querySelector('figcaption')
     const src=img?.getAttribute('src')
     if(!src||!caption||seen.has(src))continue
     seen.add(src)
     const slide=document.createElement('figure')
-    slide.className='history-carousel-slide'
+    slide.className='history-carousel-slide album-slide'
     img.loading='lazy'
     caption.querySelector('span')?.classList.add('history-carousel-caption')
     caption.querySelector('small')?.classList.add('history-carousel-credit')
@@ -202,6 +211,9 @@ async function loadAlbumSlides(){
     }
   }
   translate()
-  new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
-  return extra
+  observer?.disconnect()
+  observer=new MutationObserver(translate)
+  observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+  update(extra)
+  })
 }

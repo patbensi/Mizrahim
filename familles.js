@@ -1,19 +1,33 @@
-async function familyPhotos(filter){
+// Only the moderator's current public list can authorize a family photo.
+function watchFamilyPhotos(render){
+ let previous,revision=0
+ async function refresh(){
+  if(document.hidden)return
+  const request=++revision
+  let rows=[]
+  try{
+   const response=await fetch('/api/validation?op=gallery',{cache:'no-store',signal:AbortSignal.timeout(12000)})
+   if(response.ok){
+    const {items}=await response.json()
+    if(Array.isArray(items))rows=items
+   }
+  }catch{}
+  const key=JSON.stringify(rows)
+  if(request!==revision||key===previous)return
+  render(rows)
+  previous=key
+ }
+ window.addEventListener('storage',e=>{if(e.key==='mizrahim-gallery-change')refresh()})
+ window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
+ document.addEventListener('visibilitychange',refresh)
+ setInterval(refresh,45000)
+ refresh()
+}
+function familyPhotos(filter,rows){
  const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase().replace(/\s+/g,' ')
  const labels=new Map()
  for(const o of filter.options)if(o.value)for(const label of Object.values(o.dataset))labels.set(normalize(label),o.value)
  const additions=document.createDocumentFragment()
- const r=await fetch('familles.json',{cache:'no-store'})
- if(!r.ok)throw Error()
- const archive=await r.json()
- let rows=archive
- try{
-  const fresh=await fetch('/api/validation?op=gallery',{cache:'no-store'})
-  if(fresh.ok){
-   const {items,hidden}=await fresh.json()
-   rows=[...items,...archive.filter(x=>!hidden.includes(x.src))]
-  }
- }catch{}
  for(const x of rows){
  if(!/^famille-[a-f0-9]{64}\.jpg$/.test(x.src)&&!/^\/api\/validation\?op=public&id=[a-f0-9]{64}&v=[a-f0-9-]{36}$/.test(x.src))continue
  const figure=document.createElement('figure'),button=document.createElement('button'),img=new Image(),caption=document.createElement('figcaption')
@@ -93,8 +107,18 @@ if(document.querySelector("#familles"))(async()=>{
  new MutationObserver(()=>{
  for(const label of grid.querySelectorAll('strong[data-fr],small[data-fr]'))label.textContent=label.dataset[document.documentElement.lang]||label.dataset.fr
  }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
- try{
- const additions=await familyPhotos(filter)
- grid.prepend(additions);applyFilter()
- }catch{document.querySelector('#failed').hidden=false}
+ let cards=[]
+ watchFamilyPhotos(rows=>{
+  const additions=familyPhotos(filter,rows)
+  const full=dialog.querySelector('img')
+  if(cards.some(card=>card.querySelector('img').src===full.src)){
+   dialog.close()
+   full.removeAttribute('src')
+   dialog.querySelector('p').replaceChildren()
+  }
+  cards.forEach(card=>card.remove())
+  cards=[...additions.children]
+  grid.prepend(additions)
+  applyFilter()
+ })
 })()

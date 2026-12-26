@@ -1,4 +1,4 @@
-const pictures=[...document.querySelectorAll('.history-carousel-slide img')], captions=[['Près d’Aden, novembre 1949','Near Aden, November 1949'],['Tripoli, 1911–1912','Tripoli, 1911–1912'],['Opération Tapis volant','Operation Magic Carpet'],['Famille Dangoor, Bagdad','Dangoor family, Baghdad']];
+const pictures=[...document.querySelectorAll('.history-carousel-slide:not(.album-slide) img')], captions=[['Près d’Aden, novembre 1949','Near Aden, November 1949'],['Tripoli, 1911–1912','Tripoli, 1911–1912'],['Opération Tapis volant','Operation Magic Carpet'],['Famille Dangoor, Bagdad','Dangoor family, Baghdad']];
 const stage=document.querySelector('#archive'), legend=document.querySelector('#legend');
 captions.splice(1,0,['Le voyage de Tripoli à Haifa','The journey from Tripoli to Haifa']);
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,7 +51,12 @@ document.querySelector('#watch').onclick=()=>{
 modal.onclick=e=>{if(e.target===modal||e.target.tagName==='BUTTON')modal.close()};
 modal.onclose=()=>modal.replaceChildren();
 
-window.albumSlides?.then(slides=>{
+const initialCount=frames.length
+function updateAlbum(){
+ const current=pictures[position].src
+ pictures.splice(initialCount)
+ frames.splice(initialCount).forEach(frame=>frame.remove())
+ const slides=window.albumSlides
  for(const slide of slides){
   const img=slide.querySelector('img')
   pictures.push(img)
@@ -61,4 +66,8 @@ window.albumSlides?.then(slides=>{
   frames.push(frame)
   stage.append(frame)
  }
-})
+ position=Math.max(0,pictures.findIndex(img=>img.src===current))
+ change(0)
+}
+window.addEventListener('album-updated',updateAlbum)
+if(window.albumSlides)updateAlbum()
