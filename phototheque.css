@@ -15,12 +15,17 @@
 #familles dialog img{display:block;max-height:74vh;max-width:85vw;margin:auto}
 #familles dialog button{position:absolute;top:7px;right:7px;color:white;background:#871832;border:none;border-radius:50%;width:40px;height:40px;font-size:26px;cursor:pointer}
 
-#familles h2{color:#861831;font:700 clamp(26px,3vw,40px)/1.2 Georgia,serif;border-inline-start:5px solid;padding-inline-start:16px;margin:32px 0 24px}
-#routes{margin-top:60px;border-top:1px solid #d6c6b7}
-#routes>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+#routes{scroll-margin-top:160px}
 #routes figure{width:100%;align-self:stretch}
-#routes figure img{height:clamp(245px,31vw,440px);background:#f3ecdf}
+#routes figure img{height:clamp(235px,23vw,340px);background:#f3ecdf}
 #routes figcaption,#familles dialog p:has(small){text-align:start;white-space:normal}
 #familles strong:has(+span){display:block;color:#861831;margin-bottom:6px}
 #familles small{display:block;color:#63554b;font:14px/1.45 Georgia,serif;margin-top:10px}
-@media(max-width:720px){#routes>div{grid-template-columns:1fr}#routes figure img{height:auto}}
+@media(max-width:720px){#familles>div{grid-template-columns:1fr}#routes figure img{height:auto}}
+
+#routes figure[hidden]{display:none}
+.country-picker{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:0 auto 28px;color:#68152c;font:bold 1rem Georgia,serif}
+.country-picker select{font:inherit;color:inherit;background:#fffaf0;border:1px solid #b68b7c;border-radius:7px;padding:10px 14px;cursor:pointer}
+.country-picker output{font-weight:normal;color:#65534b}
+#noPhotos{text-align:center;padding:24px}
+@media(max-width:520px){.country-picker label{width:100%;text-align:center}}
