@@ -24,12 +24,17 @@ function change(step){
   lines.forEach((line,i)=>line.classList.toggle('current',i===lineIndex));
  }
  const en=document.documentElement.lang==='en';
+ for(const i of [position,(position+1)%frames.length]){
+  const frame=frames[i]
+  if(frame.dataset.source&&!frame.hasAttribute('src'))frame.src=frame.dataset.source
+ }
  frames.forEach((frame,i)=>{
   frame.alt=i===position?pictures[i].alt:'';
   frame.classList.toggle('shown',i===position);
  });
  legend.setAttribute('aria-live',playing?'off':'polite');
- legend.textContent=document.documentElement.lang==="he"?["ליד עדן, נובמבר 1949","המסע מטריפולי לחיפה","טריפולי, 1911–1912","מבצע מרבד הקסמים","משפחת דנגור, בגדאד"][position]:captions[position][en?1:0];
+ const title=pictures[position].closest("figure").querySelector("figcaption strong");
+ legend.textContent=position>=captions.length&&!title?pictures[position].alt.slice(0,40):title?(title.dataset[document.documentElement.lang]||title.textContent):document.documentElement.lang==="he"?["ליד עדן, נובמבר 1949","המסע מטריפולי לחיפה","טריפולי, 1911–1912","מבצע מרבד הקסמים","משפחת דנגור, בגדאד"][position]:captions[position][en?1:0];
  schedule();
 }
 motion.addEventListener('change',()=>{playing=!motion.matches;change(0)});
@@ -45,3 +50,15 @@ document.querySelector('#watch').onclick=()=>{
 };
 modal.onclick=e=>{if(e.target===modal||e.target.tagName==='BUTTON')modal.close()};
 modal.onclose=()=>modal.replaceChildren();
+
+window.albumSlides?.then(slides=>{
+ for(const slide of slides){
+  const img=slide.querySelector('img')
+  pictures.push(img)
+  const frame=new Image()
+  frame.alt=''
+  frame.dataset.source=img.src
+  frames.push(frame)
+  stage.append(frame)
+ }
+})

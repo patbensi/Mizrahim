@@ -21,7 +21,29 @@
 <title data-en="MIZRAHIM — The Great Uprooting" data-fr="MIZRAHIM — Le grand déracinement" data-he="מזרחים — העקירה הגדולה">MIZRAHIM — Le grand déracinement</title>
 <link rel="preload" as="image" href="photo-exil-net.jpg" fetchpriority="high"/>
 <link rel="stylesheet" href="styles.css?v=georgia"/>
-<link rel="stylesheet" href="edition.css?v=georgia"/><link rel="stylesheet" href="heritage.css?v=mastphotos2"><link rel="stylesheet" href="langues.css?v=soutien-header"/></head>
+<link rel="stylesheet" href="edition.css?v=georgia"/><link rel="stylesheet" href="heritage.css?v=albumHeader1"><link rel="stylesheet" href="langues.css?v=soutien-header"/><style>
+.cover-actions{display:flex;gap:12px;min-width:0}
+.cover .cover-actions #watch,.cover .cover-upload{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 16px;min-height:50px;box-sizing:border-box;font:500 1rem/1.15 Georgia,serif;letter-spacing:normal;text-align:center;text-wrap:balance;border-radius:4px}
+.cover .cover-upload{background:var(--navy2);color:var(--paper);text-decoration:none;max-width:295px}
+.cover .cover-upload:hover{background:var(--navy)}
+.cover-actions svg{flex:none;width:21px}
+@media(max-width:900px){
+ .cover .strip{flex-direction:column;align-items:flex-start;gap:10px}
+ .cover #legend{margin:0}
+ .cover{padding-bottom:135px}
+ .cover .cover-actions #watch{flex:1}
+ .cover .cover-upload{flex:1.25}
+}
+@media(max-width:540px){
+ .cover-actions{flex-direction:column;width:100%;gap:8px}
+ .cover .cover-upload{max-width:none}
+ .cover{padding-bottom:195px}
+}
+#archives .thumbnails{position:relative;display:flex;overflow-x:auto;scrollbar-width:thin}
+#archives .thumbnails button{flex:0 0 calc(20% - 10px);min-width:65px}
+#archives figcaption{overflow-wrap:anywhere}
+.cover #legend{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+</style></head>
 <body>
 <header class="topbar">
 <div class="wrap nav">
@@ -35,7 +57,7 @@
 <a data-en="About us" data-fr="Qui sommes-nous" data-he="מי אנחנו" href="auteurs.html">Qui sommes-nous</a>
 </nav>
 <div class="mast-actions"><a class="header-support" href="soutenir.html"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.4 12.5C-2 6.7 5.7-.7 12 6.1 18.3-.7 26 6.7 20.6 12.5Z"/></svg><span data-fr="Soutenez le projet" data-en="Support the project" data-he="תמכו במיזם">Soutenez le projet</span></a>
-<a href="photos.html" class="header-upload"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="23" height="21" rx="3"/><circle cx="9" cy="12" r="2"/><path d="m3 22 6-5 4 3 6-7 5 5"/><circle cx="24" cy="23" r="8" fill="#f3d9b6" stroke="none"/><path d="M24 27v-8m-3.5 3.5L24 19l3.5 3.5" stroke="#74162d"/></svg><span data-fr="Envoyez-nous vos photos" data-en="Send us your photos" data-he="שלחו לנו את התמונות שלכם">Envoyez-nous vos photos</span></a></div>
+<a href="photos.html" class="header-upload"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="23" height="21" rx="3"/><circle cx="9" cy="12" r="2"/><path d="m3 22 6-5 4 3 6-7 5 5"/><circle cx="24" cy="23" r="8" fill="#f3d9b6" stroke="none"/><path d="M24 27v-8m-3.5 3.5L24 19l3.5 3.5" stroke="#74162d"/></svg><span data-fr="Ajoutez et restaurez vos photos dans la photothèque" data-en="Add and restore your photos in the photo library" data-he="הוסיפו ושחזרו את התמונות שלכם בגלריה">Ajoutez et restaurez vos photos dans la photothèque</span></a></div>
 <div class="navtools">
 <div id="langToggle" dir="ltr" role="group" aria-label="Langue / Language / שפה">
 <button type="button" lang="fr" aria-label="Français" title="Français"><span aria-hidden="true">🇫🇷</span>FR</button>
@@ -51,14 +73,14 @@
 <div class="story">
 <div class="period">1948 — 1975</div>
 <h1><span data-fr="Le grand" data-he="העקירה" data-en="The Great">Le grand</span><br><em data-fr="déracinement" data-he="הגדולה" data-en="Uprooting">déracinement</em></h1>
-<p data-fr="Une collection audiovisuelle sur l’exil des Juifs des pays arabo-musulmans." data-he="אוסף תיעודי מצולם על עקירתם של יהודי ארצות ערב והאסלאם." data-en="An audiovisual collection documenting the exile of Jews from Arab and Muslim countries.">Une collection audiovisuelle sur l’exil des Juifs des pays arabo-musulmans.</p>
+<p data-fr="L’exil des Juifs des pays arabo-musulmans raconté à travers les voix des témoins et les photographies de famille." data-he="סיפור עקירתם של יהודי ארצות ערב והאסלאם דרך קולות העדים ותצלומי המשפחה." data-en="The exile of Jews from Arab and Muslim countries, told through the voices of witnesses and family photographs.">L’exil des Juifs des pays arabo-musulmans raconté à travers les voix des témoins et les photographies de famille.</p>
 <p class="exile-lines">
 <span data-fr="Ils ont vécu l’exil." data-he="הם חוו את העקירה." data-en="They lived through exile.">Ils ont vécu l’exil.</span>
 <span data-fr="Ils le racontent." data-he="הם מספרים עליה." data-en="They tell their story.">Ils le racontent.</span>
 <span data-fr="Nous les filmons." data-he="אנחנו מצלמים אותם." data-en="We film them.">Nous les filmons.</span>
 </p>
 </div>
-<div class="strip"><button id="watch"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M4 2L16 9 4 16Z"/></svg><span data-fr="Voir les premières images" data-he="לצפייה בקטעים הראשונים" data-en="Watch the first footage">Voir les premières images</span></button><span id="legend" aria-live="polite"></span></div>
+<div class="strip"><div class="cover-actions"><button id="watch"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M4 2L16 9 4 16Z"/></svg><span data-fr="Voir les premières images" data-he="לצפייה בקטעים הראשונים" data-en="Watch the first footage">Voir les premières images</span></button><a href="photos.html" class="cover-upload"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="23" height="21" rx="3"/><circle cx="9" cy="12" r="2"/><path d="m3 22 6-5 4 3 6-7 5 5"/><circle cx="24" cy="23" r="8" fill="#f3d9b6" stroke="none"/><path d="M24 27v-8m-3.5 3.5L24 19l3.5 3.5" stroke="#74162d"/></svg><span data-fr="Envoyez et restaurez vos photos dans la photothèque" data-en="Upload and restore your photos in the photo library" data-he="שלחו ושחזרו את התמונות שלכם בגלריה">Envoyez et restaurez vos photos dans la photothèque</span></a></div><span id="legend" aria-live="polite"></span></div>
 </section>
 <dialog id="film"><button aria-label="Fermer / Close">×</button></dialog>
 <section class="section alt" id="projet">
@@ -181,6 +203,7 @@
 </div>
 </div>
 </footer>
-<script src="site.js?v=he1" defer></script>
-<script defer src="edition.js?v=he1"></script><script defer src="migration.js?v=he1"></script></body>
+<script defer src="familles.js?v=slides1"></script>
+<script src="site.js?v=slides1" defer></script>
+<script defer src="edition.js?v=slides1"></script><script defer src="migration.js?v=he1"></script></body>
 </html>

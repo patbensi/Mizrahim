@@ -1,37 +1,8 @@
-(async()=>{
- const box=document.querySelector('#familles'),grid=box.querySelector('#routes'),dialog=box.querySelector('dialog')
- dialog.querySelector('button').onclick=()=>dialog.close()
- dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
- grid.onclick=e=>{
- const button=e.target.closest('button')
- if(!button)return
- const img=button.querySelector('img'),full=dialog.querySelector('img')
- full.src=img.src;full.alt=img.alt
- dialog.querySelector('p').replaceChildren(...button.parentElement.querySelector('figcaption').cloneNode(true).childNodes)
- dialog.showModal()
- }
- const filter=document.querySelector('#countryFilter')
+async function familyPhotos(filter){
  const normalize=s=>s.normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase().replace(/\s+/g,' ')
  const labels=new Map()
  for(const o of filter.options)if(o.value)for(const label of Object.values(o.dataset))labels.set(normalize(label),o.value)
- function applyFilter(){
- let total=0
- for(const card of grid.children){
- card.hidden=!!filter.value&&card.dataset.country!==filter.value
- if(!card.hidden)total++
- }
- document.querySelector('#noPhotos').hidden=total!==0
- const lang=document.documentElement.lang
- document.querySelector('#photoCount').textContent=lang==='he'?(total===1?'תמונה אחת':total+' תמונות'):total+(total===1?' photo':' photos')
- }
- filter.addEventListener('change',applyFilter)
- new MutationObserver(applyFilter).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
- applyFilter()
- new MutationObserver(()=>{
- for(const label of grid.querySelectorAll('strong[data-fr],small[data-fr]'))label.textContent=label.dataset[document.documentElement.lang]||label.dataset.fr
- }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
  const additions=document.createDocumentFragment()
- try{
  const r=await fetch('familles.json',{cache:'no-store'})
  if(!r.ok)throw Error()
  const archive=await r.json()
@@ -90,6 +61,40 @@
  }
  button.append(img);figure.append(button,caption);additions.append(figure)
  }
+ return additions
+}
+
+if(document.querySelector("#familles"))(async()=>{
+ const box=document.querySelector('#familles'),grid=box.querySelector('#routes'),dialog=box.querySelector('dialog')
+ dialog.querySelector('button').onclick=()=>dialog.close()
+ dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+ grid.onclick=e=>{
+ const button=e.target.closest('button')
+ if(!button)return
+ const img=button.querySelector('img'),full=dialog.querySelector('img')
+ full.src=img.src;full.alt=img.alt
+ dialog.querySelector('p').replaceChildren(...button.parentElement.querySelector('figcaption').cloneNode(true).childNodes)
+ dialog.showModal()
+ }
+ const filter=document.querySelector('#countryFilter')
+ function applyFilter(){
+ let total=0
+ for(const card of grid.children){
+ card.hidden=!!filter.value&&card.dataset.country!==filter.value
+ if(!card.hidden)total++
+ }
+ document.querySelector('#noPhotos').hidden=total!==0
+ const lang=document.documentElement.lang
+ document.querySelector('#photoCount').textContent=lang==='he'?(total===1?'תמונה אחת':total+' תמונות'):total+(total===1?' photo':' photos')
+ }
+ filter.addEventListener('change',applyFilter)
+ new MutationObserver(applyFilter).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+ applyFilter()
+ new MutationObserver(()=>{
+ for(const label of grid.querySelectorAll('strong[data-fr],small[data-fr]'))label.textContent=label.dataset[document.documentElement.lang]||label.dataset.fr
+ }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+ try{
+ const additions=await familyPhotos(filter)
  grid.prepend(additions);applyFilter()
  }catch{document.querySelector('#failed').hidden=false}
 })()

@@ -84,17 +84,19 @@ if(gallery){
   const pause=gallery.querySelector('.gallery-pause');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let index=0,playing=!reduce.matches,visible=false,timer;
-  const buttons=slides.map((slide,i)=>{
+  function thumbnail(slide,i){
     const button=document.createElement('button');
     button.type='button';
     const img=new Image();
+    img.loading='lazy';
     img.src=slide.querySelector('img').src;
     img.alt='';
     button.append(img);
     button.onclick=()=>show(i);
     thumbs.append(button);
     return button;
-  });
+  }
+  const buttons=slides.map(thumbnail);
   function schedule(){
     clearTimeout(timer);
     if(playing && visible && !document.hidden)
@@ -108,6 +110,9 @@ if(gallery){
       buttons[i].setAttribute('aria-pressed',i===index);
       buttons[i].setAttribute('aria-label',(i+1)+' · '+slide.querySelector('img').alt);
     });
+    const active=buttons[index];
+    if(active.offsetLeft<thumbs.scrollLeft || active.offsetLeft+active.offsetWidth>thumbs.scrollLeft+thumbs.clientWidth)
+      thumbs.scrollLeft=active.offsetLeft-(thumbs.clientWidth-active.offsetWidth)/2;
     count.setAttribute('aria-live',playing?'off':'polite');
     count.textContent=(index+1)+' / '+slides.length;
     pause.textContent=playing?'Ⅱ':'▶';
@@ -137,6 +142,16 @@ if(gallery){
   document.getElementById('langToggle').addEventListener('click',()=>show(index));
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()},{threshold:.2}).observe(stage);
   show(0);
+  window.albumSlides=loadAlbumSlides().then(extra=>{
+    for(const slide of extra){
+      slide.setAttribute('aria-hidden','true')
+      buttons.push(thumbnail(slide,slides.length))
+      slides.push(slide)
+      stage.append(slide)
+    }
+    show(index)
+    return extra
+  }).catch(()=>[])
 }
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
@@ -154,3 +169,39 @@ highlight();
 window.addEventListener('scroll',highlight,{passive:true});
 window.addEventListener('resize',highlight);
 window.addEventListener('load',highlight);
+
+async function loadAlbumSlides(){
+  const response=await fetch('phototheque.html')
+  if(!response.ok)return []
+  const template=document.createElement('template')
+  template.innerHTML=await response.text()
+  const source=template.content
+  const grid=source.querySelector('#routes')
+  try{grid.prepend(await familyPhotos(source.querySelector('#countryFilter')))}catch{}
+  const extra=[]
+  const seen=new Set([...document.querySelectorAll('#historyCarousel img')].map(img=>img.getAttribute('src')))
+  for(const entry of grid.querySelectorAll('figure')){
+    const img=entry.querySelector('img'),caption=entry.querySelector('figcaption')
+    const src=img?.getAttribute('src')
+    if(!src||!caption||seen.has(src))continue
+    seen.add(src)
+    const slide=document.createElement('figure')
+    slide.className='history-carousel-slide'
+    img.loading='lazy'
+    caption.querySelector('span')?.classList.add('history-carousel-caption')
+    caption.querySelector('small')?.classList.add('history-carousel-credit')
+    slide.append(img,caption)
+    extra.push(slide)
+  }
+  function translate(){
+    const lang=document.documentElement.lang
+    for(const slide of extra){
+      for(const el of slide.querySelectorAll('[data-fr]'))el.textContent=el.dataset[lang]||el.dataset.fr
+      const img=slide.querySelector('img')
+      if(img.dataset.frAlt)img.alt=img.getAttribute('data-'+lang+'-alt')||img.dataset.frAlt
+    }
+  }
+  translate()
+  new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+  return extra
+}
