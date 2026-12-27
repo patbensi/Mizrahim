@@ -52,7 +52,8 @@
 <div class="witness-form-intro">
 <p data-fr="Vous avez vécu le départ des Juifs d’un pays du monde arabe entre 1948 et 1975, ou vous connaissez quelqu’un qui l’a vécu ? L’équipe de MIZRAHIM aimerait recueillir ce témoignage filmé." data-he="האם חוויתם את עזיבת היהודים מאחת מארצות ערב בין 1948 ל־1975, או שאתם מכירים מישהו שחווה אותה? צוות מזרחים מעוניין לתעד את הסיפור בריאיון מצולם." data-en="Did you experience the departure of Jews from an Arab country between 1948 and 1975, or do you know someone who did? The MIZRAHIM team would like to record this story on film.">Vous avez vécu le départ des Juifs d’un pays du monde arabe entre 1948 et 1975, ou vous connaissez quelqu’un qui l’a vécu ? L’équipe de MIZRAHIM aimerait recueillir ce témoignage filmé.</p>
 </div>
-<form action="https://formspree.io/f/xyejyndj" class="witness-form" method="POST">
+<p id="confirmation" role="status" hidden data-fr="Merci, votre proposition a bien été enregistrée." data-en="Thank you. Your submission has been saved." data-he="תודה, הפנייה התקבלה.">Merci, votre proposition a bien été enregistrée.</p>
+<form action="/api/temoins" class="witness-form" method="POST">
 <input name="_subject" type="hidden" value="MIZRAHIM — Nouvelle mise en relation avec un témoin"/>
 <fieldset class="who">
 <legend data-fr="Qui souhaite témoigner ?" data-he="מי מעוניין למסור עדות?" data-en="Who would like to share their story?">Qui souhaite témoigner ?</legend>
@@ -96,7 +97,9 @@
 <label class="consent"><input name="consentement_contact" required="" type="checkbox" value="oui"/><span data-en="I agree that the MIZRAHIM team may contact me about this introduction." data-fr="J’accepte que l’équipe MIZRAHIM me recontacte au sujet de cette mise en relation." data-he="אני מסכים או מסכימה שצוות מזרחים ייצור איתי קשר בנוגע להצעה זו.">J’accepte que l’équipe MIZRAHIM me recontacte au sujet de cette mise en relation.</span></label>
 <button class="btn form-submit" data-en="Send my suggestion" data-fr="Envoyer ma proposition" data-he="שליחת ההצעה" type="submit">Envoyer ma proposition</button>
 <p class="form-privacy" data-en="The information you share with us will remain confidential. The project team will contact you soon." data-fr="Les informations que vous nous communiquez resteront confidentielles. L’équipe du projet vous recontactera prochainement." data-he="המידע שתמסרו יישמר בסודיות. צוות המיזם ייצור איתכם קשר בקרוב.">Les informations que vous nous communiquez resteront confidentielles. L’équipe du projet vous recontactera prochainement.</p>
+<p role="alert" hidden id="witness-error" data-fr="Envoi non confirmé. Vérifiez les champs et réessayez dans un instant." data-en="Submission not confirmed. Check your details and retry shortly." data-he="השליחה לא אושרה. בדקו את הפרטים ונסו שוב.">Envoi non confirmé. Vérifiez les champs et réessayez dans un instant.</p>
 </form>
+<script defer src="proposition.js"></script>
 </div>
 </div>
 </section>

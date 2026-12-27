@@ -45,6 +45,7 @@ async function load(first=false){
  if(r.status===401){show(false);return}
  if(!r.ok)throw Error()
  const all=await r.json()
+ if(location.search==='?suivi=temoins'){location.replace('/suivi-temoins.html');return}
  show(true)
  const selected=first===true&&all.find(x=>x.id===target)
  if(selected)filter.value=selected.status
