@@ -316,3 +316,21 @@ body,button,input,textarea,select,option{font-family:var(--serif)}
 :is(#projet,#auteurs) .project-support:focus-visible{outline:2px solid #8d1b36;outline-offset:3px}
 
 #soutien-auteurs{text-align:center;margin-top:28px;scroll-margin-top:40vh}
+
+.topbar .mast-actions{direction:ltr;pointer-events:none}
+.topbar .mast-actions a{pointer-events:auto}
+html[dir=rtl] .topbar .mast-actions a{direction:rtl}
+@media(min-width:981px){
+ .topbar .mast-actions{width:96%;top:calc(var(--mast)/2 + 17px);grid-template-columns:repeat(2,min(24vw,248px));justify-content:space-between}
+}
+@media(min-width:781px) and (max-width:980px){
+ .topbar{--mast:150px}
+ .topbar .nav .brand{width:45vw;margin-top:calc(90px - 3.32vw)}
+ .topbar .mast-actions{width:96%;top:calc(var(--mast)/2 + 15px);gap:0;grid-template-columns:repeat(2,24vw);justify-content:space-between}
+}
+
+.topbar .mast-actions a.header-support{
+ background:#781c35;color:#fffaf0;
+ box-shadow:inset 0 0 0 1px #781c35,0 2px 3px #4c19202b,0 5px 10px -2px #4c19204d;
+}
+.topbar .mast-actions a.header-support:is(:hover,:focus-visible){background:#60152a}
