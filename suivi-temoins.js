@@ -12,15 +12,29 @@ function add(parent,tag,value,cls){
  if(cls)el.className=cls
  parent.append(el);return el
 }
+function examples(){
+ const body={temoin_est_contact:'oui',consentement_contact:'oui',prenom_contact:'Sarah',nom_contact:'Exemple',pays_contact:'France',residence_contact:'Paris',email_contact:'sarah@example.org',age_contact:'86',telephone_contact:'01 99 00 00 00',pays_exil:'Maroc',langues:'Français, arabe',informations:'Souhaite raconter son départ de Casablanca.'}
+ const sarah={...body}
+ for(const key of ['nom','prenom','email','telephone','pays','age'])sarah[key+'_temoin']=body[key+'_contact']
+ sarah.residence_actuelle=body.residence_contact
+ const david={...body,temoin_est_contact:'non',nom_temoin:'Exemple',prenom_temoin:'David',telephone_temoin:'01 99 00 00 01',email_temoin:'david@example.org',age_temoin:'90',pays_temoin:'Israël',residence_actuelle:'Haïfa',pays_exil:'Irak',langues:'Hébreu, arabe',informations:'Proposition transmise par sa fille.'}
+ return [
+  {example:true,data:david,status:states[0],notes:'',next:''},
+  {example:true,data:sarah,status:states[1],notes:'Disponible le matin',next:'Prévoir un entretien'}
+ ]
+}
+let samples=local?[]:examples()
 function draw(){
  const body=$('tbody'),term=clean($('#search').value.trim()),filter=$('#filter').value
  body.replaceChildren()
- for(const row of rows){
+ let shown=0
+ for(const row of [...rows,...samples]){
   const d=row.data
   if(filter&&row.status!==filter)continue
   if(!clean([...Object.values(d),row.notes,row.next,row.status].join(' ')).includes(term))continue
-  const tr=add(body,'tr'),td=add(tr,'td',date(row.date))
-  if(!row.forwarded)add(td,'small','Envoi Formspree à vérifier')
+  if(!row.example)shown++
+  const tr=add(body,'tr'),td=add(tr,'td',row.example?'Exemple':date(row.date))
+  if(!row.example&&!row.forwarded)add(td,'small','Envoi Formspree à vérifier')
   const person=add(tr,'td')
   add(person,'button',d.prenom_temoin+' '+d.nom_temoin,'link').onclick=()=>openRow(row)
   add(person,'small',d.age_temoin+' ans · '+d.residence_actuelle)
@@ -29,8 +43,8 @@ function draw(){
   for(const key of ['notes','next'])add(tr,'td',row[key]||'—')
  }
  const n=body.children.length
- $('#count').textContent=n+' sur '+rows.length+' fiche'+(rows.length===1?'':'s')
- if(!n)add(add(body,'tr'),'td',rows.length?'Aucun résultat pour cette recherche.':'Aucune proposition reçue.').colSpan=6
+ $('#count').textContent=shown+' sur '+rows.length+' fiche'+(rows.length===1?'':'s')+(n>shown?' · '+(n-shown)+' exemple'+(n-shown>1?'s':''):'')
+ if(!n)add(add(body,'tr'),'td',rows.length||samples.length?'Aucun résultat pour cette recherche.':'Aucune proposition reçue.').colSpan=6
 }
 function openRow(row){
  current=row
@@ -49,13 +63,13 @@ function openRow(row){
   group(key==='contact'?'Personne à contacter':d.temoin_est_contact==='oui'?'Témoin et contact':'Témoin',{
    Nom:d['nom_'+key],Prénom:d['prenom_'+key],Âge:d['age_'+key],Pays:d['pays_'+key],Résidence:key==='temoin'?d.residence_actuelle:d.residence_contact,Téléphone:d['telephone_'+key],'E-mail':d['email_'+key]})
  }
- group('Proposition',{'Reçue le':date(row.date),'Pays d’origine ou d’exil':d.pays_exil,Langues:d.langues,'Accord de contact':d.consentement_contact,'Informations complémentaires':d.informations,'Dernière modification':row.updated?date(row.updated):''})
+ group('Proposition',{'Reçue le':row.example?'Exemple fictif':date(row.date),'Pays d’origine ou d’exil':d.pays_exil,Langues:d.langues,'Accord de contact':d.consentement_contact,'Informations complémentaires':d.informations,'Dernière modification':row.updated?date(row.updated):''})
  for(const k of ['notes','next','status'])$('#'+k).value=row[k]
- $('#warning').textContent=''
+ $('#warning').textContent=row.example?'Exemple fictif. Les modifications restent visibles jusqu’au rechargement de la page ou à la déconnexion.':''
  dialog.showModal();dialog.scrollTop=0
 }
 function exit(){
- rows=[];current=null;dialog.close()
+ samples=local?[]:examples();rows=[];current=null;dialog.close()
  for(const key of ['#details','tbody','#feedback','#count'])$(key).replaceChildren()
  $('dialog form').reset();$('#search').value='';$('#filter').value=''
  $('main').hidden=$('#logout').hidden=true
@@ -93,7 +107,13 @@ $('dialog form').onsubmit=async e=>{
  const button=$('dialog .primary')
  button.disabled=true
  try{
-  const r=await post('witnesses',{id:current.id,rev:current.rev,status:$('#status').value,notes:$('#notes').value,next:$('#next').value})
+  const fields={status:$('#status').value,notes:$('#notes').value,next:$('#next').value}
+  if(current.example){
+   Object.assign(current,fields);dialog.close();draw()
+   $('#feedback').textContent='Exemple modifié temporairement.'
+   return
+  }
+  const r=await post('witnesses',{id:current.id,rev:current.rev,...fields})
   if(r.status===401)return exit()
   if(r.status===409){$('#warning').textContent='Fiche modifiée ailleurs. Copiez vos notes, fermez et actualisez avant de réessayer.';return}
   if(!r.ok)throw Error()
