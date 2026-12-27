@@ -2,8 +2,8 @@ const {offer,restore,available,dailyLimit,monthlyLimit}=require('../lib/restorat
 const {randomUUID}=require('node:crypto')
 const limits=new Map()
 async function notifyModerator(folder,country,countryName,review){
- const {RESEND_API_KEY,MIZRAHIM_NOTIFY_TO,MIZRAHIM_NOTIFY_FROM}=process.env
- if(!RESEND_API_KEY||!MIZRAHIM_NOTIFY_TO||!MIZRAHIM_NOTIFY_FROM){
+ const {RESEND_API_KEY,MIZRAHIM_NOTIFY_FROM}=process.env
+ if(!RESEND_API_KEY||!MIZRAHIM_NOTIFY_FROM){
   console.warn('Notification photo non configurée')
   return
  }
@@ -12,7 +12,7 @@ async function notifyModerator(folder,country,countryName,review){
   const response=await fetch('https://api.resend.com/emails',{
    method:'POST',signal:AbortSignal.timeout(6000),
    headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'photo-'+folder.split('/')[1]},
-   body:JSON.stringify({from:MIZRAHIM_NOTIFY_FROM,to:[MIZRAHIM_NOTIFY_TO],
+   body:JSON.stringify({from:MIZRAHIM_NOTIFY_FROM,to:['contact@mizrahim.org'],
     subject:'MIZRAHIM — Nouvelle photo à valider · '+place,
     text:review?'Une photo vient d’être déposée ('+place+').\n\nOuvrir la fiche de validation sur ton téléphone ou ton ordinateur :\nhttps://www.mizrahim.org/validation.html#'+review:'Une photo vient d’être déposée dans Dropbox ('+place+').\n\nSur ton Mac, ouvre le module de validation après synchronisation de Dropbox.\nhttp://127.0.0.1:8758/\n\nLe serveur local doit être actif.'})
   })
