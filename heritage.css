@@ -305,3 +305,15 @@ body,button,input,textarea,select,option{font-family:var(--serif)}
  .topbar .nav .brand{width:min(78vw,350px)}
  .mast-actions{top:126px;gap:clamp(22px,calc(10vw - 9px),32px);width:min(96%,404px)}
 }
+
+:is(#projet,#auteurs) .project-support{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ margin-top:8px;min-height:44px;padding:8px 23px;box-sizing:border-box;
+ border:1px solid #8d1b36;border-radius:24px;background:#fffaf0;color:#8d1b36;
+ box-shadow:0 2px 3px #4c19202b,0 5px 10px -2px #4c19204d;
+ font:bold 16px/1.2 Georgia,serif;text-decoration:none;
+}
+:is(#projet,#auteurs) .project-support:is(:hover,:focus-visible){background:#8d1b36;color:#fffaf0}
+:is(#projet,#auteurs) .project-support:focus-visible{outline:2px solid #8d1b36;outline-offset:3px}
+
+#soutien-auteurs{text-align:center;margin-top:28px;scroll-margin-top:40vh}
