@@ -1,7 +1,32 @@
 const {randomUUID,randomInt,randomBytes,timingSafeEqual}=require('node:crypto')
 const {valid,mac,hash,json,change,read,write,published}=require('../lib/moderation')
-const cookie='__Host-mizrahim'
-const cookieValue=(token,seconds)=>cookie+'='+token+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age='+seconds
+const photoCookie='__Host-mizrahim'
+const witnessCookie='__Host-mizrahim-witness'
+const witnessAuth='witness-auth-cb9d19eeb0c50c80b719f0fc5a3c25e5'
+const derive=require('node:util').promisify(require('node:crypto').scrypt)
+async function witnessLogin(req,res){
+ const now=Date.now(),password=req.body?.password
+ if(typeof password!=='string'||!password||password.length>256)return res.status(400).end()
+ const client=hash(req.headers['x-real-ip']||req.socket?.remoteAddress||'unknown')
+ const allowed=await change(witnessAuth,a=>{
+  a.tries=(a.tries||[]).filter(t=>t.time>now-600000)
+  if(a.tries.length>=50||a.tries.filter(t=>t.client===client).length>=6)return false
+  a.tries.push({client,time:now})
+  return true
+ })
+ if(!allowed)return res.status(429).end()
+ const digest=await derive(password.normalize('NFC'),'cb9d19eeb0c50c80b719f0fc5a3c25e5',32,{N:131072,maxmem:256<<20})
+ if(!timingSafeEqual(digest,Buffer.from('f823c97636b7133887bceb8f4bf5b76d173f8ede7c25f3dd0c47479d076c2c39','hex')))return res.status(401).end()
+ const token=randomBytes(32).toString('hex')
+ await change(witnessAuth,a=>{
+  a.tries=(a.tries||[]).filter(t=>t.client!==client)
+  a.sessions=(a.sessions||[]).filter(s=>s.until>now).slice(-49)
+  a.sessions.push({key:hash(token),until:now+28800000})
+ })
+ res.setHeader('Set-Cookie',cookieValue(token,28800,witnessCookie))
+ return res.status(204).end()
+}
+const cookieValue=(token,seconds,cookie=photoCookie)=>cookie+'='+token+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age='+seconds
 const equal=(a,b)=>typeof a==='string'&&typeof b==='string'&&Buffer.byteLength(a)===Buffer.byteLength(b)&&timingSafeEqual(Buffer.from(a),Buffer.from(b))
 async function login(op,b,res){
  const to=process.env.MIZRAHIM_NOTIFY_TO,now=Date.now()
@@ -71,16 +96,20 @@ module.exports=async(req,res)=>{
  try{
   if(!post&&op==='gallery')return res.status(200).json(published((await json('index')).value))
   if(post&&['request','login'].includes(op))return await login(op,b,res)
+  if(post&&op==='witness-login')return await witnessLogin(req,res)
   if(op!=='public'){
+   const witness=op==='witnesses'||op==='witness-logout'
+   const cookie=witness?witnessCookie:photoCookie,store=witness?witnessAuth:'auth'
    const token=(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(cookie+'='))?.slice(cookie.length+1)
    if(!valid(token))return fail(401)
-   const k=hash(token),a=(await json('auth')).value
+   const k=hash(token),a=(await json(store)).value
    if(!a.sessions?.some(s=>s.key===k&&s.until>Date.now()))return fail(401)
-   if(post&&op==='logout'){
-    await change('auth',a=>{a.sessions=a.sessions.filter(s=>s.key!==k)})
-    res.setHeader('Set-Cookie',cookieValue('',0));return fail(204)
+   if(post&&(op==='logout'||op==='witness-logout')){
+    await change(store,a=>{a.sessions=a.sessions.filter(s=>s.key!==k)})
+    res.setHeader('Set-Cookie',cookieValue('',0,cookie));return fail(204)
    }
    if(op==='witnesses')return await require('../lib/witnesses').admin(req,res)
+   if(witness)return fail(405)
    if(post&&op==='decision')return await decide(b,res)
    if(!post&&op==='list')return res.status(200).json(Object.values((await json('index')).value).sort((a,b)=>b.date.localeCompare(a.date)))
   }

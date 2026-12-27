@@ -54,7 +54,27 @@ function openRow(row){
  $('#warning').textContent=''
  dialog.showModal();dialog.scrollTop=0
 }
-function exit(){rows=[];$('main').replaceChildren();location.replace('/validation.html?suivi=temoins')}
+function exit(){
+ rows=[];current=null;dialog.close()
+ for(const key of ['#details','tbody','#feedback','#count'])$(key).replaceChildren()
+ $('dialog form').reset();$('#search').value='';$('#filter').value=''
+ $('main').hidden=$('#logout').hidden=true
+ $('#access').hidden=false;$('#password').focus()
+}
+$('#access').onsubmit=async e=>{
+ e.preventDefault()
+ const button=$('#access button'),message=$('#access [role=alert]')
+ button.disabled=true;message.textContent=''
+ try{
+  const r=await post('witness-login',{password:$('#password').value})
+  $('#password').value=''
+  if(r.status===429){message.textContent='Trop de tentatives. Réessayez dans dix minutes.';return}
+  if(r.status===401){message.textContent='Mot de passe incorrect.';return}
+  if(r.status!==204)throw Error()
+  await load()
+ }catch{message.textContent='Connexion indisponible. Réessayez.'}
+ finally{button.disabled=false}
+}
 async function load(){
  if(loading||dialog.open)return
  loading=true
@@ -63,14 +83,14 @@ async function load(){
   if(r.status===401)return exit()
   if(!r.ok)throw Error()
   const data=await r.json()
-  if(!dialog.open){rows=data;draw();$('#feedback').textContent=''}
- }catch{$('#feedback').textContent='Actualisation indisponible. Réessayez.'}
+  if(!dialog.open){$('main').hidden=$('#logout').hidden=false;$('#access').hidden=true;rows=data;draw();$('#feedback').textContent=''}
+ }catch{if($('main').hidden){exit();$('#access [role=alert]').textContent='Service indisponible. Réessayez.'};$('#feedback').textContent='Actualisation indisponible. Réessayez.'}
  finally{loading=false}
 }
 const post=(op,data)=>fetch(api+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-$('form').onsubmit=async e=>{
+$('dialog form').onsubmit=async e=>{
  e.preventDefault()
- const button=$('.primary')
+ const button=$('dialog .primary')
  button.disabled=true
  try{
   const r=await post('witnesses',{id:current.id,rev:current.rev,status:$('#status').value,notes:$('#notes').value,next:$('#next').value})
@@ -82,12 +102,12 @@ $('form').onsubmit=async e=>{
  finally{button.disabled=false}
 }
 $('#logout').onclick=async()=>{
- try{if(!(await post('logout',{})).ok)throw Error();location.replace('/validation.html')}
+ try{if(!(await post('witness-logout',{})).ok)throw Error();exit();location.reload()}
  catch{$('#feedback').textContent='Déconnexion non confirmée.'}
 }
 $('#close').onclick=()=>dialog.close()
 $('#refresh').onclick=load
 $('#search').oninput=$('#filter').onchange=draw
 window.onpageshow=e=>{if(e.persisted)location.reload()}
-setInterval(()=>{if(!document.hidden)load()},60000)
+setInterval(()=>{if(!document.hidden&&$('#access').hidden)load()},60000)
 load()
