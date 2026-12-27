@@ -218,7 +218,7 @@ async function loadAlbumSlides(update){
   })
 }
 
-// Les rives de la mémoire — lecture sur demande uniquement.
+// Les rives de la mémoire — lecture automatique selon les autorisations du navigateur.
 ;(()=>{
  const languages=document.querySelector('.navtools #langToggle')
  if(!languages)return
@@ -248,17 +248,48 @@ async function loadAlbumSlides(update){
   button.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">'+
     (failed?'<path d="M11 3h2v12h-2zm0 15h2v3h-2z"/>':playing?'<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>':'<path d="M9 5v11a4 3 0 1 0 2 2.6V9l8-2v7a4 3 0 1 0 2 2.6V2z"/>')+'</svg>'
  }
- button.onclick=async()=>{
-  if(!track.paused){track.pause();return}
+ const pref='mizrahim-music',position=pref+'-time'
+ function read(key){try{return sessionStorage.getItem(key)}catch{return null}}
+ function save(key,value){try{sessionStorage.setItem(key,String(value))}catch{}}
+ let waiting=false,attempt=0
+ function stop(){
+  attempt++
+  waiting=false
+  track.pause()
+ }
+ async function start(){
+  const id=++attempt
+  waiting=false
   if(failed)track.load()
   failed=false
-  try{await track.play()}catch(err){failed=err.name!=='AbortError'}
+  try{await track.play()}catch(err){
+   if(id!==attempt)return
+   waiting=err.name==='NotAllowedError'
+   failed=!waiting&&err.name!=='AbortError'
+  }
   render()
+ }
+ function enter(){
+  const time=Number(read(position))
+  if(time>0&&time<120)track.currentTime=time
+  if(read(pref)!=='off')start()
+ }
+ button.onclick=()=>{
+  if(!track.paused){save(pref,'off');stop()}
+  else{save(pref,'on');start()}
  }
  track.onplay=track.onpause=render
  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
  render()
- document.addEventListener('click',e=>{if(e.target.closest('#watch'))track.pause()},true)
- document.addEventListener('play',e=>{if(e.target.matches('video,audio'))track.pause()},true)
- window.addEventListener('pagehide',()=>track.pause())
+ document.addEventListener('click',e=>{
+  if(e.target.closest('#watch,video,audio'))return stop()
+  if(waiting&&!button.contains(e.target))start()
+ },true)
+ document.addEventListener('play',e=>{if(e.target.matches('video,audio'))stop()},true)
+ window.addEventListener('pagehide',()=>{
+  save(position,track.currentTime)
+  stop()
+ })
+ window.addEventListener('pageshow',e=>{if(e.persisted)enter()})
+ enter()
 })()
