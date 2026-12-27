@@ -217,3 +217,48 @@ async function loadAlbumSlides(update){
   update(extra)
   })
 }
+
+// Les rives de la mémoire — lecture sur demande uniquement.
+;(()=>{
+ const languages=document.querySelector('.navtools #langToggle')
+ if(!languages)return
+ const button=document.createElement('button')
+ button.type='button'
+ button.id='musique'
+ button.style.cssText='display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #8d1b3633;border-radius:50%;background:#fffaf0;color:#831631;cursor:pointer'
+ languages.before(button)
+ const track=new Audio()
+ track.preload='none'
+ track.loop=true
+ track.volume=.35
+ track.src='/mizrahim.mp3'
+ let failed=false
+ function render(){
+  const playing=!track.paused
+  const labels={
+   fr:['Écouter la musique','Mettre la musique en pause','Lecture impossible, réessayer'],
+   en:['Play music','Pause music','Playback failed, retry'],
+   he:['השמעת מוזיקה','השהיית מוזיקה','ההשמעה נכשלה, נסו שוב']
+  }
+  const action=(labels[document.documentElement.lang]||labels.fr)[failed?2:playing?1:0]
+  button.title=action+' — Les rives de la mémoire'
+  button.setAttribute('aria-label',button.title)
+  button.style.background=playing?'#831631':'#fffaf0'
+  button.style.color=playing?'#fffaf0':'#831631'
+  button.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">'+
+    (failed?'<path d="M11 3h2v12h-2zm0 15h2v3h-2z"/>':playing?'<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>':'<path d="M9 5v11a4 3 0 1 0 2 2.6V9l8-2v7a4 3 0 1 0 2 2.6V2z"/>')+'</svg>'
+ }
+ button.onclick=async()=>{
+  if(!track.paused){track.pause();return}
+  if(failed)track.load()
+  failed=false
+  try{await track.play()}catch(err){failed=err.name!=='AbortError'}
+  render()
+ }
+ track.onplay=track.onpause=render
+ new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+ render()
+ document.addEventListener('click',e=>{if(e.target.closest('#watch'))track.pause()},true)
+ document.addEventListener('play',e=>{if(e.target.matches('video,audio'))track.pause()},true)
+ window.addEventListener('pagehide',()=>track.pause())
+})()
