@@ -59,6 +59,15 @@
   border-radius: 6px;
   box-shadow: 0 2px 4px #481a1421, 0 10px 22px -6px #481a1447;
 }
+#auteurs #soutien-auteurs .project-support {
+  width:min(100%,360px);min-height:64px;padding:15px clamp(12px,3vw,32px);
+  gap:12px;border:1px solid #70132d;border-radius:40px;
+  background:linear-gradient(155deg,#a22446,#73132e);color:#fffaf0;
+  font-size:clamp(18px,2.2vw,23px);
+  box-shadow:inset 0 0 0 3px #ffffff18,0 4px 8px #55102726,0 12px 22px -8px #64122c73;
+}
+#soutien-auteurs svg {width:27px;height:27px;flex:none;color:#ffe1ad}
+#auteurs #soutien-auteurs .project-support:is(:hover,:focus-visible) {background:#68132b}
 </style>
 </head>
 <body>
@@ -112,7 +121,6 @@
 </article>
 </div>
 </section>
-<div id="soutien-auteurs"><a class="project-support" href="soutenir.html"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.4 12.5C-2 6.7 5.7-.7 12 6.1 18.3-.7 26 6.7 20.6 12.5Z"/></svg><span data-fr="Soutenez le projet" data-en="Support the project" data-he="תמכו במיזם">Soutenez le projet</span></a></div>
 <div class="credits"><section class="production">
 <div class="section-head"><h2 class="section-subtitle" data-en="Production" data-fr="La production" data-he="הפקה">La production</h2></div>
 <p><strong>Nat Films / Georges Benayoun</strong><br/><span data-fr="7 Yehuda Margoza, 6812603 Tel Aviv, Israël" data-en="7 Yehuda Margoza, 6812603 Tel Aviv, Israel" data-he="יהודה מרגוזה 7, תל אביב 6812603, ישראל">7 Yehuda Margoza, 6812603 Tel Aviv, Israël</span><br/><a href="mailto:contact@mizrahim.org" dir="ltr">contact@mizrahim.org</a></p>
@@ -126,7 +134,9 @@
 <div aria-label="Nos partenaires" data-fr-aria-label="Nos partenaires" data-he-aria-label="השותפים שלנו" data-en-aria-label="Our partners" class="partners-grid">
 <div class="partner-logo-card"><img alt="Logo Qui Vive" data-fr-alt="Logo Qui Vive" data-he-alt="סמל אגודת Qui Vive" data-en-alt="Qui Vive logo" loading="lazy" src="logo-qui-vive.webp"/><span data-en="Association Qui Vive, France" data-fr="Association Qui Vive, France" data-he="אגודת Qui Vive, צרפת">Association Qui Vive, France</span></div>
 <div class="partner-logo-card"><img alt="Logo The Last Ones" loading="lazy" src="logo-the-last-ones.jpeg"/><span data-en="The Last Ones Foundation, United States" data-fr="The Last Ones Foundation, États-Unis" data-he="קרן The Last Ones, ארצות הברית">The Last Ones Foundation, États-Unis</span></div>
-</div></section></div>
+</div>
+<div id="soutien-auteurs"><a class="project-support" href="soutenir.html"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.4 12.5C-2 6.7 5.7-.7 12 6.1 18.3-.7 26 6.7 20.6 12.5Z"/></svg><span data-fr="Soutenez le projet" data-en="Support the project" data-he="תמכו במיזם">Soutenez le projet</span></a></div>
+</section></div>
 </div>
 </section>
 
