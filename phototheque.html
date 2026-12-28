@@ -6,6 +6,18 @@
 <link rel="stylesheet" href="heritage.css?v=albumHeader1"><link rel="stylesheet" href="langues.css?v=soutien-header">
 <link rel="stylesheet" href="phototheque.css?v=12"><link rel="stylesheet" href="photos.css?v=demoColor1">
 <style>
+#familles header .album-note{
+  margin:22px auto 26px;padding:clamp(22px,4vw,36px) clamp(20px,4vw,42px);
+  background:linear-gradient(135deg,#fffdf7,#faf0e1);
+  border:1px solid #c9a477;border-radius:12px;
+  outline:1px solid #c9a47766;outline-offset:-7px;
+  box-shadow:0 9px 24px -12px #54231c55;
+}
+#familles .album-note p{margin:0;color:#422e28;font:normal clamp(17px,1.5vw,19px)/1.55 Georgia,serif;text-wrap:pretty}
+#familles .album-note h2{color:#801733;font:700 clamp(20px,2vw,24px)/1.2 Georgia,serif;margin:0 0 10px}
+.album-note .ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto;color:#ae7840;font:13px/1 Georgia}
+.album-note .ornament::before,.album-note .ornament::after{content:"";height:1px;width:22%;background:linear-gradient(to right,transparent,#bc905b)}
+.album-note .ornament::after{transform:rotate(180deg)}
 #familles #exemple-ia{max-width:320px;margin:18px auto 12px}
 #exemple-ia .duo{border-radius:10px;margin-bottom:8px}
 #exemple-ia .duo span{font-size:11px;padding:4px 7px}
@@ -38,8 +50,12 @@
 
 <main class="wrap" id="familles">
 <header><h1 data-fr="L’Exil en image" data-en="Exile in pictures" data-he="העקירה בתמונות">L’Exil en image</h1>
-<p data-fr="Ces photos racontent la vie des familles dans leur pays d’origine, les fêtes et les moments du quotidien, puis le départ, le voyage et les premiers jours dans le pays d’accueil. Vous aussi, vous pouvez envoyer vos photos de famille pour enrichir cette photothèque participative." data-en="These photographs tell the story of family life at home, from celebrations to everyday moments, then departure, the journey and the first days in a new country. You too can share your family photos to help build this community photo archive." data-he="התמונות מספרות על חיי המשפחות בארץ מוצאן, על החגים ועל רגעי היומיום, ובהמשך על העזיבה, המסע והימים הראשונים בארץ החדשה. גם אתם מוזמנים לשלוח תמונות משפחתיות ולהעשיר את מאגר התמונות השיתופי.">Ces photos racontent la vie des familles dans leur pays d’origine, les fêtes et les moments du quotidien, puis le départ, le voyage et les premiers jours dans le pays d’accueil. Vous aussi, vous pouvez envoyer vos photos de famille pour enrichir cette photothèque participative.</p>
+<div class="album-note">
+<p data-fr="MIZRAHIM a créé cette photothèque participative pour donner un visage à l’exil. À travers vos photos de famille, on découvre les lieux que vous avez quittés, les visages de vos proches et les premiers jours d’une vie nouvelle. En partageant vos clichés, vous faites entrer votre histoire dans notre mémoire collective." data-en="MIZRAHIM created this community photo archive to give exile a human face. Your family photos let us see the places you left behind, the faces of your loved ones and the first days of a new life. By sharing your photographs, you make your story part of our collective memory." data-he="מיזם מזרחים הקים את מאגר התמונות השיתופי הזה כדי לתת פנים לחוויית העקירה. בתמונות המשפחתיות שלכם אפשר לראות את המקומות שעזבתם, את פניהם של יקיריכם ואת הימים הראשונים של חיים חדשים. כשאתם משתפים את התמונות שלכם, הסיפור שלכם הופך לחלק מהזיכרון המשותף שלנו.">MIZRAHIM a créé cette photothèque participative pour donner un visage à l’exil. À travers vos photos de famille, on découvre les lieux que vous avez quittés, les visages de vos proches et les premiers jours d’une vie nouvelle. En partageant vos clichés, vous faites entrer votre histoire dans notre mémoire collective.</p>
+<div class="ornament" aria-hidden="true">◆</div>
+<h2 data-fr="Redonner vie à vos photos" data-en="Bring your photos back to life" data-he="להפיח חיים בתמונות שלכם">Redonner vie à vos photos</h2>
 <p data-fr="Une photo de famille a pâli avec le temps ? En la déposant ici, vous pouvez la faire restaurer gratuitement par intelligence artificielle et, si vous le souhaitez, la coloriser. Vous pourrez ensuite télécharger une copie en haute résolution." data-en="Has a family photo faded over time? When you upload it here, you can have it restored for free using AI and choose to add color. You can then download a high-resolution copy." data-he="תמונה משפחתית דהתה עם השנים? כשתעלו אותה לכאן, תוכלו לשחזר אותה ללא תשלום בעזרת בינה מלאכותית, ואם תרצו, גם להוסיף לה צבע. לאחר מכן תוכלו להוריד עותק ברזולוציה גבוהה.">Une photo de famille a pâli avec le temps ? En la déposant ici, vous pouvez la faire restaurer gratuitement par intelligence artificielle et, si vous le souhaitez, la coloriser. Vous pourrez ensuite télécharger une copie en haute résolution.</p>
+</div>
 <div id="exemple-ia">
 <div class="demo-modes">
 <button type="button" aria-pressed="true" data-fr="Noir et blanc" data-en="Black and white" data-he="שחור לבן">Noir et blanc</button>
