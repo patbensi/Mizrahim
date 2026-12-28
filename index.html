@@ -71,6 +71,21 @@
 }
 .cover .story .story-subtitle:lang(fr){white-space:nowrap;font-size:min(1.88vw,2.1rem)}
 @media(max-width:720px){.cover .story .story-subtitle:lang(fr){font-size:min(4vw,1.6rem)}}
+
+.qualita-news{background:linear-gradient(110deg,#f2e3d2,#fff9ef);border-block:1px solid #cda887;color:#701630;padding:24px 6vw}
+.qualita-inner{max-width:1120px;margin:auto;display:flex;align-items:center;gap:20px}
+.qualita-inner h2{font:700 clamp(1.32rem,2.4vw,2rem)/1.17 Georgia,serif;color:inherit;margin:0}
+.qualita-inner small{display:block;font:700 .72rem/1.5 system-ui;letter-spacing:.16em;text-transform:uppercase;margin-bottom:5px}
+.qualita-inner>svg{width:46px;flex:none}
+.qualita-link{margin-inline-start:auto;display:inline-flex;gap:10px;align-items:center;background:#791632;color:#fff9ef;border:0;border-radius:30px;padding:14px 22px;font:700 1rem Georgia,serif;white-space:nowrap;text-decoration:none}
+.qualita-link{cursor:pointer}
+#qualita-player{width:min(94vw,1100px);padding:0;border:0;border-radius:12px;background:#171112;color:white;max-height:95dvh}
+#qualita-player::backdrop{background:#170b10db}
+#qualita-player header{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;gap:12px}
+#qualita-player button{background:none;color:white;border:0;font-size:28px;cursor:pointer}
+#qualita-player video{display:block;width:100%;aspect-ratio:16/9;max-height:72dvh;background:black}
+#qualita-player a{display:inline-block;color:white;padding:12px 16px;text-decoration:underline}
+@media(max-width:700px){.qualita-inner{flex-direction:column;text-align:center;gap:13px}.qualita-link{margin:0}.qualita-inner>svg{width:32px}}
 </style></head>
 <body>
 <header class="topbar">
@@ -108,8 +123,33 @@
 <span data-fr="Nous les filmons." data-he="אנחנו מצלמים אותם." data-en="We film them.">Nous les filmons.</span>
 </p>
 </div>
-<div class="strip"><div class="cover-actions"><button id="watch"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M4 2L16 9 4 16Z"/></svg><span data-fr="Voir les premières images" data-he="לצפייה בקטעים הראשונים" data-en="Watch the first footage">Voir les premières images</span></button><a href="photos.html" class="cover-upload"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="23" height="21" rx="3"/><circle cx="9" cy="12" r="2"/><path d="m3 22 6-5 4 3 6-7 5 5"/><circle cx="24" cy="23" r="8" fill="#f3d9b6" stroke="none"/><path d="M24 27v-8m-3.5 3.5L24 19l3.5 3.5" stroke="#74162d"/></svg><span data-fr="Envoyez et restaurez vos photos dans la photothèque" data-en="Upload and restore your photos in the photo library" data-he="שלחו ושחזרו את התמונות שלכם בגלריה">Envoyez et restaurez vos photos dans la photothèque</span></a></div><span id="legend" aria-live="polite"></span></div>
+<div class="strip"><div class="cover-actions"><button id="watch"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M4 2L16 9 4 16Z"/></svg><span data-fr="La bande annonce du projet" data-he="לצפייה בקטעים הראשונים" data-en="Watch the first footage">La bande annonce du projet</span></button><a href="photos.html" class="cover-upload"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="23" height="21" rx="3"/><circle cx="9" cy="12" r="2"/><path d="m3 22 6-5 4 3 6-7 5 5"/><circle cx="24" cy="23" r="8" fill="#f3d9b6" stroke="none"/><path d="M24 27v-8m-3.5 3.5L24 19l3.5 3.5" stroke="#74162d"/></svg><span data-fr="Envoyez et restaurez vos photos dans la photothèque" data-en="Upload and restore your photos in the photo library" data-he="שלחו ושחזרו את התמונות שלכם בגלריה">Envoyez et restaurez vos photos dans la photothèque</span></a></div><span id="legend" aria-live="polite"></span></div>
 </section>
+<aside class="qualita-news">
+<div class="qualita-inner">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="17" y="4" width="14" height="26" rx="7"/><path d="M11 21a13 13 0 0 0 26 0M24 34v9m-8 0h16M3 18v6m42-6v6M7 15v12m34-12v12"/></svg>
+<div><small data-fr="Entretien" data-en="Interview" data-he="ריאיון">Entretien</small>
+<h2 data-fr="MIZRAHIM sur Studio Qualita" data-en="MIZRAHIM on Studio Qualita" data-he="מזרחים בסטודיו קעליטה">MIZRAHIM sur Studio Qualita</h2></div>
+<button type="button" class="qualita-link" aria-haspopup="dialog" aria-controls="qualita-player"><span aria-hidden="true">▶</span><span data-fr="Voir l’interview" data-en="Watch the interview" data-he="לצפייה בריאיון">Voir l’interview</span></button>
+</div>
+</aside>
+<dialog id="qualita-player" aria-labelledby="qualita-title">
+<header><strong id="qualita-title">MIZRAHIM · Studio Qualita</strong><button type="button" aria-label="Fermer / Close / סגירה">×</button></header>
+<video controls playsinline preload="none" src="qualita-524-web.mp4" aria-labelledby="qualita-title"></video>
+<a href="https://www.youtube.com/watch?v=L3ZHj77SinQ" target="_blank" rel="noopener noreferrer" data-fr="Voir sur YouTube ↗" data-en="Watch on YouTube ↗" data-he="צפייה ביוטיוב ↗">Voir sur YouTube ↗</a>
+</dialog>
+<script>
+{
+ const panel=document.querySelector('#qualita-player')
+ const interview=panel.querySelector('video')
+ document.querySelector('.qualita-link').onclick=()=>{
+   panel.showModal()
+   interview.play().catch(()=>{})
+ }
+ panel.querySelector('button').onclick=()=>panel.close()
+ panel.addEventListener('close',()=>interview.pause())
+}
+</script>
 <dialog id="film"><button aria-label="Fermer / Close">×</button></dialog>
 <section class="section alt" id="projet">
 <div class="wrap project-copy">
