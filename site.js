@@ -58,8 +58,13 @@ function toggleCountry(button,id){const panel=document.getElementById(id);const 
   const samePerson = document.getElementById("samePerson");
   if (samePerson) {
     const identityFields = document.getElementById("witnessIdentityFields");
-    const links = [["nom_contact", "nom_temoin"], ["prenom_contact", "prenom_temoin"], ["age_contact", "age_temoin"], ["residence_contact", "residence_actuelle"], ["email_contact", "email_temoin"], ["telephone_contact", "telephone_temoin"], ["pays_contact", "pays_temoin"]];
+    const links = [["nom_contact", "nom_temoin"], ["prenom_contact", "prenom_temoin"], ["annee_naissance_contact", "annee_naissance_temoin"], ["residence_contact", "residence_actuelle"], ["email_contact", "email_temoin"], ["telephone_contact", "telephone_temoin"], ["pays_contact", "pays_temoin"]];
     const form = samePerson.form;
+    const year = new Date().getFullYear();
+    for (const input of form.querySelectorAll('input[name^="annee_naissance_"]')) {
+      input.min = year - 120;
+      input.max = year;
+    }
     const syncIdentity = () => {
       identityFields.hidden = samePerson.checked;
       identityFields.querySelectorAll("input").forEach(field => field.disabled = samePerson.checked);

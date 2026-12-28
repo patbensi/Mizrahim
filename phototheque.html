@@ -4,16 +4,24 @@
 <title data-fr="L’Exil en image · MIZRAHIM" data-en="Exile in pictures · MIZRAHIM" data-he="העקירה בתמונות · מזרחים">L’Exil en image · MIZRAHIM</title>
 <link rel="stylesheet" href="styles.css?v=georgia"><link rel="stylesheet" href="edition.css?v=georgia">
 <link rel="stylesheet" href="heritage.css?v=albumHeader1"><link rel="stylesheet" href="langues.css?v=soutien-header">
-<link rel="stylesheet" href="phototheque.css?v=12"></head><body>
+<link rel="stylesheet" href="phototheque.css?v=12"><link rel="stylesheet" href="photos.css?v=demoColor1">
+<style>
+#familles #exemple-ia{max-width:320px;margin:18px auto 12px}
+#exemple-ia .duo{border-radius:10px;margin-bottom:8px}
+#exemple-ia .duo span{font-size:11px;padding:4px 7px}
+#exemple-ia .demo-modes{margin-bottom:10px}
+#exemple-ia .demo-modes button{font-size:13px;padding:8px 12px}
+#exemple-ia a{font:15px Georgia,serif;color:#8d1b36}
+</style></head><body>
 <header class="topbar">
 <div class="wrap nav">
 <a aria-label="MIZRAHIM, accueil" data-fr-aria-label="MIZRAHIM, accueil" data-he-aria-label="מזרחים, דף הבית" data-en-aria-label="MIZRAHIM, home" class="brand" href="index.html"><img src="mizrahim-bordeaux.png" width="5856" height="864" alt="MIZRAHIM"><small data-en="MEMORY · TRANSMISSION" data-fr="MÉMOIRE · TRANSMISSION" data-he="זיכרון · הנחלה לדורות">MÉMOIRE · TRANSMISSION</small></a>
 <nav class="tabs" aria-label="Plan du site" data-fr-aria-label="Plan du site" data-he-aria-label="מפת האתר" data-en-aria-label="Site map">
 <a data-en="The project" data-fr="Le projet" data-he="המיזם" href="index.html#projet">Le projet</a>
 <a data-en="News" data-fr="Actualités" data-he="חדשות" href="actualites.html">Actualités</a>
-<a data-en="Call for witnesses" data-fr="Appel à témoins" data-he="קול קורא לעדים" href="temoins.html">Appel à témoins</a>
+<a data-en="Call for witnesses" data-fr="Témoigner" data-he="קול קורא לעדים" href="temoins.html">Témoigner</a>
 <a aria-current="page" href="phototheque.html" data-fr="Photothèque" data-en="Photo library" data-he="גלריית תמונות">Photothèque</a>
-<a data-en="Media library" data-fr="Médiathèque" data-he="ספריית מדיה" href="mediatheque.html">Médiathèque</a>
+<a data-en="Media library" data-fr="Un peu d'Histoire" data-he="ספריית מדיה" href="mediatheque.html">Un peu d'Histoire</a>
 <a data-en="About us" data-fr="Qui sommes-nous" data-he="מי אנחנו" href="auteurs.html">Qui sommes-nous</a>
 </nav>
 <div class="mast-actions"><a class="header-support" href="soutenir.html"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.4 12.5C-2 6.7 5.7-.7 12 6.1 18.3-.7 26 6.7 20.6 12.5Z"/></svg><span data-fr="Soutenez le projet" data-en="Support the project" data-he="תמכו במיזם">Soutenez le projet</span></a>
@@ -31,6 +39,20 @@
 <main class="wrap" id="familles">
 <header><h1 data-fr="L’Exil en image" data-en="Exile in pictures" data-he="העקירה בתמונות">L’Exil en image</h1>
 <p data-fr="Ces photos racontent la vie des familles dans leur pays d’origine, les fêtes et les moments du quotidien, puis le départ, le voyage et les premiers jours dans le pays d’accueil." data-en="These photographs tell the story of family life at home, from celebrations to everyday moments, then departure, the journey and the first days in a new country." data-he="התמונות מספרות על חיי המשפחות בארץ מוצאן, על החגים ועל רגעי היומיום, ובהמשך על העזיבה, המסע והימים הראשונים בארץ החדשה.">Ces photos racontent la vie des familles dans leur pays d’origine, les fêtes et les moments du quotidien, puis le départ, le voyage et les premiers jours dans le pays d’accueil.</p>
+<p data-fr="Une photo de famille a pâli avec le temps ? En la déposant ici, vous pouvez la faire restaurer gratuitement par intelligence artificielle et, si vous le souhaitez, la coloriser. Vous pourrez ensuite télécharger une copie en haute résolution." data-en="Has a family photo faded over time? When you upload it here, you can have it restored for free using AI and choose to add color. You can then download a high-resolution copy." data-he="תמונה משפחתית דהתה עם השנים? כשתעלו אותה לכאן, תוכלו לשחזר אותה ללא תשלום בעזרת בינה מלאכותית, ואם תרצו, גם להוסיף לה צבע. לאחר מכן תוכלו להוריד עותק ברזולוציה גבוהה.">Une photo de famille a pâli avec le temps ? En la déposant ici, vous pouvez la faire restaurer gratuitement par intelligence artificielle et, si vous le souhaitez, la coloriser. Vous pourrez ensuite télécharger une copie en haute résolution.</p>
+<div id="exemple-ia">
+<div class="demo-modes">
+<button type="button" aria-pressed="true" data-fr="Noir et blanc" data-en="Black and white" data-he="שחור לבן">Noir et blanc</button>
+<button type="button" aria-pressed="false" data-fr="En couleur" data-en="In color" data-he="בצבע">En couleur</button>
+</div>
+<div class="duo" dir="ltr">
+<img src="exemple-restaure.png" width="1516" height="1037" alt="Portrait du couple après restauration par IA" data-en-alt="Couple after AI restoration" data-he-alt="בני הזוג לאחר שחזור בבינה מלאכותית" data-fr-alt="Portrait du couple après restauration par IA">
+<img src="exemple-original.jpg" width="1844" height="1262" alt="Portrait original du couple avec plis et taches" data-en-alt="Original portrait with creases and stains" data-he-alt="התמונה המקורית עם קמטים וכתמים" data-fr-alt="Portrait original du couple avec plis et taches">
+<span data-fr="Original" data-en="Original" data-he="מקור">Original</span><span data-fr="Restaurée par IA" data-en="AI restored" data-he="שחזור בבינה מלאכותית">Restaurée par IA</span>
+<i aria-hidden="true"></i>
+<input type="range" min="0" max="100" value="50" aria-label="Comparer les deux versions" data-fr-aria-label="Comparer les deux versions" data-en-aria-label="Compare both versions" data-he-aria-label="השוואה בין הגרסאות">
+</div>
+<a href="demo-restauration.html" data-fr="Agrandir le comparateur" data-en="Enlarge comparison" data-he="הגדלת ההשוואה">Agrandir le comparateur</a></div>
 <a href="photos.html" class="photo-send"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="23" height="21" rx="3"/><circle cx="9" cy="12" r="2"/><path d="m3 22 6-5 4 3 6-7 5 5"/><circle cx="24" cy="23" r="8" fill="#f3d9b6" stroke="none"/><path d="M24 27v-8m-3.5 3.5L24 19l3.5 3.5" stroke="#74162d"/></svg><span data-fr="Ajoutez et restaurez vos photos dans la photothèque" data-en="Add and restore your photos in the photo library" data-he="הוסיפו ושחזרו את התמונות שלכם בגלריה">Ajoutez et restaurez vos photos dans la photothèque</span></a></header>
 
 <aside class="country-picker"><label for="countryFilter" data-fr="Filtrer par pays" data-en="Filter by country" data-he="סינון לפי מדינה">Filtrer par pays</label><select id="countryFilter" aria-controls="routes"><option value="" data-fr="Tous les pays" data-en="All countries" data-he="כל המדינות">Tous les pays</option><option value="DZ" data-fr="Algérie" data-en="Algeria" data-he="אלג׳יריה">Algérie</option><option value="EG" data-fr="Égypte" data-en="Egypt" data-he="מצרים">Égypte</option><option value="IQ" data-fr="Irak" data-en="Iraq" data-he="עיראק">Irak</option><option value="IL" data-fr="Israël" data-en="Israel" data-he="ישראל">Israël</option><option value="LB" data-fr="Liban" data-en="Lebanon" data-he="לבנון">Liban</option><option value="LY" data-fr="Libye" data-en="Libya" data-he="לוב">Libye</option><option value="MA" data-fr="Maroc" data-en="Morocco" data-he="מרוקו">Maroc</option><option value="SY" data-fr="Syrie" data-en="Syria" data-he="סוריה">Syrie</option><option value="TN" data-fr="Tunisie" data-en="Tunisia" data-he="תוניסיה">Tunisie</option><option value="YE" data-fr="Yémen et Aden" data-en="Yemen and Aden" data-he="תימן ועדן">Yémen et Aden</option></select><output id="photoCount" for="countryFilter" aria-live="polite"></output></aside>
@@ -53,7 +75,7 @@
 <a data-en="Call for witnesses" data-fr="Appel à témoins" data-he="קול קורא לעדים" href="temoins.html">Appel à témoins</a>
 <a href="photos.html" data-fr="Envoyez-nous vos photos" data-en="Send us your photos" data-he="שלחו לנו את התמונות שלכם">Envoyez-nous vos photos</a>
 <a href="phototheque.html" data-fr="Photothèque" data-en="Photo library" data-he="גלריית תמונות">Photothèque</a>
-<a data-en="Media library" data-fr="Médiathèque" data-he="ספריית מדיה" href="mediatheque.html">Médiathèque</a>
+<a data-en="Media library" data-fr="Un peu d'Histoire" data-he="ספריית מדיה" href="mediatheque.html">Un peu d'Histoire</a>
 <a data-en="About us" data-fr="Qui sommes-nous" data-he="מי אנחנו" href="auteurs.html">Qui sommes-nous</a>
 <a data-fr="Nous soutenir" data-en="Support us" data-he="תמיכה במיזם" href="soutenir.html">Nous soutenir</a>
 </div>
@@ -68,9 +90,6 @@
 <a aria-label="MIZRAHIM sur Facebook" data-fr-aria-label="MIZRAHIM sur Facebook" data-he-aria-label="מזרחים בפייסבוק" data-en-aria-label="MIZRAHIM on Facebook" href="https://www.facebook.com/share/1JnDbbfySm/?mibextid=wwXIfr" rel="noopener noreferrer" target="_blank">
 <svg aria-hidden="true" viewbox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.3H7.7V13h2.7v8h3.1Z"/></svg><span>Facebook</span>
         </a>
-<a href="https://chat.whatsapp.com/EtIGLvZjme2BwTqyhElXxY?s=cl&amp;p=i&amp;iam=2" rel="noopener noreferrer" target="_blank">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.8a8.2 8.2 0 1 1 16-3.5Z"></path><path d="M8.7 8.2c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.5-2-1.2-1.1-2-2.5-2.2-3.4-.2-.9.1-1.7.4-2.1Z"></path></svg><span>WhatsApp</span>
-        </a>
 </div>
 </div>
 <div class="footer-base">
@@ -80,4 +99,4 @@
 </div>
 </div>
 </footer>
-<script defer src="site.js?v=gallerySync1"></script><script defer src="familles.js?v=gallerySync1"></script></body></html>
+<script defer src="site.js?v=gallerySync1"></script><script defer src="familles.js?v=gallerySync1"></script><script defer src="restauration.js?v=limits10"></script></body></html>

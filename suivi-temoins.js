@@ -13,11 +13,11 @@ function add(parent,tag,value,cls){
  parent.append(el);return el
 }
 function examples(){
- const body={temoin_est_contact:'oui',consentement_contact:'oui',prenom_contact:'Sarah',nom_contact:'Exemple',pays_contact:'France',residence_contact:'Paris',email_contact:'sarah@example.org',age_contact:'86',telephone_contact:'01 99 00 00 00',pays_exil:'Maroc',langues:'Français, arabe',informations:'Souhaite raconter son départ de Casablanca.'}
+ const body={temoin_est_contact:'oui',consentement_contact:'oui',prenom_contact:'Sarah',nom_contact:'Exemple',pays_contact:'France',residence_contact:'Paris',email_contact:'sarah@example.org',annee_naissance_contact:'1940',telephone_contact:'01 99 00 00 00',pays_exil:'Maroc',langues:'Français, arabe',informations:'Souhaite raconter son départ de Casablanca.'}
  const sarah={...body}
- for(const key of ['nom','prenom','email','telephone','pays','age'])sarah[key+'_temoin']=body[key+'_contact']
+ for(const key of ['nom','prenom','email','telephone','pays','annee_naissance'])sarah[key+'_temoin']=body[key+'_contact']
  sarah.residence_actuelle=body.residence_contact
- const david={...body,temoin_est_contact:'non',nom_temoin:'Exemple',prenom_temoin:'David',telephone_temoin:'01 99 00 00 01',email_temoin:'david@example.org',age_temoin:'90',pays_temoin:'Israël',residence_actuelle:'Haïfa',pays_exil:'Irak',langues:'Hébreu, arabe',informations:'Proposition transmise par sa fille.'}
+ const david={...body,temoin_est_contact:'non',nom_temoin:'Exemple',prenom_temoin:'David',telephone_temoin:'01 99 00 00 01',email_temoin:'david@example.org',annee_naissance_temoin:'1936',pays_temoin:'Israël',residence_actuelle:'Haïfa',pays_exil:'Irak',langues:'Hébreu, arabe',informations:'Proposition transmise par sa fille.'}
  return [
   {example:true,data:david,status:states[0],notes:'',next:''},
   {example:true,data:sarah,status:states[1],notes:'Disponible le matin',next:'Prévoir un entretien'}
@@ -37,7 +37,7 @@ function draw(){
   if(!row.example&&!row.forwarded)add(td,'small','Envoi Formspree à vérifier')
   const person=add(tr,'td')
   add(person,'button',d.prenom_temoin+' '+d.nom_temoin,'link').onclick=()=>openRow(row)
-  add(person,'small',d.age_temoin+' ans · '+d.residence_actuelle)
+  add(person,'small',(d.annee_naissance_temoin?'Naissance en '+d.annee_naissance_temoin:d.age_temoin+' ans')+' · '+d.residence_actuelle)
   add(tr,'td',d.pays_exil||'—')
   add(add(tr,'td'),'span',row.status,'badge s'+states.indexOf(row.status))
   for(const key of ['notes','next'])add(tr,'td',row[key]||'—')
@@ -61,7 +61,7 @@ function openRow(row){
  for(const key of ['temoin','contact']){
   if(key==='contact'&&d.temoin_est_contact==='oui')continue
   group(key==='contact'?'Personne à contacter':d.temoin_est_contact==='oui'?'Témoin et contact':'Témoin',{
-   Nom:d['nom_'+key],Prénom:d['prenom_'+key],Âge:d['age_'+key],Pays:d['pays_'+key],Résidence:key==='temoin'?d.residence_actuelle:d.residence_contact,Téléphone:d['telephone_'+key],'E-mail':d['email_'+key]})
+   Nom:d['nom_'+key],Prénom:d['prenom_'+key],...(d['annee_naissance_'+key]?{'Année de naissance':d['annee_naissance_'+key]}:{Âge:d['age_'+key]}),Pays:d['pays_'+key],Résidence:key==='temoin'?d.residence_actuelle:d.residence_contact,Téléphone:d['telephone_'+key],'E-mail':d['email_'+key]})
  }
  group('Proposition',{'Reçue le':row.example?'Exemple fictif':date(row.date),'Pays d’origine ou d’exil':d.pays_exil,Langues:d.langues,'Accord de contact':d.consentement_contact,'Informations complémentaires':d.informations,'Dernière modification':row.updated?date(row.updated):''})
  for(const k of ['notes','next','status'])$('#'+k).value=row[k]

@@ -20,7 +20,32 @@
 <meta content="#8d1b36" name="theme-color"/>
 <title data-en="MIZRAHIM — About us" data-fr="MIZRAHIM — Qui sommes-nous" data-he="מזרחים — מי אנחנו">MIZRAHIM — Qui sommes-nous</title>
 <link rel="stylesheet" href="styles.css?v=georgia"/>
-<link rel="stylesheet" href="edition.css?v=georgia"/><link rel="stylesheet" href="heritage.css?v=albumHeader1"><link rel="stylesheet" href="auteurs.css?v=2"/><link rel="stylesheet" href="langues.css?v=soutien-header"/></head>
+<link rel="stylesheet" href="edition.css?v=georgia"/><link rel="stylesheet" href="heritage.css?v=albumHeader1"><link rel="stylesheet" href="auteurs.css?v=2"/><link rel="stylesheet" href="langues.css?v=soutien-header"/><style>
+#titre-auteurs {
+  display:flex; align-items:center; gap:clamp(12px,2vw,26px);
+  margin:0 auto 24px; width:95%;
+  font:700 clamp(1.6rem,3vw,2.2rem)/1.2 Georgia,serif;
+  color:#74162d;
+}
+#titre-auteurs::before, #titre-auteurs::after {
+  content:""; flex:1; height:7px;
+  background:radial-gradient(circle at calc(100% - 4px) center,#b98550 3px,transparent 3.5px),
+    linear-gradient(to right,#c9a47755,#b98550) left center / calc(100% - 4px) 1px no-repeat;
+}
+#titre-auteurs::after {transform:scaleX(-1)}
+#auteurs .portraits .identity {text-align:center}
+#auteurs .portraits details {width:90%;margin-inline:auto}
+#auteurs .author-photo {
+  width: 90%; display: block; margin-inline: auto;
+  box-sizing: border-box;
+  padding: clamp(5px, .75vw, 9px);
+  background: #fffaf0;
+  border: 1px solid #c9a477;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px #481a1421, 0 10px 22px -6px #481a1447;
+}
+</style>
+</head>
 <body>
 <header class="topbar">
 <div class="wrap nav">
@@ -28,9 +53,9 @@
 <nav class="tabs" aria-label="Plan du site" data-fr-aria-label="Plan du site" data-he-aria-label="מפת האתר" data-en-aria-label="Site map">
 <a data-en="The project" data-fr="Le projet" data-he="המיזם" href="index.html#projet">Le projet</a>
 <a data-en="News" data-fr="Actualités" data-he="חדשות" href="actualites.html">Actualités</a>
-<a data-en="Call for witnesses" data-fr="Appel à témoins" data-he="קול קורא לעדים" href="temoins.html">Appel à témoins</a>
+<a data-en="Call for witnesses" data-fr="Témoigner" data-he="קול קורא לעדים" href="temoins.html">Témoigner</a>
 <a href="phototheque.html" data-fr="Photothèque" data-en="Photo library" data-he="גלריית תמונות">Photothèque</a>
-<a data-en="Media library" data-fr="Médiathèque" data-he="ספריית מדיה" href="mediatheque.html">Médiathèque</a>
+<a data-en="Media library" data-fr="Un peu d'Histoire" data-he="ספריית מדיה" href="mediatheque.html">Un peu d'Histoire</a>
 <a data-en="About us" data-fr="Qui sommes-nous" data-he="מי אנחנו" href="auteurs.html">Qui sommes-nous</a>
 </nav>
 <div class="mast-actions"><a class="header-support" href="soutenir.html"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.4 12.5C-2 6.7 5.7-.7 12 6.1 18.3-.7 26 6.7 20.6 12.5Z"/></svg><span data-fr="Soutenez le projet" data-en="Support the project" data-he="תמכו במיזם">Soutenez le projet</span></a>
@@ -51,10 +76,12 @@
 <h1 class="section-title" data-en="Who we are" data-fr="Qui sommes-nous ?" data-he="מי אנחנו?">Qui sommes-nous ?</h1>
 <p class="about-lead" data-fr="Un historien et un cinéaste réunis pour recueillir et transmettre la parole des Juifs exilés des pays arabes." data-he="היסטוריון וקולנוען חברו יחד כדי לתעד את סיפוריהם של היהודים שנעקרו מארצות ערב ולהעבירם לדורות הבאים." data-en="A historian and a filmmaker working together to record and share the stories of Jews exiled from Arab countries.">Un historien et un cinéaste réunis pour recueillir et transmettre la parole des Juifs exilés des pays arabes.</p>
 </div>
+<section aria-labelledby="titre-auteurs" class="portraits">
+<h2 id="titre-auteurs" data-fr="Les Auteurs" data-en="The Authors" data-he="היוצרים">Les Auteurs</h2>
 <div class="grid-2">
 <article class="author">
 <img alt="Portrait de Georges Bensoussan" data-fr-alt="Portrait de Georges Bensoussan" data-he-alt="דיוקנו של ז׳ורז׳ בן־שושן" data-en-alt="Portrait of Georges Bensoussan" class="author-photo" decoding="async" loading="lazy" src="georges-bensoussan.jpg"/>
-<div class="identity"><h2>Georges Bensoussan</h2><div class="role" data-en="Historian · Project author" data-fr="Historien · Auteur du projet" data-he="היסטוריון · מיוזמי המיזם">Historien · Auteur du projet</div></div>
+<div class="identity"><h2>Georges Bensoussan</h2><div class="role" data-en="Historian" data-fr="Historien" data-he="היסטוריון">Historien</div></div>
 <details><summary data-fr="Biographie et ouvrages" data-he="ביוגרפיה וספרים" data-en="Biography and books">Biographie et ouvrages</summary>
 <p data-en="Born in Ahfir, Morocco, Georges Bensoussan is an agrégé in history and holds the French habilitation to supervise research (HDR, 2003). After completing his secondary and higher education in Paris (doctorate in history, Paris I, 1981), he taught at secondary schools and universities for several years. From 1993, he directed the journal of the Shoah Memorial in Paris. He was appointed editorial director of the Memorial in 2002." data-fr="Georges Bensoussan, né à Ahfir au Maroc, est agrégé d’histoire et habilité à diriger des recherches (HDR, 2003). Après des études secondaires et supérieures à Paris (doctorat d’histoire, Paris I, 1981), il enseigne plusieurs années au lycée et à l’université. À partir de 1993, il dirige la revue du Mémorial de la Shoah à Paris. Il est nommé responsable éditorial du Mémorial en 2002." data-he="ז׳ורז׳ בן־שושן נולד באחפיר שבמרוקו. הוא בעל הסמכה צרפתית להוראת היסטוריה בדרגת אגרגציה והוסמך להנחות מחקרים בשנת 2003. לאחר לימודיו התיכוניים והאקדמיים בפריז, שם קיבל דוקטורט מאוניברסיטת פריז 1 בשנת 1981, לימד כמה שנים בתיכון ובאוניברסיטה. משנת 1993 עמד בראש כתב העת של המוסד להנצחת השואה בפריז. בשנת 2002 מונה לאחראי על הפרסומים במוסד.">Georges Bensoussan, né à Ahfir au Maroc, est agrégé d’histoire et habilité à diriger des recherches (HDR, 2003). Après des études secondaires et supérieures à Paris (doctorat d’histoire, Paris I, 1981), il enseigne plusieurs années au lycée et à l’université. À partir de 1993, il dirige la revue du Mémorial de la Shoah à Paris. Il est nommé responsable éditorial du Mémorial en 2002.</p>
 <p data-fr-html="Il a notamment publié Histoire de la Shoah (PUF, 1996, 8e édition 2025), Europe, une passion génocidaire (Fayard, 2006), Un Nom impérissable. Israël, le sionisme et la destruction des Juifs d’Europe (Seuil, 2008), &lt;strong&gt;Juifs en pays arabes. Le grand déracinement, 1850–1975&lt;/strong&gt; (Tallandier, 2012), &lt;strong&gt;Les Juifs du monde arabe. La question interdite&lt;/strong&gt; (Odile Jacob, 4 janvier 2017), &lt;strong&gt;L’Alliance israélite universelle. Juifs d’Orient, Lumières d’Occident, 1860–2020&lt;/strong&gt; (Albin Michel, 2020), Les Origines du conflit israélo-arabe, 1870–1950 (PUF, 2023) et Une Nouvelle histoire du sionisme, 1860–1950 (Gallimard, 2026). Ses livres ont été traduits dans dix langues." data-he-html="בין ספריו שראו אור בצרפתית נמנים תולדות השואה (PUF, 1996, מהדורה שמינית ב־2025), אירופה, תשוקה לרצח עם (Fayard, 2006), שם עולם. ישראל, הציונות והשמדת יהודי אירופה (Seuil, 2008), &lt;strong&gt;יהודים בארצות ערב. העקירה הגדולה, 1850–1975&lt;/strong&gt; (Tallandier, 2012), &lt;strong&gt;יהודי העולם הערבי. השאלה האסורה&lt;/strong&gt; (Odile Jacob, 4 בינואר 2017), &lt;strong&gt;כל ישראל חברים. יהודי המזרח, אורות המערב, 1860–2020&lt;/strong&gt; (Albin Michel, 2020), שורשי הסכסוך הישראלי־ערבי, 1870–1950 (PUF, 2023) והיסטוריה חדשה של הציונות, 1860–1950 (Gallimard, 2026). ספריו תורגמו לעשר שפות." data-en-html="His books include Histoire de la Shoah (PUF, 1996; 8th edition, 2025), Europe, une passion génocidaire (Fayard, 2006), Un Nom impérissable. Israël, le sionisme et la destruction des Juifs d’Europe (Seuil, 2008), &lt;strong&gt;Juifs en pays arabes. Le grand déracinement, 1850–1975&lt;/strong&gt; (Tallandier, 2012), &lt;strong&gt;Les Juifs du monde arabe. La question interdite&lt;/strong&gt; (Odile Jacob, 4 January 2017), &lt;strong&gt;L’Alliance israélite universelle. Juifs d’Orient, Lumières d’Occident, 1860–2020&lt;/strong&gt; (Albin Michel, 2020), Les Origines du conflit israélo-arabe, 1870–1950 (PUF, 2023), and Une Nouvelle histoire du sionisme, 1860–1950 (Gallimard, 2026). His books have been translated into ten languages.">Il a notamment publié Histoire de la Shoah (PUF, 1996, 8e édition 2025), Europe, une passion génocidaire (Fayard, 2006), Un Nom impérissable. Israël, le sionisme et la destruction des Juifs d’Europe (Seuil, 2008), <strong>Juifs en pays arabes. Le grand déracinement, 1850–1975</strong> (Tallandier, 2012), <strong>Les Juifs du monde arabe. La question interdite</strong> (Odile Jacob, 4 janvier 2017), <strong>L’Alliance israélite universelle. Juifs d’Orient, Lumières d’Occident, 1860–2020</strong> (Albin Michel, 2020), Les Origines du conflit israélo-arabe, 1870–1950 (PUF, 2023) et Une Nouvelle histoire du sionisme, 1860–1950 (Gallimard, 2026). Ses livres ont été traduits dans dix langues.</p>
@@ -69,6 +96,7 @@
 </details>
 </article>
 </div>
+</section>
 <div id="soutien-auteurs"><a class="project-support" href="soutenir.html"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.4 12.5C-2 6.7 5.7-.7 12 6.1 18.3-.7 26 6.7 20.6 12.5Z"/></svg><span data-fr="Soutenez le projet" data-en="Support the project" data-he="תמכו במיזם">Soutenez le projet</span></a></div>
 <div class="credits"><section class="production">
 <div class="section-head"><h2 class="section-subtitle" data-en="Production" data-fr="La production" data-he="הפקה">La production</h2></div>
@@ -98,7 +126,7 @@
 <a data-en="Call for witnesses" data-fr="Appel à témoins" data-he="קול קורא לעדים" href="temoins.html">Appel à témoins</a>
 <a href="photos.html" data-fr="Envoyez-nous vos photos" data-en="Send us your photos" data-he="שלחו לנו את התמונות שלכם">Envoyez-nous vos photos</a>
 <a href="phototheque.html" data-fr="Photothèque" data-en="Photo library" data-he="גלריית תמונות">Photothèque</a>
-<a data-en="Media library" data-fr="Médiathèque" data-he="ספריית מדיה" href="mediatheque.html">Médiathèque</a>
+<a data-en="Media library" data-fr="Un peu d'Histoire" data-he="ספריית מדיה" href="mediatheque.html">Un peu d'Histoire</a>
 <a data-en="About us" data-fr="Qui sommes-nous" data-he="מי אנחנו" href="auteurs.html">Qui sommes-nous</a>
 <a data-fr="Nous soutenir" data-en="Support us" data-he="תמיכה במיזם" href="soutenir.html">Nous soutenir</a>
 </div>
@@ -112,9 +140,6 @@
         </a>
 <a aria-label="MIZRAHIM sur Facebook" data-fr-aria-label="MIZRAHIM sur Facebook" data-he-aria-label="מזרחים בפייסבוק" data-en-aria-label="MIZRAHIM on Facebook" href="https://www.facebook.com/share/1JnDbbfySm/?mibextid=wwXIfr" rel="noopener noreferrer" target="_blank">
 <svg aria-hidden="true" viewbox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.2v2.3H7.7V13h2.7v8h3.1Z"/></svg><span>Facebook</span>
-        </a>
-<a href="https://chat.whatsapp.com/EtIGLvZjme2BwTqyhElXxY?s=cl&amp;p=i&amp;iam=2" rel="noopener noreferrer" target="_blank">
-<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.8a8.2 8.2 0 1 1 16-3.5Z"></path><path d="M8.7 8.2c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.4-1.1.6-1.8.4-1-.2-2.2-.8-3.5-2-1.2-1.1-2-2.5-2.2-3.4-.2-.9.1-1.7.4-2.1Z"></path></svg><span>WhatsApp</span>
         </a>
 </div>
 </div>
