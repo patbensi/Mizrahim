@@ -21,6 +21,21 @@
 <title data-en="MIZRAHIM — About us" data-fr="MIZRAHIM — Qui sommes-nous" data-he="מזרחים — מי אנחנו">MIZRAHIM — Qui sommes-nous</title>
 <link rel="stylesheet" href="styles.css?v=georgia"/>
 <link rel="stylesheet" href="edition.css?v=georgia"/><link rel="stylesheet" href="heritage.css?v=albumHeader1"><link rel="stylesheet" href="auteurs.css?v=2"/><link rel="stylesheet" href="langues.css?v=soutien-header"/><style>
+#auteurs .credits {grid-template-columns:minmax(0,1fr);text-align:center}
+#auteurs .credits .section-head {display:block;text-align:center;margin:0 auto 20px}
+#auteurs .credits .section-subtitle {text-align:center;border:0;padding:0}
+#auteurs .production p {text-align:center}
+#auteurs .credits .partners-grid {max-width:500px;margin-inline:auto;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+#auteurs .credits .partner-logo-card {padding:10px;gap:7px;min-height:0;font-size:.88rem;cursor:default;transform:none;border-color:var(--line)}
+#auteurs .credits .partner-logo-card img {height:56px;object-fit:contain}
+#auteurs .partner-note {
+  box-sizing:border-box;max-width:760px;margin:0 auto 24px;padding:clamp(22px,3vw,34px);
+  border:1px solid #c9a477;outline:1px solid #c9a47766;outline-offset:-7px;border-radius:12px;
+  background:linear-gradient(135deg,#fffdf7,#faf0e1);box-shadow:0 9px 24px -14px #54231c55;
+}
+#auteurs .partner-note p {margin:0;text-align:center;text-wrap:pretty;color:#422e28;font:normal clamp(17px,1.5vw,19px)/1.55 Georgia,serif}
+#auteurs .partner-note strong {color:#781831}
+#auteurs .partner-note p+p::before {content:"";display:block;width:72px;height:1px;margin:16px auto;background:#c9a477}
 #titre-auteurs {
   display:flex; align-items:center; gap:clamp(12px,2vw,26px);
   margin:0 auto 24px; width:95%;
@@ -100,13 +115,17 @@
 <div id="soutien-auteurs"><a class="project-support" href="soutenir.html"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.4 12.5C-2 6.7 5.7-.7 12 6.1 18.3-.7 26 6.7 20.6 12.5Z"/></svg><span data-fr="Soutenez le projet" data-en="Support the project" data-he="תמכו במיזם">Soutenez le projet</span></a></div>
 <div class="credits"><section class="production">
 <div class="section-head"><h2 class="section-subtitle" data-en="Production" data-fr="La production" data-he="הפקה">La production</h2></div>
-<p><strong>Nats Film / Georges Benayoun</strong><br/><span data-fr="7 Yehuda Magoza, Tel Aviv, Israël" data-en="7 Yehuda Magoza, Tel Aviv, Israel" data-he="יהודה מרגוזה 7, תל אביב, ישראל">7 Yehuda Magoza, Tel Aviv, Israël</span></p>
+<p><strong>Nat Films / Georges Benayoun</strong><br/><span data-fr="7 Yehuda Margoza, 6812603 Tel Aviv, Israël" data-en="7 Yehuda Margoza, 6812603 Tel Aviv, Israel" data-he="יהודה מרגוזה 7, תל אביב 6812603, ישראל">7 Yehuda Margoza, 6812603 Tel Aviv, Israël</span><br/><a href="mailto:contact@mizrahim.org" dir="ltr">contact@mizrahim.org</a></p>
 </section>
 <section><div class="section-head partner-section-head" id="partenaires"><h2 class="section-subtitle" data-en="Our partners" data-fr="Nos partenaires" data-he="השותפים שלנו">Nos partenaires</h2></div>
 
+<div class="partner-note">
+<p data-fr-html="En France, &lt;strong&gt;MIZRAHIM&lt;/strong&gt; bénéficie du soutien de l’association &lt;strong&gt;QUI-VIVE&lt;/strong&gt;, engagée dans la transmission de la mémoire, de l’histoire et de la culture juives." data-en-html="In France, &lt;strong&gt;MIZRAHIM&lt;/strong&gt; is supported by &lt;strong&gt;QUI-VIVE&lt;/strong&gt;, an association dedicated to passing on Jewish memory, history and culture." data-he-html="בצרפת זוכה מיזם &lt;strong&gt;מזרחים&lt;/strong&gt; לתמיכתה של עמותת &lt;strong&gt;QUI-VIVE&lt;/strong&gt;, הפועלת להנחלת הזיכרון, ההיסטוריה והתרבות היהודיים.">En France, <strong>MIZRAHIM</strong> bénéficie du soutien de l’association <strong>QUI-VIVE</strong>, engagée dans la transmission de la mémoire, de l’histoire et de la culture juives.</p>
+<p data-fr-html="Aux États-Unis, le projet bénéficie du soutien de la fondation &lt;strong&gt;The Last Ones&lt;/strong&gt;, animée par Leslie Gerulbin Benitah. La fondation recueille et diffuse les témoignages des derniers survivants de la Shoah." data-en-html="In the United States, the project is supported by &lt;strong&gt;The Last Ones&lt;/strong&gt; Foundation, led by Leslie Gerulbin Benitah. The foundation collects and shares the testimonies of the last Holocaust survivors." data-he-html="בארצות הברית תומכת במיזם קרן &lt;strong&gt;The Last Ones&lt;/strong&gt;, בהובלת Leslie Gerulbin Benitah. הקרן אוספת ומפיצה את עדויותיהם של אחרוני ניצולי השואה.">Aux États-Unis, le projet bénéficie du soutien de la fondation <strong>The Last Ones</strong>, animée par Leslie Gerulbin Benitah. La fondation recueille et diffuse les témoignages des derniers survivants de la Shoah.</p>
+</div>
 <div aria-label="Nos partenaires" data-fr-aria-label="Nos partenaires" data-he-aria-label="השותפים שלנו" data-en-aria-label="Our partners" class="partners-grid">
-<a data-label="Association Qui Vive — France" class="partner-logo-card" href="https://qui-vive.org" rel="noopener noreferrer" target="_blank"><img alt="Logo Qui Vive" data-fr-alt="Logo Qui Vive" data-he-alt="סמל אגודת Qui Vive" data-en-alt="Qui Vive logo" loading="lazy" src="logo-qui-vive.webp"/><span data-en="Association Qui Vive, France" data-fr="Association Qui Vive, France" data-he="אגודת Qui Vive, צרפת">Association Qui Vive, France</span></a>
-<a data-label="The Last Ones Foundation — États-Unis" class="partner-logo-card" href="https://thelastones.com/" rel="noopener noreferrer" target="_blank"><img alt="Logo The Last Ones" loading="lazy" src="logo-the-last-ones.jpeg"/><span data-en="The Last Ones Foundation, United States" data-fr="The Last Ones Foundation, États-Unis" data-he="קרן The Last Ones, ארצות הברית">The Last Ones Foundation, États-Unis</span></a>
+<div class="partner-logo-card"><img alt="Logo Qui Vive" data-fr-alt="Logo Qui Vive" data-he-alt="סמל אגודת Qui Vive" data-en-alt="Qui Vive logo" loading="lazy" src="logo-qui-vive.webp"/><span data-en="Association Qui Vive, France" data-fr="Association Qui Vive, France" data-he="אגודת Qui Vive, צרפת">Association Qui Vive, France</span></div>
+<div class="partner-logo-card"><img alt="Logo The Last Ones" loading="lazy" src="logo-the-last-ones.jpeg"/><span data-en="The Last Ones Foundation, United States" data-fr="The Last Ones Foundation, États-Unis" data-he="קרן The Last Ones, ארצות הברית">The Last Ones Foundation, États-Unis</span></div>
 </div></section></div>
 </div>
 </section>
