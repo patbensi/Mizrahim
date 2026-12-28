@@ -62,6 +62,15 @@
 #lettre-gb .fin span{display:block;width:108px;height:145px;margin:0 24px 0 auto;overflow:hidden;mix-blend-mode:multiply}#lettre-gb .fin img{display:block;width:216px;max-width:none;height:auto;transform:translate(-50px,-38px);filter:contrast(1.7) brightness(1.4)}
 @media(max-width:680px){#lettre-gb header{grid-template-columns:26% 1fr;gap:20px 14px}#lettre-gb header img{grid-row:1;aspect-ratio:2/3;border-width:2px}#lettre-gb blockquote{grid-column:1/-1}#lettre-gb h3{font-size:clamp(22px,5vw,30px);margin:7px 0}#lettre-gb small{font-size:10px;letter-spacing:.08em}#lettre-gb b{font-size:16px}}
 
+.cover .story h1{margin-bottom:0}
+.cover .story .story-subtitle{
+ margin-block:clamp(6px,.65vw,12px) 1.2em;
+ font:italic clamp(1.15rem,1.85vw,2.1rem)/1.24 Georgia,serif;
+ color:var(--navy);
+ max-width:100%;
+}
+.cover .story .story-subtitle:lang(fr){white-space:nowrap;font-size:min(1.88vw,2.1rem)}
+@media(max-width:720px){.cover .story .story-subtitle:lang(fr){font-size:min(4vw,1.6rem)}}
 </style></head>
 <body>
 <header class="topbar">
@@ -70,7 +79,7 @@
 <nav class="tabs" aria-label="Plan du site" data-fr-aria-label="Plan du site" data-he-aria-label="מפת האתר" data-en-aria-label="Site map">
 <a data-en="The project" data-fr="Le projet" data-he="המיזם" href="index.html#projet">Le projet</a>
 <a data-en="News" data-fr="Actualités" data-he="חדשות" href="actualites.html">Actualités</a>
-<a data-en="Call for witnesses" data-fr="Témoigner" data-he="קול קורא לעדים" href="temoins.html">Témoigner</a>
+<a data-en="Call for witnesses" data-fr="Appel à témoins" data-he="קול קורא לעדים" href="temoins.html">Appel à témoins</a>
 <a href="phototheque.html" data-fr="Photothèque" data-en="Photo library" data-he="גלריית תמונות">Photothèque</a>
 <a data-en="Media library" data-fr="Un peu d'Histoire" data-he="ספריית מדיה" href="mediatheque.html">Un peu d'Histoire</a>
 <a data-en="About us" data-fr="Qui sommes-nous" data-he="מי אנחנו" href="auteurs.html">Qui sommes-nous</a>
@@ -92,7 +101,7 @@
 <div class="story">
 <div class="period">1948 — 1975</div>
 <h1><span data-fr="Le grand" data-he="העקירה" data-en="The Great">Le grand</span><br><em data-fr="déracinement" data-he="הגדולה" data-en="Uprooting">déracinement</em></h1>
-<p data-fr="L’exil des Juifs des pays arabo-musulmans raconté à travers les voix des témoins et les photographies de famille." data-he="סיפור עקירתם של יהודי ארצות ערב והאסלאם דרך קולות העדים ותצלומי המשפחה." data-en="The exile of Jews from Arab and Muslim countries, told through the voices of witnesses and family photographs.">L’exil des Juifs des pays arabo-musulmans raconté à travers les voix des témoins et les photographies de famille.</p>
+<p class="story-subtitle" data-fr="L’exil des Juifs des pays arabo-musulmans" data-he="סיפור עקירתם של יהודי ארצות ערב והאסלאם" data-en="The exile of Jews from Arab and Muslim countries">L’exil des Juifs des pays arabo-musulmans</p>
 <p class="exile-lines">
 <span data-fr="Ils ont vécu l’exil." data-he="הם חוו את העקירה." data-en="They lived through exile.">Ils ont vécu l’exil.</span>
 <span data-fr="Ils le racontent." data-he="הם מספרים עליה." data-en="They tell their story.">Ils le racontent.</span>
