@@ -223,7 +223,7 @@ async function loadAlbumSlides(update){
   })
 }
 
-// Les rives de la mémoire — lecture automatique selon les autorisations du navigateur.
+// La lumière des souvenirs — lecture automatique selon les autorisations du navigateur.
 ;(()=>{
  const languages=document.querySelector('.navtools #langToggle')
  if(!languages)return
@@ -236,7 +236,7 @@ async function loadAlbumSlides(update){
  track.preload='none'
  track.loop=true
  track.volume=.35
- track.src='/mizrahim.mp3'
+ track.src='/mizrahim.mp3?v=fluide1'
  let failed=false
  function render(){
   const playing=!track.paused
@@ -246,7 +246,7 @@ async function loadAlbumSlides(update){
    he:['השמעת מוזיקה','השהיית מוזיקה','ההשמעה נכשלה, נסו שוב']
   }
   const action=(labels[document.documentElement.lang]||labels.fr)[failed?2:playing?1:0]
-  button.title=action+' — Les rives de la mémoire'
+  button.title=action+' — La lumière des souvenirs'
   button.setAttribute('aria-label',button.title)
   button.style.background=playing?'#831631':'#fffaf0'
   button.style.color=playing?'#fffaf0':'#831631'
