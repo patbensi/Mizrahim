@@ -5,7 +5,7 @@ const clean=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
 const local=location.hostname==='127.0.0.1'
 $('#demo').hidden=!local
 for(const s of states)for(const id of ['#filter','#status'])$(id).add(new Option(s,s))
-let rows=[],current,loading=false
+let rows=[],current,loading=false,version=0
 function add(parent,tag,value,cls){
  const el=document.createElement(tag)
  if(value!==undefined)el.textContent=value
@@ -31,6 +31,31 @@ function draw(){
  const n=body.children.length
  $('#count').textContent=n+' sur '+rows.length+' fiche'+(rows.length===1?'':'s')
  if(!n)add(add(body,'tr'),'td',rows.length?'Aucun résultat pour cette recherche.':'Aucune proposition reçue.').colSpan=6
+}
+let busy=false
+function setBusy(value){
+ busy=value
+ for(const selector of ['#remove','#close','dialog .primary'])$(selector).disabled=value
+}
+dialog.oncancel=e=>{if(busy)e.preventDefault()}
+$('#remove').onclick=async()=>{
+ if(busy||!current)return
+ const {id,rev,data}=current
+ if(!confirm('Supprimer la fiche de '+data.prenom_temoin+' '+data.nom_temoin+' et ses commentaires du tableau ? Cette action ne peut pas être annulée dans le tableau.'))return
+ setBusy(true)
+ try{
+  const r=await post('witnesses',{action:'delete',id,rev})
+  if(r.status===401)return exit()
+  if(r.status===409){$('#warning').textContent='Fiche déjà supprimée ou modifiée. Fermez et actualisez le tableau.';return}
+  if(r.status!==204)throw Error()
+  version++
+  rows=rows.filter(row=>row.id!==id)
+  current=null
+  dialog.close()
+  draw()
+  $('#feedback').textContent='Fiche supprimée.'
+ }catch{$('#warning').textContent='Suppression non confirmée. Fermez et actualisez le tableau.'}
+ finally{setBusy(false)}
 }
 function openRow(row){
  current=row
@@ -78,29 +103,30 @@ $('#access').onsubmit=async e=>{
 async function load(){
  if(loading||dialog.open)return
  loading=true
+ const before=version
  try{
   const r=await fetch(api+'witnesses',{cache:'no-store'})
   if(r.status===401)return exit()
   if(!r.ok)throw Error()
   const data=await r.json()
-  if(!dialog.open){$('main').hidden=$('#logout').hidden=false;$('#access').hidden=true;rows=data;draw();$('#feedback').textContent=''}
+  if(!dialog.open&&before===version){$('main').hidden=$('#logout').hidden=false;$('#access').hidden=true;rows=data;draw();$('#feedback').textContent=''}
  }catch{if($('main').hidden){exit();$('#access [role=alert]').textContent='Service indisponible. Réessayez.'};$('#feedback').textContent='Actualisation indisponible. Réessayez.'}
  finally{loading=false}
 }
 const post=(op,data)=>fetch(api+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
 $('dialog form').onsubmit=async e=>{
  e.preventDefault()
- const button=$('dialog .primary')
- button.disabled=true
+ if(busy)return
+ setBusy(true)
  try{
   const fields={status:$('#status').value,notes:$('#notes').value,next:$('#next').value}
   const r=await post('witnesses',{id:current.id,rev:current.rev,...fields})
   if(r.status===401)return exit()
   if(r.status===409){$('#warning').textContent='Fiche modifiée ailleurs. Copiez vos notes, fermez et actualisez avant de réessayer.';return}
   if(!r.ok)throw Error()
-  Object.assign(current,await r.json());dialog.close();draw();$('#feedback').textContent='Fiche enregistrée.'
+  Object.assign(current,await r.json());version++;dialog.close();draw();$('#feedback').textContent='Fiche enregistrée.'
  }catch{$('#warning').textContent='Enregistrement non confirmé. Réessayez.'}
- finally{button.disabled=false}
+ finally{setBusy(false)}
 }
 $('#logout').onclick=async()=>{
  try{if(!(await post('witness-logout',{})).ok)throw Error();exit();location.reload()}
