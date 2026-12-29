@@ -22,7 +22,7 @@ function draw(){
   const tr=add(body,'tr'),td=add(tr,'td',date(row.date))
   if(!row.forwarded)add(td,'small','Envoi par e-mail à vérifier')
   if(row.ack)add(td,'small','Réponse envoyée · '+row.ack.language.toUpperCase())
-  else if(row.language)add(td,'small','Réponse au contact à vérifier')
+  else if(row.language)add(td,'small','Réponse en attente')
   const person=add(tr,'td')
   add(person,'button',d.prenom_temoin+' '+d.nom_temoin,'link').onclick=()=>openRow(row)
   add(person,'small',(d.annee_naissance_temoin?'Naissance en '+d.annee_naissance_temoin:d.age_temoin+' ans')+' · '+d.residence_actuelle)
