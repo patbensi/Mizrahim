@@ -234,8 +234,9 @@ async function loadAlbumSlides(update){
  languages.before(button)
  const track=new Audio()
  track.preload='none'
- track.loop=true
- track.volume=.35
+ const limit=60
+ track.loop=false
+ track.volume=.20
  track.src='/mizrahim.mp3?v=fluide1'
  let failed=false
  function render(){
@@ -274,9 +275,18 @@ async function loadAlbumSlides(update){
   }
   render()
  }
+ function finish(){
+  stop()
+  track.currentTime=0
+  save(position,0)
+  save(pref,'off')
+  render()
+ }
+ track.ontimeupdate=()=>{if(track.currentTime>=limit)finish()}
  function enter(){
   const time=Number(read(position))
-  if(time>0&&time<120)track.currentTime=time
+  if(time>=limit)return finish()
+  track.currentTime=time>0?time:0
   if(read(pref)!=='off')start()
  }
  button.onclick=()=>{
