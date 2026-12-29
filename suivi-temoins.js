@@ -34,7 +34,7 @@ function draw(){
   if(!clean([...Object.values(d),row.notes,row.next,row.status].join(' ')).includes(term))continue
   if(!row.example)shown++
   const tr=add(body,'tr'),td=add(tr,'td',row.example?'Exemple':date(row.date))
-  if(!row.example&&!row.forwarded)add(td,'small','Envoi Formspree à vérifier')
+  if(!row.example&&!row.forwarded)add(td,'small','Envoi par e-mail à vérifier')
   const person=add(tr,'td')
   add(person,'button',d.prenom_temoin+' '+d.nom_temoin,'link').onclick=()=>openRow(row)
   add(person,'small',(d.annee_naissance_temoin?'Naissance en '+d.annee_naissance_temoin:d.age_temoin+' ans')+' · '+d.residence_actuelle)
