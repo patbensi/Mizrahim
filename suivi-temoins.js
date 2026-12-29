@@ -21,6 +21,8 @@ function draw(){
   if(!clean([...Object.values(d),row.notes,row.next,row.status].join(' ')).includes(term))continue
   const tr=add(body,'tr'),td=add(tr,'td',date(row.date))
   if(!row.forwarded)add(td,'small','Envoi par e-mail à vérifier')
+  if(row.ack)add(td,'small','Réponse envoyée · '+row.ack.language.toUpperCase())
+  else if(row.language)add(td,'small','Réponse au contact à vérifier')
   const person=add(tr,'td')
   add(person,'button',d.prenom_temoin+' '+d.nom_temoin,'link').onclick=()=>openRow(row)
   add(person,'small',(d.annee_naissance_temoin?'Naissance en '+d.annee_naissance_temoin:d.age_temoin+' ans')+' · '+d.residence_actuelle)
@@ -57,8 +59,33 @@ $('#remove').onclick=async()=>{
  }catch{$('#warning').textContent='Suppression non confirmée. Fermez et actualisez le tableau.'}
  finally{setBusy(false)}
 }
+function previewReply(){
+ const lang=$('#replyLang').value
+ $('#previewReply').hidden=!lang
+ const message=lang?witnessReply(lang,current.data.prenom_contact):{subject:'',text:''}
+ $('#previewReply').dir=lang==='he'?'rtl':'ltr'
+ $('#replySubject').textContent=message.subject
+ $('#replyBody').textContent=message.text
+}
+$('#replyLang').onchange=previewReply
+$('#draft').onclick=()=>{
+ const lang=$('#replyLang').value
+ if(!lang||!current)return
+ const d=current.data
+ try{
+  const file=witnessDraft(lang,d.prenom_contact,d.email_contact)
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([file],{type:'message/rfc822'}))
+  a.download='Mizrahim-'+lang+'.eml'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }catch{$('#warning').textContent='Vérifiez l’adresse e-mail de la personne à contacter.'}
+}
 function openRow(row){
  current=row
+ $('#reply').open=false
+ $('#replyLang').value=row.ack?.language||row.language||''
+ previewReply()
  const d=row.data,box=$('#details')
  box.replaceChildren()
  function group(title,fields){
@@ -80,6 +107,8 @@ function openRow(row){
  dialog.showModal();dialog.scrollTop=0
 }
 function exit(){
+ $('#replyLang').value=''
+ previewReply()
  rows=[];current=null;dialog.close()
  for(const key of ['#details','tbody','#feedback','#count'])$(key).replaceChildren()
  $('dialog form').reset();$('#search').value='';$('#filter').value=''

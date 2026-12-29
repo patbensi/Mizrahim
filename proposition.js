@@ -11,6 +11,7 @@
   button.disabled=true;error.hidden=true
   try{
    const data=Object.fromEntries(new FormData(form))
+   data.langue_formulaire=document.documentElement.lang
    data.temoin_est_contact=form.elements.temoin_est_contact.value
    const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
    if(response.status!==204)throw Error()
