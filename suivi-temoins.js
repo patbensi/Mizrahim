@@ -166,12 +166,15 @@ function draw(){
   add(preview,'div',list[0].text,'latest').dir='auto'
   deleteButton(preview,row,list[0],'Supprimer ce commentaire')
  }
+ $('#printMenu').disabled=!rows.length||busy
  $('#count').textContent=n+' sur '+rows.length+' fiche'+(rows.length===1?'':'s')
  if(!n)add(add(body,'tr'),'td',rows.length?'Aucun résultat pour cette recherche.':'Aucune proposition reçue.').colSpan=5
 }
 let busy=false
 function setBusy(value){
  busy=value
+ $('#printMenu').disabled=value||!rows.length
+ $('#printCurrent').disabled=value
  for(const field of document.querySelectorAll(".next-action"))field.readOnly=value
  for(const button of document.querySelectorAll('.remove-comment,select.badge'))button.disabled=value
  $('#comment').disabled=value
@@ -256,13 +259,8 @@ $('#draft').onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  }catch{$('#warning').textContent='Vérifiez l’adresse e-mail de la personne à contacter.'}
 }
-function openRow(row){
- if(busy)return
- current=row
- $('#reply').open=false
- $('#replyLang').value=row.ack?.language||row.language||''
- previewReply()
- const d=row.data,box=$('#details')
+function renderDetails(row,box){
+ const d=row.data
  box.replaceChildren()
  function group(title,fields){
   add(box,'h3',title)
@@ -278,6 +276,15 @@ function openRow(row){
    Nom:d['nom_'+key],Prénom:d['prenom_'+key],...(d['annee_naissance_'+key]?{'Année de naissance':d['annee_naissance_'+key]}:{Âge:d['age_'+key]}),Pays:d['pays_'+key],Résidence:key==='temoin'?d.residence_actuelle:d.residence_contact,Téléphone:d['telephone_'+key],'E-mail':d['email_'+key]})
  }
  group('Proposition',{'Reçue le':date(row.date),'Pays d’origine ou d’exil':d.pays_exil,Langues:d.langues,'Accord de contact':d.consentement_contact,'Informations complémentaires':d.informations,'Dernière modification':row.updated?date(row.updated):''})
+}
+function openRow(row){
+ if(busy)return
+ current=row
+ $('#reply').open=false
+ $('#replyLang').value=row.ack?.language||row.language||''
+ previewReply()
+ const d=row.data
+ renderDetails(row,$('#details'))
  $('#witnessName').textContent=d.prenom_temoin+' '+d.nom_temoin
  historyTable($('#history'),entries(row),row)
  $('#history').scrollTop=0
@@ -288,6 +295,7 @@ function openRow(row){
  dialog.showModal();dialog.scrollTop=0
 }
 function exit(){
+ clearReport();printOptions.close();printPerson.replaceChildren()
  drafts.clear()
  $('#replyLang').value=''
  previewReply()
@@ -298,7 +306,7 @@ function exit(){
  officeLogin()
 }
 async function load(){
- if(loading||busy||dialog.open)return
+ if(loading||busy||dialog.open||printOptions.open)return
  loading=true
  const before=version
  try{
@@ -306,7 +314,7 @@ async function load(){
   if(r.status===401)return exit()
   if(!r.ok)throw Error()
   const data=await r.json()
-  if(!busy&&!dialog.open&&!drafts.size&&!document.activeElement?.matches('.next-action')&&before===version){$('main').hidden=$('#logout').hidden=false;$('#service').textContent='';rows=data;draw();$('#feedback').textContent=''}
+  if(!busy&&!dialog.open&&!printOptions.open&&!drafts.size&&!document.activeElement?.matches('.next-action')&&before===version){$('main').hidden=$('#logout').hidden=false;$('#service').textContent='';rows=data;draw();$('#feedback').textContent=''}
  }catch{if($('main').hidden){$('#service').textContent='Service indisponible. Réessayez.'};$('#feedback').textContent='Actualisation indisponible. Réessayez.'}
  finally{loading=false}
 }
@@ -347,4 +355,68 @@ $('#refresh').onclick=()=>{
 $('#search').oninput=$('#filter').onchange=$('#countryFilter').onchange=draw
 window.onpageshow=e=>{if(e.persisted)location.reload()}
 setInterval(()=>{if(!document.hidden&&!$('main').hidden&&!drafts.size&&!document.activeElement?.matches('select.badge,.next-action'))load()},60000)
+const printOptions=$('#printOptions'),printPerson=$('#printPerson')
+const fullName=d=>[d.prenom_temoin,d.nom_temoin].filter(Boolean).join(' ')||'Nom non renseigné'
+$('#printMenu').onclick=()=>{
+ if(busy||!rows.length)return
+ printPerson.replaceChildren(new Option('Choisir un témoin…',''))
+ const sorted=[...rows].sort((a,b)=>fullName(a.data).localeCompare(fullName(b.data),'fr'))
+ for(const row of sorted){
+  printPerson.add(new Option([fullName(row.data),row.data.pays_exil,date(row.date)].filter(Boolean).join(' · '),row.id))
+ }
+ $('#printOne').disabled=true
+ printOptions.showModal()
+}
+printPerson.onchange=()=>{$('#printOne').disabled=!printPerson.value}
+$('#closePrint').onclick=()=>printOptions.close()
+$('#printOne').onclick=()=>printWitnesses(rows.filter(row=>row.id===printPerson.value))
+$('#printCurrent').onclick=()=>printWitnesses([current])
+$('#printAll').onclick=()=>printWitnesses(rows)
+$('#printList').onclick=()=>printWitnesses(rows,true)
+
+function clearReport(){
+ document.body.classList.remove('printing')
+ $('#printReport')?.remove()
+}
+window.addEventListener('afterprint',clearReport)
+function printWitnesses(selected,summary=false){
+ if(!selected.length||busy)return
+ const changed=dialog.open&&($('#comment').value.trim()||$('#next').value!==(current.next||'')||$('#status').value!==current.status)
+ if((changed||drafts.size)&&!confirm('Des modifications ne sont pas enregistrées. Imprimer uniquement les données enregistrées ?'))return
+ clearReport()
+ const report=add(document.body,'div')
+ report.id='printReport'
+ function page(title){
+  const article=add(report,'article'),head=add(article,'div',undefined,'mast')
+  add(head,'b','MIZRAHIM')
+  add(head,'span','Appel à témoins · Confidentiel · '+new Date().toLocaleDateString('fr-FR'))
+  add(article,'h2',title).dir='auto'
+  return article
+ }
+ if(summary){
+  const article=page('Liste des témoins ('+selected.length+')')
+  const table=add(article,'table'),head=add(add(table,'thead'),'tr'),body=add(table,'tbody')
+  for(const title of ['Témoin','Origine / exil','Contact','Statut','Prochaine action'])add(head,'th',title)
+  for(const {data:d,status,next} of selected){
+   const tr=add(body,'tr'),contact=d.temoin_est_contact==='oui'?null:[d.prenom_contact,d.nom_contact].filter(Boolean).join(' ')
+   const info=[contact,d.telephone_contact||d.telephone_temoin,d.email_contact||d.email_temoin].filter(Boolean).join('\n')
+   for(const value of [fullName(d),d.pays_exil,info,status,next])add(tr,'td',value||'—').dir='auto'
+  }
+ }else for(const row of selected){
+  const article=page(fullName(row.data))
+  add(article,'strong',row.status)
+  add(article,'p','Prochaine action · '+(row.next||'Non renseignée'))
+  renderDetails(row,add(article,'div'))
+  const comments=entries(row).reverse()
+  add(article,'h3','Historique des commentaires ('+comments.length+')')
+  if(!comments.length)add(article,'p','Aucun commentaire')
+  for(const item of comments){
+   const note=add(article,'div',undefined,'note')
+   add(note,'strong',[item.at?date(item.at):'Date inconnue',item.author].filter(Boolean).join(' · '))
+   add(note,'p',item.text).dir='auto'
+  }
+ }
+ document.body.classList.add('printing')
+ window.print()
+}
 load()
