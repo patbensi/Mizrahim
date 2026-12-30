@@ -12,13 +12,34 @@ function add(parent,tag,value,cls){
  if(cls)el.className=cls
  parent.append(el);return el
 }
+function entries(row){
+ const list=[...(row.comments||[])].reverse()
+ if(row.notes?.trim())list.push({text:row.notes})
+ return list
+}
+function historyTable(box,list){
+ box.replaceChildren()
+ if(!list.length){add(box,'small','Aucun commentaire pour le moment.');return}
+ const table=add(box,'table',undefined,'timeline')
+ const head=add(add(table,'thead'),'tr')
+ for(const title of ['Date et heure','Commentaire'])add(head,'th',title).scope='col'
+ const body=add(table,'tbody')
+ for(const item of list){
+  const line=add(body,'tr')
+  add(line,'td',item.at?date(item.at):'Date inconnue')
+  add(line,'td',item.text).dir='auto'
+ }
+}
 function draw(){
- const body=$('tbody'),term=clean($('#search').value.trim()),filter=$('#filter').value
+ const body=$('.grid>table>tbody'),term=clean($('#search').value.trim()),filter=$('#filter').value
+ const expanded=new Set([...body.querySelectorAll('details[open]')].map(el=>el.dataset.id))
  body.replaceChildren()
+ let n=0
  for(const row of rows){
   const d=row.data
   if(filter&&row.status!==filter)continue
-  if(!clean([...Object.values(d),row.notes,row.next,row.status].join(' ')).includes(term))continue
+  const list=entries(row)
+  if(!clean([...Object.values(d),...list.map(item=>item.text),row.next,row.status].join(' ')).includes(term))continue
   const tr=add(body,'tr'),td=add(tr,'td',date(row.date))
   if(!row.forwarded)add(td,'small','Envoi par e-mail à vérifier')
   if(row.ack)add(td,'small','Réponse envoyée · '+row.ack.language.toUpperCase())
@@ -28,16 +49,36 @@ function draw(){
   add(person,'small',(d.annee_naissance_temoin?'Naissance en '+d.annee_naissance_temoin:d.age_temoin+' ans')+' · '+d.residence_actuelle)
   add(tr,'td',d.pays_exil||'—')
   add(add(tr,'td'),'span',row.status,'badge s'+states.indexOf(row.status))
-  for(const key of ['notes','next'])add(tr,'td',row[key]||'—')
+  add(tr,'td',row.next||'—')
+  n++
+  const cell=add(add(body,'tr',undefined,'log-row'),'td')
+  cell.colSpan=5
+  const bar=add(cell,'div',undefined,'line')
+  const label=list.length+' commentaire'+(list.length===1?'':'s')
+  add(bar,'small',list.length?'Dernier commentaire':'Aucun commentaire')
+  const link=add(bar,'button','+ Ajouter un commentaire')
+  link.onclick=()=>{openRow(row);$('#comment').focus()}
+  if(!list.length)continue
+  const details=add(cell,'details')
+  details.dataset.id=row.id
+  details.open=expanded.has(row.id)
+  add(details,'summary',label+' · '+(list[0].at?date(list[0].at):'Date inconnue'))
+  historyTable(add(details,'div'),list)
+  add(cell,'div',list[0].text,'latest').dir='auto'
  }
- const n=body.children.length
  $('#count').textContent=n+' sur '+rows.length+' fiche'+(rows.length===1?'':'s')
- if(!n)add(add(body,'tr'),'td',rows.length?'Aucun résultat pour cette recherche.':'Aucune proposition reçue.').colSpan=6
+ if(!n)add(add(body,'tr'),'td',rows.length?'Aucun résultat pour cette recherche.':'Aucune proposition reçue.').colSpan=5
 }
 let busy=false
 function setBusy(value){
  busy=value
+ $('#comment').disabled=value
+ $('#addComment').disabled=value||!$('#comment').value.trim()
  for(const selector of ['#remove','#close','dialog .primary'])$(selector).disabled=value
+}
+$('#comment').oninput=()=>{
+ $('#addComment').disabled=busy||!$('#comment').value.trim()
+ $('#saved').textContent=''
 }
 dialog.oncancel=e=>{if(busy)e.preventDefault()}
 $('#remove').onclick=async()=>{
@@ -102,7 +143,13 @@ function openRow(row){
    Nom:d['nom_'+key],Prénom:d['prenom_'+key],...(d['annee_naissance_'+key]?{'Année de naissance':d['annee_naissance_'+key]}:{Âge:d['age_'+key]}),Pays:d['pays_'+key],Résidence:key==='temoin'?d.residence_actuelle:d.residence_contact,Téléphone:d['telephone_'+key],'E-mail':d['email_'+key]})
  }
  group('Proposition',{'Reçue le':date(row.date),'Pays d’origine ou d’exil':d.pays_exil,Langues:d.langues,'Accord de contact':d.consentement_contact,'Informations complémentaires':d.informations,'Dernière modification':row.updated?date(row.updated):''})
- for(const k of ['notes','next','status'])$('#'+k).value=row[k]
+ $('#witnessName').textContent=d.prenom_temoin+' '+d.nom_temoin
+ historyTable($('#history'),entries(row))
+ $('#history').scrollTop=0
+ $('#comment').value=''
+ $('#addComment').disabled=true
+ $('#saved').textContent=''
+ for(const k of ['next','status'])$('#'+k).value=row[k]
  $('#warning').textContent=''
  dialog.showModal();dialog.scrollTop=0
 }
@@ -110,7 +157,7 @@ function exit(){
  $('#replyLang').value=''
  previewReply()
  rows=[];current=null;dialog.close()
- for(const key of ['#details','tbody','#feedback','#count'])$(key).replaceChildren()
+ for(const key of ['#details','#witnessName','#history','.grid>table>tbody','#feedback','#count'])$(key).replaceChildren()
  $('dialog form').reset();$('#search').value='';$('#filter').value=''
  $('main').hidden=$('#logout').hidden=true
  $('#access').hidden=false;$('#password').focus()
@@ -148,14 +195,24 @@ $('dialog form').onsubmit=async e=>{
  if(busy)return
  setBusy(true)
  try{
-  const fields={status:$('#status').value,notes:$('#notes').value,next:$('#next').value}
+  const fields={status:$('#status').value,comment:$('#comment').value.trim(),next:$('#next').value}
   const r=await post('witnesses',{id:current.id,rev:current.rev,...fields})
   if(r.status===401)return exit()
   if(r.status===409){$('#warning').textContent='Fiche modifiée ailleurs. Copiez vos notes, fermez et actualisez avant de réessayer.';return}
   if(!r.ok)throw Error()
-  Object.assign(current,await r.json());version++;dialog.close();draw();$('#feedback').textContent='Fiche enregistrée.'
+  Object.assign(current,await r.json())
+  version++
+  draw()
+  $('#warning').textContent=''
+  $('#comment').value=''
+  if(e.submitter===$('#addComment')){
+   historyTable($('#history'),entries(current))
+   $('#history').scrollTop=0
+   $('#saved').textContent='Commentaire ajouté.'
+  }else dialog.close()
+  $('#feedback').textContent='Fiche enregistrée.'
  }catch{$('#warning').textContent='Enregistrement non confirmé. Réessayez.'}
- finally{setBusy(false)}
+ finally{setBusy(false);if($('#warning').textContent)$('#warning').scrollIntoView({block:'nearest'})}
 }
 $('#logout').onclick=async()=>{
  try{if(!(await post('witness-logout',{})).ok)throw Error();exit();location.reload()}

@@ -7,17 +7,54 @@ dialog{border:none;border-radius:16px;width:min(760px,96%);padding:24px;color:in
 #access{max-width:430px;margin:10vh auto;background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px);box-shadow:0 10px 32px #65192c0c}
 #access input,#access button{width:100%;margin-top:8px}
 #access [role=alert]{color:var(--wine)}
+#witnessName{font:700 23px Georgia;color:var(--wine);overflow-wrap:anywhere}
+#journal{border-block:1px solid var(--line);padding:16px 0;margin-bottom:22px}
+#journal h3{margin:0 0 12px}
+#journal textarea{margin-bottom:12px}
+#addComment{background:var(--wine);color:white}
+#saved{color:#245b44}
+#journal p:empty{display:none}
+.timeline{table-layout:fixed;font-size:14px}
+.timeline th{position:static;padding:9px 12px}
+.timeline th:first-child{width:145px}
+.timeline td{min-width:0;max-width:none;padding:10px 12px;white-space:pre-wrap}
+.timeline td:first-child{color:#705e55;font-variant-numeric:tabular-nums;font-size:13px}
+#history{max-height:280px;overflow:auto}
+.log-row>td{max-width:none;white-space:normal;min-width:0;border-bottom:2px solid #d7c4af;background:#fffaf3;padding:10px 14px}
+.log-row summary{cursor:pointer;color:var(--wine);font-weight:600}
+.log-row .timeline{margin-top:10px}
+.latest{white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
+.log-row:has(details[open]) .latest{display:none}
+@media(max-width:650px){
+.timeline th:first-child{width:104px}
+.timeline :is(th,td){padding:8px 5px}
+.grid>table,.grid>table>tbody,.grid>table>tbody>tr,.grid>table>tbody>tr>td{display:block;width:100%;max-width:none;min-width:0}
+.grid>table>thead{display:none}
+.grid>table>tbody>tr:not(.log-row)>td{padding:4px 12px;border:0}
+.grid>table>tbody>tr:not(.log-row)>td:first-child{padding-top:14px}
+.grid>table>tbody>tr:not(.log-row)>td:last-child:not([colspan]){padding-bottom:12px}
+.grid>table>tbody>tr:not(.log-row)>td:last-child:not([colspan]):before{content:'Prochaine action · ';color:#705e55}
+}
 </style>
 <body><div hidden id="demo">Aperçu local · Données fictives · Modifications temporaires</div>
 <header><b>MIZRAHIM</b><a href="/validation.html">Validation des photos</a><button id="logout" hidden>Déconnexion</button></header>
 <form id="access" hidden method="post"><h2>Appel à témoins</h2><p>Accès réservé à l’équipe Mizrahim</p><label>Mot de passe commun<input id="password" type="password" autocomplete="current-password" maxlength="256" required></label><button class="primary">Se connecter</button><p role="alert"></p></form>
 <main hidden><h1>Appel à témoins</h1><p class="muted">Suivi confidentiel · Cliquez sur un nom pour consulter la fiche et ajouter vos commentaires.</p>
 <nav><input type="search" id="search" placeholder="Nom, pays, langue, téléphone…" aria-label="Rechercher"><select id="filter" aria-label="Statut"><option value="">Tous les statuts</option></select><button id="refresh">Actualiser</button><span id="count" role="status"></span></nav>
-<div class="grid"><table><thead><tr><th>Reçu le</th><th>Témoin</th><th>Origine / exil</th><th>Statut</th><th>Commentaires</th><th>Prochaine action</th></tr></thead><tbody></tbody></table></div><p id="feedback" role="status">Chargement…</p>
-<dialog><div class="line"><h2>Fiche du témoin</h2><button id="close">Fermer</button></div><div id="details"></div>
+<div class="grid"><table><thead><tr><th>Reçu le</th><th>Témoin</th><th>Origine / exil</th><th>Statut</th><th>Prochaine action</th></tr></thead><tbody></tbody></table></div><p id="feedback" role="status">Chargement…</p>
+<dialog><div class="line"><h2>Fiche du témoin</h2><button id="close">Fermer</button></div><h3 id="witnessName"></h3>
+<section id="journal" aria-labelledby="journalTitle">
+<h3 id="journalTitle">Historique des commentaires</h3>
+<div id="history"></div>
+<label for="comment">Nouveau commentaire</label>
+<textarea form="edit" id="comment" maxlength="5000" placeholder="Compte rendu d’un appel, rendez-vous, documents reçus…" dir="auto"></textarea>
+<div class="line"><small>Interne à l’équipe · Date et heure automatiques</small><button type="submit" form="edit" id="addComment" disabled>Ajouter le commentaire</button></div>
+<p id="saved" role="status"></p><p id="warning" role="alert"></p>
+</section>
+<div id="details"></div>
 <details id="reply"><summary style="cursor:pointer;color:var(--wine)">Préparer une réponse</summary>
 <label>Langue du message <select id="replyLang"><option value="">Choisir la langue</option><option value="fr">Français</option><option value="en">English</option><option value="he">עברית</option></select></label>
 <div id="previewReply" hidden><strong id="replySubject"></strong><p id="replyBody" style="white-space:pre-line"></p>
 <button type="button" id="draft">Télécharger le brouillon (.eml)</button><p class="muted">Vérifiez l’expéditeur contact@mizrahim.org dans votre messagerie avant l’envoi.</p></div></details>
-<form><label>Statut <select id="status"></select></label><label>Commentaires internes<textarea id="notes" maxlength="5000"></textarea></label><label>Prochaine action<textarea id="next" maxlength="5000"></textarea></label><p class="muted">Ces notes restent privées.</p><p id="warning" role="alert"></p><div class="line"><button type="button" id="remove">Supprimer</button><button class="primary">Enregistrer</button></div></form></dialog>
-</main><script src="reponse-temoins.js"></script><script src="suivi-temoins.js?v=8"></script></body></html>
+<form id="edit"><label>Statut <select id="status"></select></label><label>Prochaine action<textarea id="next" maxlength="5000"></textarea></label><div class="line"><button type="button" id="remove">Supprimer</button><button class="primary">Enregistrer</button></div></form></dialog>
+</main><script src="reponse-temoins.js"></script><script src="suivi-temoins.js?v=9"></script></body></html>
