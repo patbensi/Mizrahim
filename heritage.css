@@ -372,3 +372,34 @@ html[dir=rtl] .topbar .mast-actions a{direction:rtl}
  .topbar .tabs a[href="temoins.html"]::before{margin-inline-end:.2em}
  .topbar .tabs a[href="temoins.html"]::after{margin-inline-start:.2em}
 }
+
+/* Navigation sur bandeau bordeaux */
+.topbar:has(.tabs){border-bottom:0;box-shadow:0 4px 12px #39071718}
+.topbar .tabs{
+ display:grid;grid-template-columns:1fr 1fr 1.5fr 1.1fr 1.35fr 1.35fr;
+ gap:0;padding:0;isolation:isolate;background:#64152c;
+}
+.topbar .tabs::before{
+ inset:0;height:auto;z-index:-1;background:#64152c;
+ box-shadow:0 0 0 100vmax #64152c;clip-path:inset(0 -100vmax);
+}
+.topbar .tabs a,.topbar .tabs a:is(:hover,:focus-visible,[aria-current]){
+ display:flex;align-items:center;justify-content:center;
+ background:transparent;color:#fff8ec;box-shadow:none;transform:none;
+ border:0;border-radius:0;padding:8px 5px;min-height:54px;
+ font:550 clamp(14px,1.16vw,17px)/1.25 system-ui,sans-serif;
+ text-decoration:none;transition:background-color .2s;
+}
+.topbar .tabs a[href="temoins.html"]{outline:none;color:#ffdda8}
+.topbar .tabs a:is(:hover,[aria-current],:focus-visible){
+ background:#ffffff13;box-shadow:inset 0 -3px #efbf87;
+}
+.topbar .tabs a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+@media(max-width:900px){
+ .topbar .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .topbar .tabs a,.topbar .tabs a:is(:hover,:focus-visible,[aria-current]){
+  grid-column:auto;padding:5px 3px;min-height:46px;
+  font-size:clamp(12px,3.25vw,15px);text-wrap:balance
+ }
+ .topbar .tabs a:nth-child(n+4){border-top:1px solid #fff2}
+}
