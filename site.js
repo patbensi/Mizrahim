@@ -230,7 +230,7 @@ async function loadAlbumSlides(update){
  const button=document.createElement('button')
  button.type='button'
  button.id='musique'
- button.style.cssText='display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #8d1b3633;border-radius:50%;background:#fffaf0;color:#831631;cursor:pointer'
+ button.style.cssText='display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid #8d1b3633;border-radius:50%;background:#fffaf0;color:#831631;cursor:pointer'
  languages.before(button)
  const track=new Audio()
  track.preload='none'
@@ -251,7 +251,7 @@ async function loadAlbumSlides(update){
   button.setAttribute('aria-label',button.title)
   button.style.background=playing?'#831631':'#fffaf0'
   button.style.color=playing?'#fffaf0':'#831631'
-  button.innerHTML='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">'+
+  button.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">'+
     (failed?'<path d="M11 3h2v12h-2zm0 15h2v3h-2z"/>':playing?'<path d="M6 4h4v16H6zm8 0h4v16h-4z"/>':'<path d="M9 5v11a4 3 0 1 0 2 2.6V9l8-2v7a4 3 0 1 0 2 2.6V2z"/>')+'</svg>'
  }
  const pref='mizrahim-music',position=pref+'-time'

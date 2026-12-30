@@ -277,6 +277,9 @@ body,button,input,textarea,select,option{font-family:var(--serif)}
  .topbar .mast-actions .header-upload svg{width:17px;height:17px}
 }
 
+.topbar #musique{position:relative;margin:6px 0}
+.topbar #musique::after{content:"";position:absolute;inset:-8px}
+
 /* Sélecteur de langue compact */
 .topbar #langToggle{
  gap:1px;padding:2px;border:1px solid #64152c30;
@@ -323,7 +326,7 @@ body,button,input,textarea,select,option{font-family:var(--serif)}
 #soutien-auteurs{text-align:center;margin-top:28px;scroll-margin-top:40vh}
 
 .topbar .mast-actions{direction:ltr;pointer-events:none}
-.topbar .mast-actions a{pointer-events:auto}
+.topbar .mast-actions a{pointer-events:auto;margin-inline:4%}
 html[dir=rtl] .topbar .mast-actions a{direction:rtl}
 @media(min-width:981px){
  .topbar .mast-actions{width:96%;top:calc(var(--mast)/2 + 17px);grid-template-columns:repeat(2,min(24vw,248px));justify-content:space-between}
@@ -335,11 +338,42 @@ html[dir=rtl] .topbar .mast-actions a{direction:rtl}
 }
 
 .topbar .mast-actions a.header-support{
- font-size:clamp(15px,1.9vw,18px);
- background:#781c35;color:#fffaf0;
- box-shadow:inset 0 0 0 1px #781c35,0 2px 3px #4c19202b,0 5px 10px -2px #4c19204d;
+ min-height:40px;gap:8px;padding:4px 8px;border-radius:13px;
+ background:#64152c;color:#fff9ef;
+ font:650 clamp(14px,1.35vw,16px)/1.2 system-ui,sans-serif;
+ box-shadow:0 3px 8px #490e201c;
 }
-.topbar .mast-actions a.header-support:is(:hover,:focus-visible){background:#60152a}
+.topbar .header-support svg{
+ box-sizing:content-box;width:16px;height:16px;padding:7px;
+ background:#ffffff17;border-radius:50%;color:#ffdda8;fill:currentColor;stroke:none;
+}
+.topbar .mast-actions a.header-support:is(:hover,:focus-visible){background:#851e3c}
+.topbar .mast-actions a.header-upload{
+ min-height:40px;gap:6px;padding:4px 7px;border-radius:13px;
+ background:#fff9ef;color:#64152c;
+ font:600 clamp(12px,1.06vw,13px)/1.2 system-ui,sans-serif;
+ box-shadow:inset 0 0 0 1px #64152c55,0 3px 8px #490e201c;
+}
+.topbar .mast-actions .header-upload svg{
+ box-sizing:content-box;width:20px;height:20px;padding:5px;
+ border-radius:50%;background:#64152c0f;
+}
+.topbar .mast-actions a.header-upload:is(:hover,:focus-visible){
+ background:#f5e5d5;color:#64152c;
+}
+@media(max-width:980px){
+ .topbar .mast-actions a.header-upload{gap:4px;padding:4px 5px;font-size:12px;line-height:1.13}
+ .topbar .mast-actions .header-upload svg{width:18px;height:18px;padding:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .topbar .mast-actions a:is(.header-support,.header-upload){transition:background-color .2s}
+ .topbar :is(.header-support,.header-upload) svg{transition:transform .2s}
+ .topbar :is(.header-support,.header-upload):is(:hover,:focus-visible) svg{transform:scale(1.1)}
+}
+@media(max-width:980px){
+ .topbar .mast-actions a.header-support{gap:4px;padding:4px 5px;font-size:clamp(13px,3.5vw,14px)}
+ .topbar .header-support svg{width:14px;height:14px;padding:5px}
+}
 
 .topbar .tabs a[href="temoins.html"]{
  outline:2px solid #8d1b36;
