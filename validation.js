@@ -4,7 +4,7 @@ function visitorChoice(x){
  if(x.requestedVersion!=='original'&&!x.hasRestoration)return choice+' · Copie IA indisponible pour le moment'
  return choice
 }
-const $=s=>document.querySelector(s),filter=$('select'),msg=$('nav [role=status]'),zoom=$('dialog')
+const $=s=>document.querySelector(s),filter=$('nav select'),msg=$('nav [role=status]'),zoom=$('dialog')
 zoom.querySelector('button').onclick=()=>zoom.close()
 const panel=$('#panel'),logout=$('#logout')
 const api='/api/validation?op='
@@ -32,6 +32,17 @@ async function load(first=false){
  for(const x of rows){
  const el=$('template').content.firstElementChild.cloneNode(true),find=s=>el.querySelector(s),img=find('img'),input=find('textarea')
  el.id=x.id
+ const country=find('.country'),custom=find('.country-name')
+ country.value=x.country
+ custom.value=x.countryName||''
+ function toggleCountry(){
+  custom.parentElement.hidden=country.value!=='ZZ'
+  custom.required=!custom.parentElement.hidden
+  custom.setCustomValidity('')
+ }
+ country.onchange=toggleCountry
+ custom.oninput=()=>custom.setCustomValidity('')
+ toggleCountry()
  x.countryLabel=x.countryName||new Intl.DisplayNames(['fr'],{type:'region'}).of(x.country)
  img.loading='lazy'
  img.src=api+'original&id='+x.id;img.onclick=()=>{zoom.querySelector('img').src=img.src;zoom.showModal()}
@@ -69,12 +80,24 @@ async function load(first=false){
  const buttons=el.querySelectorAll('footer button')
  buttons[0].disabled=!x.ok
  if(x.status==='validée')buttons[0].textContent='Mettre à jour'
- buttons[1].hidden=x.status==='écartée';buttons[2].hidden=!x.status||x.status==='en attente'
+ function updateButtons(){
+  buttons[1].textContent=x.status==='écartée'?'Enregistrer sans publier':'Écarter'
+  buttons[2].textContent=x.status&&x.status!=='en attente'?'Remettre en attente':'Enregistrer sans publier'
+ }
+ updateButtons()
  buttons.forEach((b,i)=>b.onclick=async()=>{
  const status=['validée','écartée','en attente'][i]
  try{
+ const sameStatus=status===x.status
+ const countryName=country.value==='ZZ'?custom.value.trim().replace(/\s+/g,' '):''
+ if(!country.reportValidity())return
+ if(country.value==='ZZ'&&!/^(?=.*\p{L})[\p{L}\p{M} .’'(),ʻʼ‐‑–-]+$/u.test(countryName)){
+  custom.setCustomValidity('Précisez le nom du pays sans chiffres ni symboles.')
+  custom.reportValidity()
+  return
+ }
  if(x.status==='validée'&&i&&!confirm('Retirer cette photo de la photothèque et des deux diaporamas de l’accueil ?'))return
- const fields=el.querySelectorAll('input,textarea,footer button')
+ const fields=el.querySelectorAll('input,select,textarea,footer button')
  fields.forEach(field=>field.disabled=true)
  feedback.textContent=i?'Enregistrement…':'Enregistrement et publication en cours…'
  let jpeg
@@ -89,23 +112,24 @@ async function load(first=false){
   if(jpeg.length<=4200000)break
  }
  }
- const r=await post('decision',{id:x.id,rev:x.rev,status,restored,city:find('.city').value.trim(),period:find('.period').value.trim(),caption:input.value.trim(),familyName:find('.family').value.trim(),jpeg})
+ const r=await post('decision',{id:x.id,rev:x.rev,status,restored,country:country.value,countryName,city:find('.city').value.trim(),period:find('.period').value.trim(),caption:input.value.trim(),familyName:find('.family').value.trim(),jpeg})
  if(r.status===401){show(false);return}
  if(r.status===409){feedback.textContent='Cette fiche a changé. Actualise la liste avant de réessayer.';return}
  if(!r.ok)throw Error()
  x.rev=(await r.json()).rev;x.status=status
+ x.countryLabel=countryName||new Intl.DisplayNames(['fr'],{type:'region'}).of(country.value)
  try{localStorage.setItem('mizrahim-gallery-change',String(Date.now()))}catch{}
- const info=i===0?'✓ Photo publiée dans la photothèque.':i===1?'Photo écartée.':'Photo remise en attente.'
+ const info=sameStatus?'✓ Modifications enregistrées.':i===0?'✓ Photo publiée dans la photothèque.':i===1?'Photo écartée.':'Photo remise en attente.'
  msg.textContent=feedback.textContent=info
  if(filter.value&&filter.value!==status){el.remove();msg.textContent+=' · '+$('main').children.length+' restante(s)'}
  else{
   buttons[0].textContent=i===0?'Mettre à jour':'Valider la photo'
-  buttons[1].hidden=i===1;buttons[2].hidden=i===2
+  updateButtons()
   find('small').textContent=status+' · '+new Date(x.date).toLocaleDateString('fr-FR')
   find('h2').textContent=[x.countryLabel,find('.city').value,find('.period').value].filter(Boolean).join(' · ')
  }
  }catch{feedback.textContent='Enregistrement non confirmé. Ta saisie est conservée. Réessaie.'}finally{
- el.querySelectorAll('input,textarea,footer button').forEach(field=>field.disabled=false)
+ el.querySelectorAll('input,select,textarea,footer button').forEach(field=>field.disabled=false)
  buttons[0].disabled=!x.ok
  }
  })

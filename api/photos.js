@@ -1,3 +1,4 @@
+const photoCountry=require('../lib/photo-country')
 const {offer,restore,available,dailyLimit,monthlyLimit}=require('../lib/restoration.js')
 const {randomUUID}=require('node:crypto')
 const limits=new Map()
@@ -27,18 +28,16 @@ module.exports=async function(req,res){
  try{
  const f=req.body
  if(f?.action==='restore')return await restore(req,res)
- if(f?.publishInMediaLibrary!=='yes'||!['TN','SY','MA','LB','LY','IQ','DZ','YE','EG','IL','ZZ'].includes(f.country))return fail(400)
+ const location=photoCountry(f?.country,f?.countryName)
+ if(f?.publishInMediaLibrary!=='yes'||!location)return fail(400)
  if(f.requestedVersion!==undefined&&!['original','restore','colorize'].includes(f.requestedVersion))return fail(400)
  const meta={requestedVersion:f.requestedVersion,date:new Date().toISOString(),publishInMediaLibrary:true,publicationConsentVersion:f.captionConsent==='public-v3'?'mizrahim.org/mediatheque-photos-v3':'mizrahim.org/mediatheque-photos-v2'}
- for(const [key,max] of Object.entries({country:2,fullname:120,email:254,city:100,period:60,story:300})){
+ for(const [key,max] of Object.entries({fullname:120,email:254,city:100,period:60,story:300})){
  if(typeof f[key]!=='string'||f[key].length>max)return fail(400)
  meta[key]=f[key].trim()
  }
- if(meta.country==='ZZ'){
- const name=f.countryName
- if(typeof name!=='string'||name.length>80||!/^(?=.*\p{L})[\p{L}\p{M} .’'(),ʻʼ‐‑–-]+$/u.test(name.trim()))return fail(400)
- meta.countryName=name.trim().replace(/\s+/g,' ')
- }
+ meta.country=location.country
+ if(location.countryName)meta.countryName=location.countryName
  const familyName=f.familyName??''
  if(typeof familyName!=='string'||familyName.length>120)return fail(400)
  if(familyName.trim())meta.familyName=familyName.trim()

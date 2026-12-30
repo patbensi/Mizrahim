@@ -1,3 +1,4 @@
+const photoCountry=require('../lib/photo-country')
 const {randomUUID,randomBytes,timingSafeEqual}=require('node:crypto')
 const {valid,hash,json,change,read,write,published}=require('../lib/moderation')
 const cookie='__Host-mizrahim-admin'
@@ -30,7 +31,8 @@ const cookieValue=(token,seconds,cookie)=>cookie+'='+token+'; Path=/; HttpOnly; 
 async function decide(b,res){
  const {id,status,restored,rev}=b
  if(!valid(id)||!['validée','écartée','en attente'].includes(status)||typeof restored!=='boolean')return res.status(400).end()
- const fields={}
+ const fields=b.country===undefined?{}:photoCountry(b.country,b.countryName)
+ if(!fields)return res.status(400).end()
  for(const [k,n] of Object.entries({city:100,period:60,familyName:120,caption:2500})){
   if(typeof b[k]!=='string'||b[k].length>n)return res.status(400).end()
   fields[k]=b[k].trim()

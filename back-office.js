@@ -33,7 +33,7 @@ function officeLogin(){location.replace('/back-office.html')}
   document.body.replaceChildren(header,template.content.cloneNode(true))
   document.title=(view==='photos'?'Validation des photos':'Gestion des témoins')+' · MIZRAHIM'
   const script=document.createElement('script')
-  script.src=view==='photos'?'/validation.js?v=admin1':'/suivi-temoins.js?v=admin1'
+  script.src=view==='photos'?'/validation.js?v=admin2':'/suivi-temoins.js?v=admin1'
   script.onerror=()=>{document.querySelector('#service').textContent='Chargement impossible. Actualisez la page.'}
   document.body.append(script)
  }
