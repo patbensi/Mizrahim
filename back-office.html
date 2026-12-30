@@ -105,7 +105,7 @@ header.office{--ink:#68152c;--sand:linear-gradient(180deg,#e2c6af,#f4e5d6 45%,#f
 </template>
 <template id="temoins">
 <style>
-#printMenu{display:inline-flex;align-items:center;gap:8px}
+#printMenu,#excelMenu{display:inline-flex;align-items:center;gap:8px}
 #printOptions{width:min(470px,94%);box-shadow:0 10px 50px #31142330}
 #printOptions :is(select,button:not(#closePrint)){display:block;width:100%;margin-top:10px}
 #printOptions hr{margin:22px 0;border:0;border-top:1px solid #e4d8c9}
@@ -193,9 +193,10 @@ details[open]+.comment-preview{display:none}
 <p id="service" role="alert"></p>
 <main hidden><h1>Appel à témoins</h1><p class="muted">Suivi confidentiel · Cliquez sur un nom pour consulter la fiche et ajouter vos commentaires. Modifiez le statut ou la prochaine action dans le tableau. Quittez la case pour enregistrer.</p>
 <nav><input type="search" id="search" placeholder="Nom, pays, langue, téléphone…" aria-label="Rechercher"><select id="filter" aria-label="Statut"><option value="">Tous les statuts</option></select><select id="countryFilter" aria-label="Pays d’origine ou d’exil"><option value="">Tous les pays</option><option>Algérie</option><option>Égypte</option><option>Irak</option><option>Liban</option><option>Libye</option><option>Maroc</option><option>Syrie</option><option>Tunisie</option><option>Yémen</option><option>Autre</option><option value="missing">Non renseigné</option></select><button id="refresh">Actualiser</button>
-<button class="primary" id="printMenu" aria-haspopup="dialog" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM16 10.5h2"/></svg>Impression</button><span id="count" role="status"></span></nav>
+<button class="primary" id="printMenu" aria-haspopup="dialog" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM16 10.5h2"/></svg>Impression</button>
+<button class="primary" id="excelMenu" aria-haspopup="dialog" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v12H3zM3 7h18M9 7v8M15 7v8M3 11h18M12 16v6m-4-4 4 4 4-4"/></svg>Export Excel</button><span id="count" role="status"></span></nav>
 <div class="grid"><table><thead><tr><th>Reçu le</th><th>Témoin</th><th>Origine / exil</th><th>Statut</th><th>Prochaine action</th></tr></thead><tbody></tbody></table></div><p id="feedback" role="status">Chargement…</p>
-<dialog><div class="line"><h2>Fiche du témoin</h2><button type="button" id="printCurrent">Imprimer la fiche</button><button id="close">Fermer</button></div><h3 id="witnessName"></h3>
+<dialog><div class="line"><h2>Fiche du témoin</h2><button type="button" id="printCurrent">Imprimer la fiche</button><button type="button" id="excelCurrent">Export Excel</button><button id="close">Fermer</button></div><h3 id="witnessName"></h3>
 <section id="journal" aria-labelledby="journalTitle">
 <h3 id="journalTitle">Historique des commentaires</h3>
 <div id="history"></div>
@@ -225,9 +226,10 @@ details[open]+.comment-preview{display:none}
 <strong>Tous les témoins</strong>
 <button id="printList">Imprimer la liste complète</button>
 <button id="printAll">Imprimer toutes les fiches avec les commentaires</button>
+<p id="exportMessage" role="status"></p>
 </dialog>
 </main>
 </template>
 <script src="/reponse-temoins.js"></script>
-<script src="/back-office.js?v=5"></script>
+<script src="/back-office.js?v=6"></script>
 </body></html>

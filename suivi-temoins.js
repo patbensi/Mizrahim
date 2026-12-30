@@ -166,15 +166,15 @@ function draw(){
   add(preview,'div',list[0].text,'latest').dir='auto'
   deleteButton(preview,row,list[0],'Supprimer ce commentaire')
  }
- $('#printMenu').disabled=!rows.length||busy
+ $('#excelMenu').disabled=$('#printMenu').disabled=!rows.length||busy
  $('#count').textContent=n+' sur '+rows.length+' fiche'+(rows.length===1?'':'s')
  if(!n)add(add(body,'tr'),'td',rows.length?'Aucun résultat pour cette recherche.':'Aucune proposition reçue.').colSpan=5
 }
 let busy=false
 function setBusy(value){
  busy=value
- $('#printMenu').disabled=value||!rows.length
- $('#printCurrent').disabled=value
+ $('#excelMenu').disabled=$('#printMenu').disabled=value||!rows.length
+ $('#excelCurrent').disabled=$('#printCurrent').disabled=value
  for(const field of document.querySelectorAll(".next-action"))field.readOnly=value
  for(const button of document.querySelectorAll('.remove-comment,select.badge'))button.disabled=value
  $('#comment').disabled=value
@@ -260,7 +260,6 @@ $('#draft').onclick=()=>{
  }catch{$('#warning').textContent='Vérifiez l’adresse e-mail de la personne à contacter.'}
 }
 function renderDetails(row,box){
- const d=row.data
  box.replaceChildren()
  function group(title,fields){
   add(box,'h3',title)
@@ -270,6 +269,10 @@ function renderDetails(row,box){
    add(item,'dt',label);add(item,'dd',val||'—').dir='auto'
   }
  }
+ witnessDetails(row,group)
+}
+function witnessDetails(row,group){
+ const d=row.data
  for(const key of ['temoin','contact']){
   if(key==='contact'&&d.temoin_est_contact==='oui')continue
   group(key==='contact'?'Personne à contacter':d.temoin_est_contact==='oui'?'Témoin et contact':'Témoin',{
@@ -357,8 +360,19 @@ window.onpageshow=e=>{if(e.persisted)location.reload()}
 setInterval(()=>{if(!document.hidden&&!$('main').hidden&&!drafts.size&&!document.activeElement?.matches('select.badge,.next-action'))load()},60000)
 const printOptions=$('#printOptions'),printPerson=$('#printPerson')
 const fullName=d=>[d.prenom_temoin,d.nom_temoin].filter(Boolean).join(' ')||'Nom non renseigné'
-$('#printMenu').onclick=()=>{
+let excelMode=false,exporting=false
+$('#printMenu').onclick=()=>openOutput(false)
+$('#excelMenu').onclick=()=>openOutput(true)
+function openOutput(excel){
  if(busy||!rows.length)return
+ excelMode=excel
+ const action=excel?'Exporter':'Imprimer'
+ $('#printTitle').textContent=excel?'Export Excel':'Impression'
+ $('#printOptions .muted').textContent=(excel?'Fichier Excel (.xlsx) contenant uniquement les données enregistrées.':'Seules les informations enregistrées seront imprimées.')+' Les filtres du tableau ne s’appliquent pas.'
+ $('#printOne').textContent=action+' cette fiche'
+ $('#printList').textContent=action+' la liste complète'
+ $('#printAll').textContent=action+' toutes les fiches avec les commentaires'
+ $('#exportMessage').textContent=''
  printPerson.replaceChildren(new Option('Choisir un témoin…',''))
  const sorted=[...rows].sort((a,b)=>fullName(a.data).localeCompare(fullName(b.data),'fr'))
  for(const row of sorted){
@@ -369,20 +383,39 @@ $('#printMenu').onclick=()=>{
 }
 printPerson.onchange=()=>{$('#printOne').disabled=!printPerson.value}
 $('#closePrint').onclick=()=>printOptions.close()
-$('#printOne').onclick=()=>printWitnesses(rows.filter(row=>row.id===printPerson.value))
+const output=(data,summary=false)=>excelMode?exportExcel(data,summary):printWitnesses(data,summary)
+$('#printOne').onclick=()=>output(rows.filter(row=>row.id===printPerson.value))
+$('#excelCurrent').onclick=()=>exportExcel([current])
 $('#printCurrent').onclick=()=>printWitnesses([current])
-$('#printAll').onclick=()=>printWitnesses(rows)
-$('#printList').onclick=()=>printWitnesses(rows,true)
+$('#printAll').onclick=()=>output(rows)
+$('#printList').onclick=()=>output(rows,true)
 
 function clearReport(){
  document.body.classList.remove('printing')
  $('#printReport')?.remove()
 }
 window.addEventListener('afterprint',clearReport)
-function printWitnesses(selected,summary=false){
- if(!selected.length||busy)return
+function confirmSaved(action){
  const changed=dialog.open&&($('#comment').value.trim()||$('#next').value!==(current.next||'')||$('#status').value!==current.status)
- if((changed||drafts.size)&&!confirm('Des modifications ne sont pas enregistrées. Imprimer uniquement les données enregistrées ?'))return
+ return (!changed&&!drafts.size)||confirm('Des modifications ne sont pas enregistrées. '+action+' uniquement les données enregistrées ?')
+}
+
+async function exportExcel(selected,summary=false){
+ if(!selected.length||busy||exporting||!confirmSaved('Exporter'))return
+ const message=dialog.open?$('#warning'):$('#exportMessage')
+ exporting=true
+ message.textContent='Préparation du fichier Excel…'
+ try{
+  const {downloadWorkbook}=await import('./export-temoins.js?v=1')
+  await downloadWorkbook(selected,summary,{fullName,witnessDetails,entries})
+  message.textContent='Téléchargement lancé.'
+ }catch{
+  message.textContent='Export impossible. Réessayez après avoir actualisé la page.'
+ }finally{exporting=false}
+}
+
+function printWitnesses(selected,summary=false){
+ if(!selected.length||busy||!confirmSaved('Imprimer'))return
  clearReport()
  const report=add(document.body,'div')
  report.id='printReport'
