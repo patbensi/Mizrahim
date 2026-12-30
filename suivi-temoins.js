@@ -123,12 +123,14 @@ function nextAction(cell,row){
 }
 function draw(){
  const body=$('.grid>table>tbody'),term=clean($('#search').value.trim()),filter=$('#filter').value
+ const country=clean($('#countryFilter').value)
  const expanded=new Set([...body.querySelectorAll('details[open]')].map(el=>el.dataset.id))
  body.replaceChildren()
  let n=0
  for(const row of rows){
   const d=row.data
   if(filter&&row.status!==filter)continue
+  if(country&&country!==(clean((d.pays_exil||'').trim())||'missing'))continue
   const list=entries(row)
   if(!clean([...Object.values(d),...list.flatMap(item=>[item.author,item.text]),row.next,row.status].join(' ')).includes(term))continue
   const tr=add(body,'tr'),td=add(tr,'td',date(row.date))
@@ -291,7 +293,7 @@ function exit(){
  previewReply()
  rows=[];current=null;dialog.close()
  for(const key of ['#details','#witnessName','#history','.grid>table>tbody','#feedback','#count'])$(key).replaceChildren()
- $('dialog form').reset();$('#search').value='';$('#filter').value=''
+ $('dialog form').reset();$('#search').value='';$('#filter').value='';$('#countryFilter').value=''
  $('main').hidden=$('#logout').hidden=true
  officeLogin()
 }
@@ -342,7 +344,7 @@ $('#refresh').onclick=()=>{
  drafts.clear()
  load()
 }
-$('#search').oninput=$('#filter').onchange=draw
+$('#search').oninput=$('#filter').onchange=$('#countryFilter').onchange=draw
 window.onpageshow=e=>{if(e.persisted)location.reload()}
 setInterval(()=>{if(!document.hidden&&!$('main').hidden&&!drafts.size&&!document.activeElement?.matches('select.badge,.next-action'))load()},60000)
 load()
