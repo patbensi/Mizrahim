@@ -27,6 +27,14 @@ select.badge{cursor:pointer;font-weight:600;min-height:36px;border:1px solid tra
 select.badge:hover,select.badge:focus-visible{border-color:currentColor}
 select.badge:disabled{cursor:wait;opacity:.65}
 @media(max-width:650px){select.badge{font-size:16px;min-height:44px}}
+.next-action{display:block;margin:0;min-height:60px;min-width:155px;line-height:1.4;padding:8px 10px;background:#fffcf8}
+.next-action:focus{outline:2px solid var(--wine);outline-offset:1px;background:white}
+.next-action:read-only{cursor:wait}
+.action-message{color:var(--wine);margin-top:4px;white-space:normal}
+.action-message:empty{display:none}
+@media(max-width:650px){.next-action{font-size:16px;margin-top:4px}}
+#commentAuthor{display:block;margin-top:6px;width:100%;max-width:320px;font-size:16px}
+.timeline .author{display:block;color:var(--wine);font-size:14px;margin-bottom:3px}
 #history{max-height:280px;overflow:auto}
 .log-row>td{max-width:none;white-space:normal;min-width:0;border-bottom:2px solid #d7c4af;background:#fffaf3;padding:10px 14px}
 .log-row summary{cursor:pointer;color:var(--wine);font-weight:600}
@@ -47,13 +55,18 @@ details[open]+.comment-preview{display:none}
 <body><div hidden id="demo">Aperçu local · Données fictives · Modifications temporaires</div>
 <header><b>MIZRAHIM</b><a href="/validation.html">Validation des photos</a><button id="logout" hidden>Déconnexion</button></header>
 <form id="access" hidden method="post"><h2>Appel à témoins</h2><p>Accès réservé à l’équipe Mizrahim</p><label>Mot de passe commun<input id="password" type="password" autocomplete="current-password" maxlength="256" required></label><button class="primary">Se connecter</button><p role="alert"></p></form>
-<main hidden><h1>Appel à témoins</h1><p class="muted">Suivi confidentiel · Cliquez sur un nom pour consulter la fiche et ajouter vos commentaires. Cliquez sur un statut pour le modifier directement.</p>
+<main hidden><h1>Appel à témoins</h1><p class="muted">Suivi confidentiel · Cliquez sur un nom pour consulter la fiche et ajouter vos commentaires. Modifiez le statut ou la prochaine action dans le tableau. Quittez la case pour enregistrer.</p>
 <nav><input type="search" id="search" placeholder="Nom, pays, langue, téléphone…" aria-label="Rechercher"><select id="filter" aria-label="Statut"><option value="">Tous les statuts</option></select><button id="refresh">Actualiser</button><span id="count" role="status"></span></nav>
 <div class="grid"><table><thead><tr><th>Reçu le</th><th>Témoin</th><th>Origine / exil</th><th>Statut</th><th>Prochaine action</th></tr></thead><tbody></tbody></table></div><p id="feedback" role="status">Chargement…</p>
 <dialog><div class="line"><h2>Fiche du témoin</h2><button id="close">Fermer</button></div><h3 id="witnessName"></h3>
 <section id="journal" aria-labelledby="journalTitle">
 <h3 id="journalTitle">Historique des commentaires</h3>
 <div id="history"></div>
+<label for="commentAuthor">Votre prénom <small>Obligatoire pour ajouter un commentaire</small></label>
+<select id="commentAuthor" form="edit" autocomplete="off">
+<option value="">Choisissez votre prénom</option>
+<option>Raphaël</option><option>Georges</option><option>Lullah</option><option>Valérie</option><option>Patrick</option>
+</select>
 <label for="comment">Nouveau commentaire</label>
 <textarea form="edit" id="comment" maxlength="5000" placeholder="Compte rendu d’un appel, rendez-vous, documents reçus…" dir="auto"></textarea>
 <div class="line"><small>Interne à l’équipe · Date et heure automatiques</small><button type="submit" form="edit" id="addComment" disabled>Ajouter le commentaire</button></div>
@@ -65,4 +78,4 @@ details[open]+.comment-preview{display:none}
 <div id="previewReply" hidden><strong id="replySubject"></strong><p id="replyBody" style="white-space:pre-line"></p>
 <button type="button" id="draft">Télécharger le brouillon (.eml)</button><p class="muted">Vérifiez l’expéditeur contact@mizrahim.org dans votre messagerie avant l’envoi.</p></div></details>
 <form id="edit"><label>Statut <select id="status"></select></label><label>Prochaine action<textarea id="next" maxlength="5000"></textarea></label><div class="line"><button type="button" id="remove">Supprimer la fiche entière</button><button class="primary">Enregistrer</button></div></form></dialog>
-</main><script src="reponse-temoins.js"></script><script src="suivi-temoins.js?v=12"></script></body></html>
+</main><script src="reponse-temoins.js"></script><script src="suivi-temoins.js?v=14"></script></body></html>

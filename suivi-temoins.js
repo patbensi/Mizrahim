@@ -32,7 +32,9 @@ function historyTable(box,list,row){
  const body=add(table,'tbody')
  for(const item of list){
   const line=add(body,'tr')
-  const stamp=add(line,'td',item.at?date(item.at):'Date inconnue')
+  const stamp=add(line,'td')
+  if(item.author)add(stamp,'strong',item.author,'author')
+  add(stamp,'span',item.at?date(item.at):'Date inconnue')
   deleteButton(stamp,row,item)
   add(line,'td',item.text).dir='auto'
  }
@@ -64,6 +66,61 @@ async function changeStatus(row,select){
   if(select.isConnected)feedback.scrollIntoView({block:'nearest'})
  }
 }
+const drafts=new Map()
+function nextAction(cell,row){
+ const field=add(cell,'textarea',undefined,'next-action')
+ const message=add(cell,'small','','action-message')
+ message.setAttribute('role','status')
+ field.setAttribute('aria-label','Prochaine action de '+row.data.prenom_temoin+' '+row.data.nom_temoin)
+ field.dir='auto'
+ field.rows=2
+ field.maxLength=5000
+ field.placeholder='Ajouter une action…'
+ field.value=drafts.get(row.id)??row.next??''
+ field.readOnly=busy
+ if(drafts.has(row.id))message.textContent='Modification non enregistrée'
+ field.oninput=()=>{
+  message.textContent=''
+  if(field.value===row.next)drafts.delete(row.id)
+  else drafts.set(row.id,field.value)
+ }
+ field.onkeydown=e=>{
+  if(e.isComposing)return
+  if(e.key==='Escape'){
+   field.value=row.next
+   drafts.delete(row.id)
+   message.textContent=''
+   field.blur()
+  }else if(e.key==='Enter'&&!e.shiftKey){
+   e.preventDefault()
+   field.blur()
+  }
+ }
+ field.onblur=async()=>{
+  if(busy||field.value===row.next||!field.isConnected)return
+  const {id,rev,status}=row
+  const next=field.value
+  drafts.set(id,next)
+  setBusy(true)
+  message.textContent='Enregistrement…'
+  try{
+   const r=await post('witnesses',{id,rev,status,next,comment:''})
+   if(r.status===401)return exit()
+   if(r.status===409){
+    message.textContent='Fiche modifiée ailleurs. Copiez votre texte puis actualisez.'
+    return
+   }
+   if(!r.ok)throw Error()
+   Object.assign(row,await r.json())
+   version++
+   drafts.delete(id)
+   message.textContent='Action enregistrée'
+   if(!field.isConnected)draw()
+  }catch{
+   message.textContent='Enregistrement non confirmé. Cliquez dans la case puis réessayez.'
+  }finally{setBusy(false)}
+ }
+}
 function draw(){
  const body=$('.grid>table>tbody'),term=clean($('#search').value.trim()),filter=$('#filter').value
  const expanded=new Set([...body.querySelectorAll('details[open]')].map(el=>el.dataset.id))
@@ -73,7 +130,7 @@ function draw(){
   const d=row.data
   if(filter&&row.status!==filter)continue
   const list=entries(row)
-  if(!clean([...Object.values(d),...list.map(item=>item.text),row.next,row.status].join(' ')).includes(term))continue
+  if(!clean([...Object.values(d),...list.flatMap(item=>[item.author,item.text]),row.next,row.status].join(' ')).includes(term))continue
   const tr=add(body,'tr'),td=add(tr,'td',date(row.date))
   if(!row.forwarded)add(td,'small','Envoi par e-mail à vérifier')
   if(row.ack)add(td,'small','Réponse envoyée · '+row.ack.language.toUpperCase())
@@ -88,7 +145,7 @@ function draw(){
   select.value=row.status
   select.disabled=busy
   select.onchange=()=>changeStatus(row,select)
-  add(tr,'td',row.next||'—')
+  nextAction(add(tr,'td'),row)
   n++
   const cell=add(add(body,'tr',undefined,'log-row'),'td')
   cell.colSpan=5
@@ -96,12 +153,12 @@ function draw(){
   const label=list.length+' commentaire'+(list.length===1?'':'s')
   add(bar,'small',list.length?'Dernier commentaire':'Aucun commentaire')
   const link=add(bar,'button','+ Ajouter un commentaire')
-  link.onclick=()=>{openRow(row);$('#comment').focus()}
+  link.onclick=()=>{openRow(row);$('#commentAuthor').focus()}
   if(!list.length)continue
   const details=add(cell,'details')
   details.dataset.id=row.id
   details.open=expanded.has(row.id)
-  add(details,'summary',label+' · '+(list[0].at?date(list[0].at):'Date inconnue'))
+  add(details,'summary',label+' · '+(list[0].author?list[0].author+' · ':'')+(list[0].at?date(list[0].at):'Date inconnue'))
   historyTable(add(details,'div'),list,row)
   const preview=add(cell,'div',undefined,'comment-preview')
   add(preview,'div',list[0].text,'latest').dir='auto'
@@ -113,13 +170,25 @@ function draw(){
 let busy=false
 function setBusy(value){
  busy=value
+ for(const field of document.querySelectorAll(".next-action"))field.readOnly=value
  for(const button of document.querySelectorAll('.remove-comment,select.badge'))button.disabled=value
  $('#comment').disabled=value
- $('#addComment').disabled=value||!$('#comment').value.trim()
+ $('#commentAuthor').disabled=value
+ syncComment()
  for(const selector of ['#remove','#close','dialog .primary'])$(selector).disabled=value
 }
-$('#comment').oninput=()=>{
- $('#addComment').disabled=busy||!$('#comment').value.trim()
+function syncComment(){
+ const author=$('#commentAuthor')
+ author.required=!!$('#comment').value.trim()
+ $('#addComment').disabled=busy||!author.required||!author.value
+}
+function resetComment(){
+ $('#comment').value=''
+ $('#commentAuthor').value=''
+ syncComment()
+}
+$('#commentAuthor').onchange=$('#comment').oninput=()=>{
+ syncComment()
  $('#saved').textContent=''
 }
 dialog.oncancel=e=>{if(busy)e.preventDefault()}
@@ -210,14 +279,14 @@ function openRow(row){
  $('#witnessName').textContent=d.prenom_temoin+' '+d.nom_temoin
  historyTable($('#history'),entries(row),row)
  $('#history').scrollTop=0
- $('#comment').value=''
- $('#addComment').disabled=true
+ resetComment()
  $('#saved').textContent=''
  for(const k of ['next','status'])$('#'+k).value=row[k]
  $('#warning').textContent=''
  dialog.showModal();dialog.scrollTop=0
 }
 function exit(){
+ drafts.clear()
  $('#replyLang').value=''
  previewReply()
  rows=[];current=null;dialog.close()
@@ -249,7 +318,7 @@ async function load(){
   if(r.status===401)return exit()
   if(!r.ok)throw Error()
   const data=await r.json()
-  if(!busy&&!dialog.open&&before===version){$('main').hidden=$('#logout').hidden=false;$('#access').hidden=true;rows=data;draw();$('#feedback').textContent=''}
+  if(!busy&&!dialog.open&&!drafts.size&&!document.activeElement?.matches('.next-action')&&before===version){$('main').hidden=$('#logout').hidden=false;$('#access').hidden=true;rows=data;draw();$('#feedback').textContent=''}
  }catch{if($('main').hidden){exit();$('#access [role=alert]').textContent='Service indisponible. Réessayez.'};$('#feedback').textContent='Actualisation indisponible. Réessayez.'}
  finally{loading=false}
 }
@@ -257,9 +326,11 @@ const post=(op,data)=>fetch(api+op,{method:'POST',headers:{'Content-Type':'appli
 $('dialog form').onsubmit=async e=>{
  e.preventDefault()
  if(busy)return
+ syncComment()
+ if(!$('#commentAuthor').reportValidity())return
  setBusy(true)
  try{
-  const fields={status:$('#status').value,comment:$('#comment').value.trim(),next:$('#next').value}
+  const fields={author:$('#commentAuthor').value,status:$('#status').value,comment:$('#comment').value.trim(),next:$('#next').value}
   const r=await post('witnesses',{id:current.id,rev:current.rev,...fields})
   if(r.status===401)return exit()
   if(r.status===409){$('#warning').textContent='Fiche modifiée ailleurs. Copiez vos notes, fermez et actualisez avant de réessayer.';return}
@@ -268,7 +339,7 @@ $('dialog form').onsubmit=async e=>{
   version++
   draw()
   $('#warning').textContent=''
-  $('#comment').value=''
+  resetComment()
   if(e.submitter===$('#addComment')){
    historyTable($('#history'),entries(current),current)
    $('#history').scrollTop=0
@@ -283,8 +354,13 @@ $('#logout').onclick=async()=>{
  catch{$('#feedback').textContent='Déconnexion non confirmée.'}
 }
 $('#close').onclick=()=>dialog.close()
-$('#refresh').onclick=load
+$('#refresh').onclick=()=>{
+ if(busy||loading)return
+ if(drafts.size&&!confirm('Abandonner les modifications non enregistrées des prochaines actions et actualiser ?'))return
+ drafts.clear()
+ load()
+}
 $('#search').oninput=$('#filter').onchange=draw
 window.onpageshow=e=>{if(e.persisted)location.reload()}
-setInterval(()=>{if(!document.hidden&&$('#access').hidden&&!document.activeElement?.matches('select.badge'))load()},60000)
+setInterval(()=>{if(!document.hidden&&$('#access').hidden&&!drafts.size&&!document.activeElement?.matches('select.badge,.next-action'))load()},60000)
 load()
