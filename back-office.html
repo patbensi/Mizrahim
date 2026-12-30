@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Back-office · MIZRAHIM</title>
+<style id="portal-style">
+*{box-sizing:border-box}
+body{margin:0;background:#faf6ef;color:#38262a;font:16px/1.5 system-ui;min-height:100vh}
+main{max-width:850px;margin:auto;padding:clamp(32px,7vh,76px) 20px;text-align:center}
+img{width:min(295px,76%)}h1{font:normal 28px Georgia;color:#76172e;margin:14px 0 36px}
+form,a{background:#fffdf9;padding:clamp(23px,4vw,36px);border:1px solid #e4d6c6;border-radius:16px;box-shadow:0 10px 34px #5111280d;text-align:left}
+form{max-width:410px;margin:auto}label{font-weight:600}input,button{font:inherit;border-radius:8px;padding:12px}
+input{display:block;margin:9px 0 18px;width:100%;border:1px solid #baa79b}
+button{cursor:pointer;background:#801930;color:white;font-weight:600;width:100%;border:none}
+button:disabled{opacity:.6}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+a{color:inherit;text-decoration:none;border-top:4px solid #851932}
+a:hover,a:focus-visible{background:white;box-shadow:0 10px 35px #55142622}
+svg{display:block;width:36px;height:36px;fill:none;stroke:#881b36;stroke-width:1.6;stroke-linejoin:round}
+strong{display:block;font: bold 24px Georgia;color:#76172e;margin:22px 0 10px}
+span{display:block;color:#801930;font-weight:600;margin-top:24px}
+#notice{color:#81132c}
+@media(max-width:670px){nav{grid-template-columns:1fr}strong{margin-top:12px}span{margin-top:12px}}
+</style>
+<style>
+header.office{--ink:#68152c;--sand:linear-gradient(180deg,#e2c6af,#f4e5d6 45%,#fff9ef);background:var(--sand);border-top:5px solid var(--ink);border-bottom:2px solid var(--ink);box-shadow:0 5px 16px #68152c1a;padding:22px 3.5% 18px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px 10px;color:var(--ink)}
+.office [hidden]{display:none}
+.office a,.office button{background:none;box-shadow:none;border:none;border-radius:0;padding:0;color:inherit;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px;font:600 14px system-ui;width:auto;min-height:40px}
+.office .brand{grid-column:2;grid-row:1;flex-direction:column;gap:10px}
+.office .brand img{width:clamp(220px,27vw,300px);height:auto;display:block}
+.office small{display:flex;align-items:center;gap:12px;font:700 12px Georgia;letter-spacing:.22em;text-transform:uppercase}
+.office small:before,.office small:after{content:"";height:1px;width:42px;background:#9a643d}
+.office .home{grid-column:1;grid-row:1;justify-self:start}
+.office #logout{grid-column:3;grid-row:1;justify-self:end}
+.office svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.office .tools{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;width:min(100%,600px);justify-self:center;gap:12px}
+.office .tools[hidden]{display:none}
+.office .tools a{padding:11px 8px;font:700 18px/1.25 Georgia;text-align:center;background:var(--sand);border-radius:10px;box-shadow:0 3px 5px #52182530,0 1px 2px #52182514}
+.office .tools a[aria-current]{background:linear-gradient(#92233f,#68152c);color:#fff9ef}
+.office .tools a:hover{box-shadow:0 3px 9px #5218254d}
+.office .home:hover,.office #logout:hover{text-decoration:underline;text-underline-offset:4px}
+#panel>h1{display:inline-block;margin-right:20px}
+.gallery-link{display:inline-block;font-weight:600}
+@media(max-width:680px){
+ header.office{grid-template-columns:1fr 1fr;padding:16px 12px 12px;gap:6px}
+ .office .brand{grid-column:1/-1}
+ .office .home,.office #logout{grid-row:2;font-size:13px}
+ .office #logout{grid-column:2}
+ .office .tools{gap:8px}
+ .office .tools a{font-size:16px;gap:6px;padding:9px 5px;text-wrap:balance}
+ .office small{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header class="office">
+<a class="brand" href="/back-office.html"><img src="/mizrahim-bordeaux.png" alt="MIZRAHIM"><small>Back-office</small></a>
+<a class="home" hidden href="/back-office.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Accueil</a>
+<button id="logout" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg>Déconnexion</button>
+<div class="tools" role="navigation" aria-label="Outils de gestion" hidden>
+<a href="?vue=photos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m2 18 5-4 3 2 6-7 6 7"/></svg>Validation des photos</a>
+<a href="?vue=temoins"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg>Gestion des témoins</a>
+</div>
+</header>
+<main>
+<h1>Connexion</h1>
+<form hidden method="post" id="login">
+<label>Mot de passe de l’équipe<input type="password" id="password" autocomplete="current-password" required maxlength="256"></label>
+<button>Se connecter</button>
+</form>
+<section id="menu" hidden>
+<nav>
+<a href="?vue=photos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m2 18 5-4 3 2 6-7 6 7"/></svg>
+<strong>Validation des photos</strong>Vérifier les photos et leurs légendes avant publication dans la photothèque.<span>Voir les photos →</span></a>
+<a href="?vue=temoins"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg>
+<strong>Gestion des témoins</strong>Consulter les demandes, ajouter des commentaires et suivre les prochaines actions.<span>Voir le tableau →</span></a>
+</nav>
+
+</section>
+<p role="status" id="notice">Vérification de la connexion…</p>
+</main>
+<template id="photos">
+<style>
+*{box-sizing:border-box}body{margin:0;}#panel,#service:not(:empty){margin:auto;max-width:1280px;padding:0 4vw 4vw}body{background:#faf6ef;color:#312523;font:16px/1.5 system-ui}header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #d6c6b7;padding-bottom:16px}b,a,h1{color:#861831}b{font: bold 24px Georgia;letter-spacing:3px}h1{font:clamp(34px,5vw,56px) Georgia;margin:30px 0 6px}button,select,textarea{font:inherit;border:1px solid #d6c6b7;border-radius:7px;background:white;padding:10px 15px;color:inherit}button{cursor:pointer}button.primary{background:#861831;color:white}button:disabled{opacity:.5}article{display:grid;grid-template-columns:55% 45%;background:white;margin:22px 0;border-radius:12px;overflow:hidden;border:1px solid #e0d6ca}article img{width:100%;height:100%;max-height:650px;object-fit:contain;background:#241e1b;cursor:zoom-in}section{padding:26px}h2{font:28px Georgia;margin:14px 0}p{white-space:pre-wrap;overflow-wrap:anywhere}textarea{width:100%;margin:7px 0 12px}small{color:#705d52}strong{color:#285744}dialog{border:none;background:#191615;max-width:98vw;padding:8px}dialog img{max-width:94vw;max-height:86vh;display:block}dialog::backdrop{background:#000b}dialog button{position:absolute;right:10px;top:10px}@media(max-width:750px){article{display:block}article img{max-height:48vh}}
+.versions{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:6px;background:#241e1b;color:white;padding:10px}
+.versions img{height:clamp(170px,24vw,400px)}
+.versions label{display:block;padding:14px 6px;cursor:pointer;font-size:15px}
+.versions label:has(:checked){background:#861831;border-radius:8px}
+.versions input{accent-color:#861831}
+
+[hidden]{display:none!important}input{font:inherit;border:1px solid #d6c6b7;border-radius:7px;padding:12px;width:100%;margin:7px 0 16px}input[type=radio]{width:auto;margin:0}#auth{max-width:470px;margin:9vh auto;background:white;border:1px solid #e0d6ca;border-radius:16px;box-shadow:0 12px 40px #5920160c}#auth h1{font-size:34px;margin:0}#auth button{width:100%;margin:4px 0}#code{letter-spacing:.25em;font-size:21px}article{scroll-margin:20px}section{min-width:0}h2{overflow-wrap:anywhere}#notice{color:#861831}button{min-height:44px}#panel nav span{display:block;width:100%}@media(max-width:750px){section{padding:18px}footer .primary{width:100%}.versions label{font-size:14px}.versions>div{min-width:0}article>img{display:block;height:auto}}
+.visitor-choice{padding:10px 14px;background:#faf2e8;border-inline-start:3px solid #8d1b36;border-radius:6px;color:#68152c;margin:12px 0}.visitor-choice b{display:block}
+</style>
+
+<p id="service" role="alert"></p>
+<div id="panel" hidden><h1>Photos de famille</h1><a class="gallery-link" href="/phototheque.html" target="_blank" rel="noopener">Photothèque ↗</a><p>Une validation publie la photo et sa légende dans la photothèque. Écarter une photo ou la remettre en attente la retire de la galerie.</p>
+<nav><select aria-label="Filtrer"><option value="en attente">En attente</option><option value="validée">Validées</option><option value="écartée">Écartées</option><option value="">Toutes</option></select><button id="refresh">Actualiser</button><span role="status"></span></nav>
+<main></main><dialog><button>Fermer</button><img alt="Agrandissement"></dialog>
+<template><article><img tabindex="0" alt="Photo de famille à examiner"><section><small></small><h2></h2><strong></strong><div class="visitor-choice"><b>Choix du visiteur</b><span></span></div><label>Lieu de la prise de vue (public)<input class="city" maxlength="100" dir="auto" style="width:100%;margin:7px 0 16px;padding:10px;font:inherit"></label><label>Date ou période de la photo (publique)<input class="period" maxlength="60" placeholder="novembre 1949, vers 1950…" style="width:100%;margin:7px 0 16px;padding:10px;font:inherit"></label><label>Votre souvenir · légende publique (facultative)<textarea dir="auto" maxlength="2500" rows="5" placeholder="Légende sous la photo…"></textarea></label><label>Nom de famille public (facultatif)<input class="family" maxlength="120" dir="auto" style="width:100%;margin:7px 0 16px;padding:10px;font:inherit;border:1px solid #d6c6b7;border-radius:7px"></label><footer><button class="primary">Valider la photo</button><button>Écarter</button><button>Remettre en attente</button></footer></section></article></template>
+</div>
+</template>
+<template id="temoins">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ef;color:#302526;font:15px/1.5 system-ui;--wine:#801930;--line:#e4d8c9}header,nav,.line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{padding:18px 4%;background:#fffaf1;border-top:4px solid var(--wine);border-bottom:1px solid var(--line)}header b{font:26px Georgia;letter-spacing:4px;color:var(--wine);margin-right:auto}main{width:93%;margin:36px auto}a,button{color:var(--wine);cursor:pointer}a{text-underline-offset:4px}button,input,textarea,select{background:white;border:1px solid #d6c6b7;border-radius:8px;font:inherit;padding:9px 13px}button:hover{border-color:var(--wine)}h1,h2{font:normal clamp(30px,4vw,48px) Georgia;color:var(--wine);margin:0}h2{font-size:30px}small,.muted{color:#705e55;font-size:13px}small{display:block;margin-top:4px}nav{margin:22px 0 15px;gap:10px}input{width:min(100%,310px)}#count{margin-left:auto}.grid{overflow:auto;background:white;border-radius:12px;border:1px solid var(--line);max-height:68vh}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th,td{padding:15px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{position:sticky;top:0;background:#efe3d5;color:#64192c;font-weight:600;white-space:nowrap}td{min-width:120px;max-width:245px;overflow-wrap:anywhere}td:nth-child(2){min-width:168px}td:nth-child(4){min-width:165px}td:nth-last-child(-n+2){min-width:150px;white-space:pre-wrap}tr:hover{background:#fffbf6}.link{border:none;background:none;text-align:left;padding:0;font: bold 17px Georgia;text-decoration:underline;text-underline-offset:4px}.badge{display:inline-block;padding:4px 10px;border-radius:16px;background:#f8e9dc;color:#863c16;font-size:13px}.s1,.s2{background:#e8eef5;color:#274d68}.s3{background:#dfefe5;color:#22563b}.s5{background:#eee;color:#555}
+dialog{border:none;border-radius:16px;width:min(760px,96%);padding:24px;color:inherit;max-height:92dvh}dialog::backdrop{background:#321c2380}.line{justify-content:space-between}dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px;background:#faf6ef;border-radius:10px}dt{font-size:13px;color:#705e55}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}label{display:block;margin:13px 0;font-weight:600}textarea{width:100%;display:block;min-height:84px;resize:vertical;font-weight:400;margin-top:5px}.primary{background:var(--wine);color:white}#demo{background:#f3e2be;padding:8px;text-align:center}#feedback,#warning{color:#8a1731}button:disabled{opacity:.6}
+@media(max-width:650px){main{margin:20px auto}td,th{padding:10px}dl{grid-template-columns:1fr}header b{width:100%}#count{margin:0}dialog{padding:14px}}
+[hidden]{display:none!important}
+#witnessName{font:700 23px Georgia;color:var(--wine);overflow-wrap:anywhere}
+#journal{border-block:1px solid var(--line);padding:16px 0;margin-bottom:22px}
+#journal h3{margin:0 0 12px}
+#journal textarea{margin-bottom:12px}
+#addComment{background:var(--wine);color:white}
+#saved{color:#245b44}
+#journal p:empty{display:none}
+.timeline{table-layout:fixed;font-size:14px}
+.timeline th{position:static;padding:9px 12px}
+.timeline th:first-child{width:145px}
+.timeline td{min-width:0;max-width:none;padding:10px 12px;white-space:pre-wrap}
+.timeline td:first-child{color:#705e55;font-variant-numeric:tabular-nums;font-size:13px}
+.remove-comment{display:block;margin-top:6px;padding:7px 9px;border:1px solid #bc8490;background:#fff5f5;color:var(--wine);font-size:13px;font-weight:600}
+.remove-comment:hover,.remove-comment:focus-visible{background:var(--wine);color:white}
+.comment-preview{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.comment-preview .latest{flex:1 1 220px;min-width:0}
+select.badge{cursor:pointer;font-weight:600;min-height:36px;border:1px solid transparent;padding:6px 10px;border-radius:18px}
+select.badge:hover,select.badge:focus-visible{border-color:currentColor}
+select.badge:disabled{cursor:wait;opacity:.65}
+@media(max-width:650px){select.badge{font-size:16px;min-height:44px}}
+.next-action{display:block;margin:0;min-height:60px;min-width:155px;line-height:1.4;padding:8px 10px;background:#fffcf8}
+.next-action:focus{outline:2px solid var(--wine);outline-offset:1px;background:white}
+.next-action:read-only{cursor:wait}
+.action-message{color:var(--wine);margin-top:4px;white-space:normal}
+.action-message:empty{display:none}
+@media(max-width:650px){.next-action{font-size:16px;margin-top:4px}}
+#commentAuthor{display:block;margin-top:6px;width:100%;max-width:320px;font-size:16px}
+.timeline .author{display:block;color:var(--wine);font-size:14px;margin-bottom:3px}
+#history{max-height:280px;overflow:auto}
+.log-row>td{max-width:none;white-space:normal;min-width:0;border-bottom:2px solid #d7c4af;background:#fffaf3;padding:10px 14px}
+.log-row summary{cursor:pointer;color:var(--wine);font-weight:600}
+.log-row .timeline{margin-top:10px}
+.latest{white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
+details[open]+.comment-preview{display:none}
+@media(max-width:650px){
+.timeline th:first-child{width:104px}
+.timeline :is(th,td){padding:8px 5px}
+.grid>table,.grid>table>tbody,.grid>table>tbody>tr,.grid>table>tbody>tr>td{display:block;width:100%;max-width:none;min-width:0}
+.grid>table>thead{display:none}
+.grid>table>tbody>tr:not(.log-row)>td{padding:4px 12px;border:0}
+.grid>table>tbody>tr:not(.log-row)>td:first-child{padding-top:14px}
+.grid>table>tbody>tr:not(.log-row)>td:last-child:not([colspan]){padding-bottom:12px}
+.grid>table>tbody>tr:not(.log-row)>td:last-child:not([colspan]):before{content:'Prochaine action · ';color:#705e55}
+}
+</style>
+<div hidden id="demo">Aperçu local · Données fictives · Modifications temporaires</div>
+
+<p id="service" role="alert"></p>
+<main hidden><h1>Appel à témoins</h1><p class="muted">Suivi confidentiel · Cliquez sur un nom pour consulter la fiche et ajouter vos commentaires. Modifiez le statut ou la prochaine action dans le tableau. Quittez la case pour enregistrer.</p>
+<nav><input type="search" id="search" placeholder="Nom, pays, langue, téléphone…" aria-label="Rechercher"><select id="filter" aria-label="Statut"><option value="">Tous les statuts</option></select><button id="refresh">Actualiser</button><span id="count" role="status"></span></nav>
+<div class="grid"><table><thead><tr><th>Reçu le</th><th>Témoin</th><th>Origine / exil</th><th>Statut</th><th>Prochaine action</th></tr></thead><tbody></tbody></table></div><p id="feedback" role="status">Chargement…</p>
+<dialog><div class="line"><h2>Fiche du témoin</h2><button id="close">Fermer</button></div><h3 id="witnessName"></h3>
+<section id="journal" aria-labelledby="journalTitle">
+<h3 id="journalTitle">Historique des commentaires</h3>
+<div id="history"></div>
+<label for="commentAuthor">Votre prénom <small>Obligatoire pour ajouter un commentaire</small></label>
+<select id="commentAuthor" form="edit" autocomplete="off">
+<option value="">Choisissez votre prénom</option>
+<option>Raphaël</option><option>Georges</option><option>Lullah</option><option>Valérie</option><option>Patrick</option>
+</select>
+<label for="comment">Nouveau commentaire</label>
+<textarea form="edit" id="comment" maxlength="5000" placeholder="Compte rendu d’un appel, rendez-vous, documents reçus…" dir="auto"></textarea>
+<div class="line"><small>Interne à l’équipe · Date et heure automatiques</small><button type="submit" form="edit" id="addComment" disabled>Ajouter le commentaire</button></div>
+<p id="saved" role="status"></p><p id="warning" role="alert"></p>
+</section>
+<div id="details"></div>
+<details id="reply"><summary style="cursor:pointer;color:var(--wine)">Préparer une réponse</summary>
+<label>Langue du message <select id="replyLang"><option value="">Choisir la langue</option><option value="fr">Français</option><option value="en">English</option><option value="he">עברית</option></select></label>
+<div id="previewReply" hidden><strong id="replySubject"></strong><p id="replyBody" style="white-space:pre-line"></p>
+<button type="button" id="draft">Télécharger le brouillon (.eml)</button><p class="muted">Vérifiez l’expéditeur contact@mizrahim.org dans votre messagerie avant l’envoi.</p></div></details>
+<form id="edit"><label>Statut <select id="status"></select></label><label>Prochaine action<textarea id="next" maxlength="5000"></textarea></label><div class="line"><button type="button" id="remove">Supprimer la fiche entière</button><button class="primary">Enregistrer</button></div></form></dialog>
+</main>
+</template>
+<script src="/reponse-temoins.js"></script>
+<script src="/back-office.js?v=2"></script>
+</body></html>

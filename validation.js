@@ -6,37 +6,14 @@ function visitorChoice(x){
 }
 const $=s=>document.querySelector(s),filter=$('select'),msg=$('nav [role=status]'),zoom=$('dialog')
 zoom.querySelector('button').onclick=()=>zoom.close()
-const auth=$('#auth'),panel=$('#panel'),notice=$('#notice'),logout=$('#logout')
+const panel=$('#panel'),logout=$('#logout')
 const api='/api/validation?op='
 const target=location.hash.slice(1)
 function show(connected){
- panel.hidden=logout.hidden=!connected;auth.hidden=connected
- if(!connected){zoom.close();zoom.querySelector('img').removeAttribute('src');$('main').replaceChildren()}
+ panel.hidden=logout.hidden=!connected
+ if(!connected){officeLogin();zoom.close();zoom.querySelector('img').removeAttribute('src');$('main').replaceChildren()}
 }
 const post=(op,body)=>fetch(api+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-$('#back').onclick=()=>{$('#request').hidden=false;$('#login').hidden=true;notice.textContent=''}
-for(const op of ['request','login']){
- const form=$('#'+op)
- form.onsubmit=async e=>{
-  e.preventDefault()
-  const button=form.querySelector('button')
-  button.disabled=true;notice.textContent='Vérification…'
-  try{
-   const r=await post(op,op==='request'?{email:$('#email').value}:{code:$('#code').value})
-   if(r.status===401){notice.textContent='Code invalide ou expiré. Vérifie le dernier code reçu.';return}
-   if(!r.ok)throw Error()
-   if(op==='request'){
-    form.hidden=true;$('#login').hidden=false;$('#code').value='';$('#code').focus()
-    notice.textContent='Si cette adresse est autorisée, tu recevras un code valable 10 minutes. Attends 90 secondes avant une nouvelle demande.'
-   }else{$('#back').click();form.reset();await load(true)}
-  }catch{notice.textContent='Connexion indisponible. Réessaie dans un instant.'}
-  finally{button.disabled=false}
- }
-}
-logout.onclick=async()=>{
- try{if(![204,401].includes((await post('logout',{})).status))throw Error();location.replace('/validation.html')}
- catch{msg.textContent='Déconnexion non confirmée. Réessaie.'}
-}
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 async function load(first=false){
  msg.textContent='Chargement…'
@@ -45,7 +22,7 @@ async function load(first=false){
  if(r.status===401){show(false);return}
  if(!r.ok)throw Error()
  const all=await r.json()
- if(location.search==='?suivi=temoins'){location.replace('/suivi-temoins.html');return}
+ $('#service').textContent=''
  show(true)
  const selected=first===true&&all.find(x=>x.id===target)
  if(selected)filter.value=selected.status
@@ -113,7 +90,7 @@ async function load(first=false){
  }
  }
  const r=await post('decision',{id:x.id,rev:x.rev,status,restored,city:find('.city').value.trim(),period:find('.period').value.trim(),caption:input.value.trim(),familyName:find('.family').value.trim(),jpeg})
- if(r.status===401){show(false);notice.textContent='Session expirée. Reconnecte-toi.';return}
+ if(r.status===401){show(false);return}
  if(r.status===409){feedback.textContent='Cette fiche a changé. Actualise la liste avant de réessayer.';return}
  if(!r.ok)throw Error()
  x.rev=(await r.json()).rev;x.status=status
@@ -137,7 +114,7 @@ async function load(first=false){
  if(selected)document.getElementById(target)?.scrollIntoView()
  }catch{
  const error='Chargement impossible. Actualise la page.'
- if(panel.hidden){show(false);notice.textContent=error}else msg.textContent=error
+ if(panel.hidden){$('#service').textContent=error}else msg.textContent=error
  }
 }
 filter.onchange=load;$('#refresh').onclick=load;load(true)

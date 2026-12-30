@@ -293,21 +293,7 @@ function exit(){
  for(const key of ['#details','#witnessName','#history','.grid>table>tbody','#feedback','#count'])$(key).replaceChildren()
  $('dialog form').reset();$('#search').value='';$('#filter').value=''
  $('main').hidden=$('#logout').hidden=true
- $('#access').hidden=false;$('#password').focus()
-}
-$('#access').onsubmit=async e=>{
- e.preventDefault()
- const button=$('#access button'),message=$('#access [role=alert]')
- button.disabled=true;message.textContent=''
- try{
-  const r=await post('witness-login',{password:$('#password').value})
-  $('#password').value=''
-  if(r.status===429){message.textContent='Trop de tentatives. Réessayez dans dix minutes.';return}
-  if(r.status===401){message.textContent='Mot de passe incorrect.';return}
-  if(r.status!==204)throw Error()
-  await load()
- }catch{message.textContent='Connexion indisponible. Réessayez.'}
- finally{button.disabled=false}
+ officeLogin()
 }
 async function load(){
  if(loading||busy||dialog.open)return
@@ -318,8 +304,8 @@ async function load(){
   if(r.status===401)return exit()
   if(!r.ok)throw Error()
   const data=await r.json()
-  if(!busy&&!dialog.open&&!drafts.size&&!document.activeElement?.matches('.next-action')&&before===version){$('main').hidden=$('#logout').hidden=false;$('#access').hidden=true;rows=data;draw();$('#feedback').textContent=''}
- }catch{if($('main').hidden){exit();$('#access [role=alert]').textContent='Service indisponible. Réessayez.'};$('#feedback').textContent='Actualisation indisponible. Réessayez.'}
+  if(!busy&&!dialog.open&&!drafts.size&&!document.activeElement?.matches('.next-action')&&before===version){$('main').hidden=$('#logout').hidden=false;$('#service').textContent='';rows=data;draw();$('#feedback').textContent=''}
+ }catch{if($('main').hidden){$('#service').textContent='Service indisponible. Réessayez.'};$('#feedback').textContent='Actualisation indisponible. Réessayez.'}
  finally{loading=false}
 }
 const post=(op,data)=>fetch(api+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
@@ -349,10 +335,6 @@ $('dialog form').onsubmit=async e=>{
  }catch{$('#warning').textContent='Enregistrement non confirmé. Réessayez.'}
  finally{setBusy(false);if($('#warning').textContent)$('#warning').scrollIntoView({block:'nearest'})}
 }
-$('#logout').onclick=async()=>{
- try{if(!(await post('witness-logout',{})).ok)throw Error();exit();location.reload()}
- catch{$('#feedback').textContent='Déconnexion non confirmée.'}
-}
 $('#close').onclick=()=>dialog.close()
 $('#refresh').onclick=()=>{
  if(busy||loading)return
@@ -362,5 +344,5 @@ $('#refresh').onclick=()=>{
 }
 $('#search').oninput=$('#filter').onchange=draw
 window.onpageshow=e=>{if(e.persisted)location.reload()}
-setInterval(()=>{if(!document.hidden&&$('#access').hidden&&!drafts.size&&!document.activeElement?.matches('select.badge,.next-action'))load()},60000)
+setInterval(()=>{if(!document.hidden&&!$('main').hidden&&!drafts.size&&!document.activeElement?.matches('select.badge,.next-action'))load()},60000)
 load()

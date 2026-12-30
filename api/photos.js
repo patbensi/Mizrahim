@@ -14,7 +14,7 @@ async function notifyModerator(folder,country,countryName,review){
    headers:{Authorization:'Bearer '+RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'photo-'+folder.split('/')[1]},
    body:JSON.stringify({from:MIZRAHIM_NOTIFY_FROM,to:['contact@mizrahim.org'],
     subject:'MIZRAHIM — Nouvelle photo à valider · '+place,
-    text:review?'Une photo vient d’être déposée ('+place+').\n\nOuvrir la fiche de validation sur ton téléphone ou ton ordinateur :\nhttps://www.mizrahim.org/validation.html#'+review:'Une photo vient d’être déposée dans Dropbox ('+place+').\n\nSur ton Mac, ouvre le module de validation après synchronisation de Dropbox.\nhttp://127.0.0.1:8758/\n\nLe serveur local doit être actif.'})
+    text:review?'Une photo vient d’être déposée ('+place+').\n\nOuvrir la fiche de validation sur ton téléphone ou ton ordinateur :\nhttps://www.mizrahim.org/back-office.html?vue=photos#'+review:'Une photo vient d’être déposée dans Dropbox ('+place+').\n\nSur ton Mac, ouvre le module de validation après synchronisation de Dropbox.\nhttp://127.0.0.1:8758/\n\nLe serveur local doit être actif.'})
   })
   if(!response.ok)console.error('Notification photo refusée',response.status)
  }catch{console.error('Notification photo non confirmée')}
