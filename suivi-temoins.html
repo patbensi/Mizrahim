@@ -19,14 +19,16 @@ dialog{border:none;border-radius:16px;width:min(760px,96%);padding:24px;color:in
 .timeline th:first-child{width:145px}
 .timeline td{min-width:0;max-width:none;padding:10px 12px;white-space:pre-wrap}
 .timeline td:first-child{color:#705e55;font-variant-numeric:tabular-nums;font-size:13px}
-.timeline .remove-comment{display:block;margin-top:4px;padding:5px 0;background:transparent;border:0;color:var(--wine);font-size:13px;text-decoration:underline;text-underline-offset:3px}
-.timeline .remove-comment:hover{color:#b11834}
+.remove-comment{display:block;margin-top:6px;padding:7px 9px;border:1px solid #bc8490;background:#fff5f5;color:var(--wine);font-size:13px;font-weight:600}
+.remove-comment:hover,.remove-comment:focus-visible{background:var(--wine);color:white}
+.comment-preview{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.comment-preview .latest{flex:1 1 220px;min-width:0}
 #history{max-height:280px;overflow:auto}
 .log-row>td{max-width:none;white-space:normal;min-width:0;border-bottom:2px solid #d7c4af;background:#fffaf3;padding:10px 14px}
 .log-row summary{cursor:pointer;color:var(--wine);font-weight:600}
 .log-row .timeline{margin-top:10px}
 .latest{white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
-.log-row:has(details[open]) .latest{display:none}
+details[open]+.comment-preview{display:none}
 @media(max-width:650px){
 .timeline th:first-child{width:104px}
 .timeline :is(th,td){padding:8px 5px}
@@ -58,5 +60,5 @@ dialog{border:none;border-radius:16px;width:min(760px,96%);padding:24px;color:in
 <label>Langue du message <select id="replyLang"><option value="">Choisir la langue</option><option value="fr">Français</option><option value="en">English</option><option value="he">עברית</option></select></label>
 <div id="previewReply" hidden><strong id="replySubject"></strong><p id="replyBody" style="white-space:pre-line"></p>
 <button type="button" id="draft">Télécharger le brouillon (.eml)</button><p class="muted">Vérifiez l’expéditeur contact@mizrahim.org dans votre messagerie avant l’envoi.</p></div></details>
-<form id="edit"><label>Statut <select id="status"></select></label><label>Prochaine action<textarea id="next" maxlength="5000"></textarea></label><div class="line"><button type="button" id="remove">Supprimer</button><button class="primary">Enregistrer</button></div></form></dialog>
-</main><script src="reponse-temoins.js"></script><script src="suivi-temoins.js?v=10"></script></body></html>
+<form id="edit"><label>Statut <select id="status"></select></label><label>Prochaine action<textarea id="next" maxlength="5000"></textarea></label><div class="line"><button type="button" id="remove">Supprimer la fiche entière</button><button class="primary">Enregistrer</button></div></form></dialog>
+</main><script src="reponse-temoins.js"></script><script src="suivi-temoins.js?v=11"></script></body></html>

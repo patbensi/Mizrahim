@@ -17,7 +17,13 @@ function entries(row){
  if(row.notes?.trim())list.push({text:row.notes,index:'legacy'})
  return list
 }
-function historyTable(box,list){
+function deleteButton(parent,row,item,label='Supprimer'){
+ const button=add(parent,'button',label,'remove-comment')
+ button.type='button'
+ button.setAttribute('aria-label','Supprimer le commentaire « '+item.text.slice(0,60)+' »')
+ button.onclick=()=>removeComment(row,item)
+}
+function historyTable(box,list,row){
  box.replaceChildren()
  if(!list.length){add(box,'small','Aucun commentaire pour le moment.');return}
  const table=add(box,'table',undefined,'timeline')
@@ -27,12 +33,7 @@ function historyTable(box,list){
  for(const item of list){
   const line=add(body,'tr')
   const stamp=add(line,'td',item.at?date(item.at):'Date inconnue')
-  if(box.id==='history'){
-   const button=add(stamp,'button','Supprimer','remove-comment')
-   button.type='button'
-   button.setAttribute('aria-label','Supprimer le commentaire « '+item.text.slice(0,60)+' »')
-   button.onclick=()=>removeComment(item)
-  }
+  deleteButton(stamp,row,item)
   add(line,'td',item.text).dir='auto'
  }
 }
@@ -69,8 +70,10 @@ function draw(){
   details.dataset.id=row.id
   details.open=expanded.has(row.id)
   add(details,'summary',label+' · '+(list[0].at?date(list[0].at):'Date inconnue'))
-  historyTable(add(details,'div'),list)
-  add(cell,'div',list[0].text,'latest').dir='auto'
+  historyTable(add(details,'div'),list,row)
+  const preview=add(cell,'div',undefined,'comment-preview')
+  add(preview,'div',list[0].text,'latest').dir='auto'
+  deleteButton(preview,row,list[0],'Supprimer ce commentaire')
  }
  $('#count').textContent=n+' sur '+rows.length+' fiche'+(rows.length===1?'':'s')
  if(!n)add(add(body,'tr'),'td',rows.length?'Aucun résultat pour cette recherche.':'Aucune proposition reçue.').colSpan=5
@@ -78,7 +81,7 @@ function draw(){
 let busy=false
 function setBusy(value){
  busy=value
- for(const button of dialog.querySelectorAll('.remove-comment'))button.disabled=value
+ for(const button of document.querySelectorAll('.remove-comment'))button.disabled=value
  $('#comment').disabled=value
  $('#addComment').disabled=value||!$('#comment').value.trim()
  for(const selector of ['#remove','#close','dialog .primary'])$(selector).disabled=value
@@ -88,25 +91,26 @@ $('#comment').oninput=()=>{
  $('#saved').textContent=''
 }
 dialog.oncancel=e=>{if(busy)e.preventDefault()}
-async function removeComment(item){
- if(busy||!current)return
+async function removeComment(row,item){
+ if(busy||!row)return
  const excerpt=item.text.slice(0,180)+(item.text.length>180?'…':'')
- if(!confirm('Supprimer définitivement ce commentaire de la fiche de '+$('#witnessName').textContent+' ?\n\n« '+excerpt+' »'))return
- const {id,rev}=current
+ if(!confirm('Supprimer définitivement ce commentaire de la fiche de '+row.data.prenom_temoin+' '+row.data.nom_temoin+' ?\n\n« '+excerpt+' »'))return
+ const {id,rev}=row
+ const inDialog=dialog.open,warning=inDialog?$('#warning'):$('#feedback')
  setBusy(true)
- $('#saved').textContent=$('#warning').textContent=''
+ $('#saved').textContent=warning.textContent=''
  try{
   const r=await post('witnesses',{action:'delete-comment',id,rev,index:item.index})
   if(r.status===401)return exit()
-  if(r.status===409){$('#warning').textContent='Fiche modifiée ailleurs. Fermez et actualisez avant de réessayer.';return}
+  if(r.status===409){warning.textContent='Fiche modifiée ailleurs. Actualisez le tableau avant de réessayer.';return}
   if(!r.ok)throw Error()
-  Object.assign(current,await r.json())
+  Object.assign(row,await r.json())
   version++
-  historyTable($('#history'),entries(current))
+  if(inDialog)historyTable($('#history'),entries(row),row)
   draw()
   $('#saved').textContent=$('#feedback').textContent='Commentaire supprimé.'
- }catch{$('#warning').textContent='Suppression non confirmée. Actualisez la fiche.'}
- finally{setBusy(false);if($('#warning').textContent)$('#warning').scrollIntoView({block:'nearest'})}
+ }catch{warning.textContent='Suppression non confirmée. Actualisez la fiche.'}
+ finally{setBusy(false);if(warning.textContent)warning.scrollIntoView({block:'nearest'})}
 }
 $('#remove').onclick=async()=>{
  if(busy||!current)return
@@ -150,6 +154,7 @@ $('#draft').onclick=()=>{
  }catch{$('#warning').textContent='Vérifiez l’adresse e-mail de la personne à contacter.'}
 }
 function openRow(row){
+ if(busy)return
  current=row
  $('#reply').open=false
  $('#replyLang').value=row.ack?.language||row.language||''
@@ -171,7 +176,7 @@ function openRow(row){
  }
  group('Proposition',{'Reçue le':date(row.date),'Pays d’origine ou d’exil':d.pays_exil,Langues:d.langues,'Accord de contact':d.consentement_contact,'Informations complémentaires':d.informations,'Dernière modification':row.updated?date(row.updated):''})
  $('#witnessName').textContent=d.prenom_temoin+' '+d.nom_temoin
- historyTable($('#history'),entries(row))
+ historyTable($('#history'),entries(row),row)
  $('#history').scrollTop=0
  $('#comment').value=''
  $('#addComment').disabled=true
@@ -204,7 +209,7 @@ $('#access').onsubmit=async e=>{
  finally{button.disabled=false}
 }
 async function load(){
- if(loading||dialog.open)return
+ if(loading||busy||dialog.open)return
  loading=true
  const before=version
  try{
@@ -212,7 +217,7 @@ async function load(){
   if(r.status===401)return exit()
   if(!r.ok)throw Error()
   const data=await r.json()
-  if(!dialog.open&&before===version){$('main').hidden=$('#logout').hidden=false;$('#access').hidden=true;rows=data;draw();$('#feedback').textContent=''}
+  if(!busy&&!dialog.open&&before===version){$('main').hidden=$('#logout').hidden=false;$('#access').hidden=true;rows=data;draw();$('#feedback').textContent=''}
  }catch{if($('main').hidden){exit();$('#access [role=alert]').textContent='Service indisponible. Réessayez.'};$('#feedback').textContent='Actualisation indisponible. Réessayez.'}
  finally{loading=false}
 }
@@ -233,7 +238,7 @@ $('dialog form').onsubmit=async e=>{
   $('#warning').textContent=''
   $('#comment').value=''
   if(e.submitter===$('#addComment')){
-   historyTable($('#history'),entries(current))
+   historyTable($('#history'),entries(current),current)
    $('#history').scrollTop=0
    $('#saved').textContent='Commentaire ajouté.'
   }else dialog.close()
