@@ -37,6 +37,33 @@ function historyTable(box,list,row){
   add(line,'td',item.text).dir='auto'
  }
 }
+async function changeStatus(row,select){
+ const status=select.value
+ if(busy||status===row.status){select.value=row.status;return}
+ const feedback=$('#feedback')
+ const name=row.data.prenom_temoin+' '+row.data.nom_temoin
+ setBusy(true)
+ feedback.textContent='Enregistrement du statut…'
+ try{
+  const r=await post('witnesses',{id:row.id,rev:row.rev,status,next:row.next,comment:''})
+  if(r.status===401)return exit()
+  if(r.status===409){
+   feedback.textContent='Cette fiche a changé. Cliquez sur Actualiser avant de modifier son statut.'
+   return
+  }
+  if(!r.ok)throw Error()
+  Object.assign(row,await r.json())
+  version++
+  draw()
+  feedback.textContent=name+' · Statut enregistré · '+row.status
+ }catch{
+  feedback.textContent='Enregistrement du statut non confirmé. Cliquez sur Actualiser pour vérifier.'
+ }finally{
+  select.value=row.status
+  setBusy(false)
+  if(select.isConnected)feedback.scrollIntoView({block:'nearest'})
+ }
+}
 function draw(){
  const body=$('.grid>table>tbody'),term=clean($('#search').value.trim()),filter=$('#filter').value
  const expanded=new Set([...body.querySelectorAll('details[open]')].map(el=>el.dataset.id))
@@ -55,7 +82,12 @@ function draw(){
   add(person,'button',d.prenom_temoin+' '+d.nom_temoin,'link').onclick=()=>openRow(row)
   add(person,'small',(d.annee_naissance_temoin?'Naissance en '+d.annee_naissance_temoin:d.age_temoin+' ans')+' · '+d.residence_actuelle)
   add(tr,'td',d.pays_exil||'—')
-  add(add(tr,'td'),'span',row.status,'badge s'+states.indexOf(row.status))
+  const select=add(add(tr,'td'),'select',undefined,'badge s'+states.indexOf(row.status))
+  select.setAttribute('aria-label','Statut de '+d.prenom_temoin+' '+d.nom_temoin)
+  for(const state of states)select.add(new Option(state,state))
+  select.value=row.status
+  select.disabled=busy
+  select.onchange=()=>changeStatus(row,select)
   add(tr,'td',row.next||'—')
   n++
   const cell=add(add(body,'tr',undefined,'log-row'),'td')
@@ -81,7 +113,7 @@ function draw(){
 let busy=false
 function setBusy(value){
  busy=value
- for(const button of document.querySelectorAll('.remove-comment'))button.disabled=value
+ for(const button of document.querySelectorAll('.remove-comment,select.badge'))button.disabled=value
  $('#comment').disabled=value
  $('#addComment').disabled=value||!$('#comment').value.trim()
  for(const selector of ['#remove','#close','dialog .primary'])$(selector).disabled=value
@@ -254,5 +286,5 @@ $('#close').onclick=()=>dialog.close()
 $('#refresh').onclick=load
 $('#search').oninput=$('#filter').onchange=draw
 window.onpageshow=e=>{if(e.persisted)location.reload()}
-setInterval(()=>{if(!document.hidden&&$('#access').hidden)load()},60000)
+setInterval(()=>{if(!document.hidden&&$('#access').hidden&&!document.activeElement?.matches('select.badge'))load()},60000)
 load()
