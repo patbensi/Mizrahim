@@ -13,8 +13,8 @@ function add(parent,tag,value,cls){
  parent.append(el);return el
 }
 function entries(row){
- const list=[...(row.comments||[])].reverse()
- if(row.notes?.trim())list.push({text:row.notes})
+ const list=(row.comments||[]).map((item,index)=>({...item,index})).reverse()
+ if(row.notes?.trim())list.push({text:row.notes,index:'legacy'})
  return list
 }
 function historyTable(box,list){
@@ -26,7 +26,13 @@ function historyTable(box,list){
  const body=add(table,'tbody')
  for(const item of list){
   const line=add(body,'tr')
-  add(line,'td',item.at?date(item.at):'Date inconnue')
+  const stamp=add(line,'td',item.at?date(item.at):'Date inconnue')
+  if(box.id==='history'){
+   const button=add(stamp,'button','Supprimer','remove-comment')
+   button.type='button'
+   button.setAttribute('aria-label','Supprimer le commentaire « '+item.text.slice(0,60)+' »')
+   button.onclick=()=>removeComment(item)
+  }
   add(line,'td',item.text).dir='auto'
  }
 }
@@ -72,6 +78,7 @@ function draw(){
 let busy=false
 function setBusy(value){
  busy=value
+ for(const button of dialog.querySelectorAll('.remove-comment'))button.disabled=value
  $('#comment').disabled=value
  $('#addComment').disabled=value||!$('#comment').value.trim()
  for(const selector of ['#remove','#close','dialog .primary'])$(selector).disabled=value
@@ -81,6 +88,26 @@ $('#comment').oninput=()=>{
  $('#saved').textContent=''
 }
 dialog.oncancel=e=>{if(busy)e.preventDefault()}
+async function removeComment(item){
+ if(busy||!current)return
+ const excerpt=item.text.slice(0,180)+(item.text.length>180?'…':'')
+ if(!confirm('Supprimer définitivement ce commentaire de la fiche de '+$('#witnessName').textContent+' ?\n\n« '+excerpt+' »'))return
+ const {id,rev}=current
+ setBusy(true)
+ $('#saved').textContent=$('#warning').textContent=''
+ try{
+  const r=await post('witnesses',{action:'delete-comment',id,rev,index:item.index})
+  if(r.status===401)return exit()
+  if(r.status===409){$('#warning').textContent='Fiche modifiée ailleurs. Fermez et actualisez avant de réessayer.';return}
+  if(!r.ok)throw Error()
+  Object.assign(current,await r.json())
+  version++
+  historyTable($('#history'),entries(current))
+  draw()
+  $('#saved').textContent=$('#feedback').textContent='Commentaire supprimé.'
+ }catch{$('#warning').textContent='Suppression non confirmée. Actualisez la fiche.'}
+ finally{setBusy(false);if($('#warning').textContent)$('#warning').scrollIntoView({block:'nearest'})}
+}
 $('#remove').onclick=async()=>{
  if(busy||!current)return
  const {id,rev,data}=current
