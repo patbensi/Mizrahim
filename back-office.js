@@ -21,7 +21,7 @@ function officeLogin(){location.replace('/back-office.html')}
   const spaces=new Map([
    ['photos',['Validation des photos','/validation.js?v=admin2']],
    ['temoins',['Gestion des témoins','/suivi-temoins.js?v=admin4']],
-   ['statistiques',['Statistiques','/statistiques.js?v=1']]
+   ['statistiques',['Statistiques','/statistiques.js?v=2']]
   ])
   if(!spaces.has(view)){
    document.querySelector('h1').textContent='Choisissez votre espace'

@@ -14,9 +14,10 @@
  }
  function show(data){
   status.textContent='Du '+date(data.start)+' au '+date(data.end)+' · UTC · Journée en cours incluse'
-  if(!data.views)status.textContent+=' · Aucune vue enregistrée sur la période.'
+  if(data.visitors==null||data.views==null)status.textContent+=' · Certains totaux sont temporairement indisponibles.'
+  if(data.views===0)status.textContent+=' · Aucune vue enregistrée sur la période.'
   for(const [key,title] of [['visitors','Visiteurs'],['views','Pages vues']]){
-   add(add(reports,'article',title,'metric'),'strong',number(data[key]))
+   add(add(reports,'article',title,'metric'),'strong',data[key]==null?'—':number(data[key]))
   }
   const timeline=add(reports,'article','','wide')
   add(timeline,'h2','Pages vues par jour')
