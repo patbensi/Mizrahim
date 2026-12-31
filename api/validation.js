@@ -75,6 +75,7 @@ module.exports=async(req,res)=>{
     await change(store,a=>{a.sessions=a.sessions.filter(s=>s.key!==k)})
     res.setHeader('Set-Cookie',cookieValue('',0,cookie));return fail(204)
    }
+   if(!post&&op==='statistics')return await require('../lib/statistics')(req,res)
    if(op==='witnesses')return await require('../lib/witnesses').admin(req,res)
    if(post&&op==='decision')return await decide(b,res)
    if(!post&&op==='list')return res.status(200).json(Object.values((await json('index')).value).sort((a,b)=>b.date.localeCompare(a.date)))

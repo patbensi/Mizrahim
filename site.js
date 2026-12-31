@@ -308,3 +308,26 @@ async function loadAlbumSlides(update){
  window.addEventListener('pageshow',e=>{if(e.persisted)enter()})
  enter()
 })()
+
+;(()=>{
+ if(location.hostname!=='www.mizrahim.org'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return
+ const va=window.va=window.va||function(...args){(window.vaq=window.vaq||[]).push(args)}
+ // Never send form values, search parameters or fragments.
+ va('beforeSend',event=>{
+  const url=new URL(event.url,location.origin)
+  event.url=url.origin+url.pathname
+  return event
+ })
+ const script=document.createElement('script')
+ script.src='/_vercel/insights/script.js'
+ script.defer=true
+ document.head.append(script)
+ const links={'soutenir.html':'Soutien','temoins.html':'Temoignage','photos.html':'Photos','#collecte':'Don'}
+ document.addEventListener('click',e=>{
+  const target=e.target.closest('a,#watch,.qualita-link')
+  if(!target)return
+  const href=target.getAttribute('href')||''
+  const name=target.id==='watch'?'BandeAnnonce':target.matches('.qualita-link')?'Qualita':Object.hasOwn(links,href)?links[href]:null
+  if(name)va('event',{name})
+ },true)
+})()

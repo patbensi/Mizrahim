@@ -18,7 +18,12 @@ function officeLogin(){location.replace('/back-office.html')}
  function openOffice(){
   notice.textContent=''
   form.hidden=true
-  if(view!=='photos'&&view!=='temoins'){
+  const spaces=new Map([
+   ['photos',['Validation des photos','/validation.js?v=admin2']],
+   ['temoins',['Gestion des témoins','/suivi-temoins.js?v=admin4']],
+   ['statistiques',['Statistiques','/statistiques.js?v=1']]
+  ])
+  if(!spaces.has(view)){
    document.querySelector('h1').textContent='Choisissez votre espace'
    document.querySelector('#menu').hidden=false
    document.querySelector('#logout').hidden=false
@@ -31,9 +36,9 @@ function officeLogin(){location.replace('/back-office.html')}
   header.querySelector('.tools').hidden=false
   header.querySelector('[href="?vue='+view+'"]').setAttribute('aria-current','page')
   document.body.replaceChildren(header,template.content.cloneNode(true))
-  document.title=(view==='photos'?'Validation des photos':'Gestion des témoins')+' · MIZRAHIM'
+  document.title=spaces.get(view)[0]+' · MIZRAHIM'
   const script=document.createElement('script')
-  script.src=view==='photos'?'/validation.js?v=admin2':'/suivi-temoins.js?v=admin4'
+  script.src=spaces.get(view)[1]
   script.onerror=()=>{document.querySelector('#service').textContent='Chargement impossible. Actualisez la page.'}
   document.body.append(script)
  }
